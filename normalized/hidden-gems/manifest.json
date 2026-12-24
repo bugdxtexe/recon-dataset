@@ -1,0 +1,104 @@
+{
+  "generated_at_utc": "2026-12-24T16:34:41+00:00",
+  "lane": "hidden-gems",
+  "normalized_dir": "normalized/hidden-gems",
+  "normalized_files": [
+    {
+      "path": "normalized/hidden-gems/deep_high_signal_http.csv.gz",
+      "bytes": 684808,
+      "sha256": "4f8623b1543c7c03908fb7ee80f2f8ce06f5ae52eb53b9b65b7ae2ec1e0dfa87",
+      "rows": 14282
+    },
+    {
+      "path": "normalized/hidden-gems/gems_admin_panel.csv.gz",
+      "bytes": 10327,
+      "sha256": "51a5be1d63bef65f1e96d2f64c879ea0f51a1f3ea7824e4e02d219844bcc6fec",
+      "rows": 160
+    },
+    {
+      "path": "normalized/hidden-gems/gems_admin_panel.txt.gz",
+      "bytes": 1470,
+      "sha256": "7e68ec1d03636655f48140982ed2b76ddfe8e1a7e04258f4133a67fe2efd7a2f",
+      "rows": 160
+    },
+    {
+      "path": "normalized/hidden-gems/gems_api_docs.csv.gz",
+      "bytes": 3951,
+      "sha256": "722944189db68873170f3c7b750b740e194d85dd5c137788778e5b09570dca80",
+      "rows": 54
+    },
+    {
+      "path": "normalized/hidden-gems/gems_api_docs.txt.gz",
+      "bytes": 575,
+      "sha256": "e7abef112703c006f7a3fa462ad257db13e919b1e56d978dae6e9722e5b52a04",
+      "rows": 54
+    },
+    {
+      "path": "normalized/hidden-gems/gems_auth_required.csv.gz",
+      "bytes": 1122,
+      "sha256": "57a1ce833e698e248a424024a83149cc3517b04176a6513088251547463ea3d0",
+      "rows": 12
+    },
+    {
+      "path": "normalized/hidden-gems/gems_auth_required.txt.gz",
+      "bytes": 208,
+      "sha256": "f2a8270bbc5e4804292fab319948d5b135f5311ec9d7818c366cdbe69bb68ed4",
+      "rows": 12
+    },
+    {
+      "path": "normalized/hidden-gems/gems_cicd_observability.csv.gz",
+      "bytes": 2446,
+      "sha256": "19032c0a30c3f4c7991f3edf0c3f561f48be8d1310fe1c323cc6a5de10db9819",
+      "rows": 29
+    },
+    {
+      "path": "normalized/hidden-gems/gems_cicd_observability.txt.gz",
+      "bytes": 413,
+      "sha256": "1d67ffdbdeec3cd50042d590f6a1aec683db7696b14129c2ea8a3ca1449d45b2",
+      "rows": 29
+    },
+    {
+      "path": "normalized/hidden-gems/gems_login_portal.csv.gz",
+      "bytes": 12044,
+      "sha256": "976250c5dad8787db3e48eb39cbffe5e93a2f22c12afedeefdcaf55fe6666aff",
+      "rows": 154
+    },
+    {
+      "path": "normalized/hidden-gems/gems_login_portal.txt.gz",
+      "bytes": 1465,
+      "sha256": "500f04ff4bddb0db09cd70f74d5fceca5b9219c71fa0b3ffc8c5cfdc1065c799",
+      "rows": 154
+    },
+    {
+      "path": "normalized/hidden-gems/hidden_gems_ranked.csv.gz",
+      "bytes": 26525,
+      "sha256": "d71889847e2767bd77ed720a4b023fdd560cfd163b05f229bcdb081a0b9545f5",
+      "rows": 389
+    },
+    {
+      "path": "normalized/hidden-gems/hidden_gems_ranked_hostnames.txt.gz",
+      "bytes": 3369,
+      "sha256": "0d9ccb1d56f83c2285fa0a8b3df72be13d1056ab697a10b7d3889f003ed22c8b",
+      "rows": 389
+    },
+    {
+      "path": "normalized/hidden-gems/top_hidden_gems.csv.gz",
+      "bytes": 3888,
+      "sha256": "242446bab44412a63194bbf6cef976c7ab5d08a0604ec56e4bcb4daa8d1c3aec",
+      "rows": 52
+    },
+    {
+      "path": "normalized/hidden-gems/top_hidden_gems.txt.gz",
+      "bytes": 587,
+      "sha256": "a79fd26baea4ab67fbc78888e385b28889ccc51eae12e2acc66e5231c631644a",
+      "rows": 52
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/hidden-gems/summary.json",
+    "bytes": 35500,
+    "sha256": "6fcdbca066c10ee7d7f9404778be92cb570ef52440c31ad5e6844b6efba3ace0"
+  },
+  "report": "reports/hidden-gems.md",
+  "note": "Derived from normalized/bugbounty in-scope candidates (phases 3-6 only), normalized/bugbounty-probe/http_high_signal.csv.gz and wildcard_roots.csv.gz. No new network traffic."
+}

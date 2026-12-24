@@ -1,0 +1,647 @@
+#!/usr/bin/env python3
+"""Verify raw integrity and key normalized counts for the recon dataset pack."""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import hashlib
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+checks = 0
+
+
+def ok(cond: bool, message: str) -> None:
+    global checks
+    if not cond:
+        raise AssertionError(message)
+    checks += 1
+    print(f"PASS  {message}")
+
+
+def sha_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_prov(prov_path: Path, rel_ok=None, records_key=None) -> int:
+    rows = []
+    if prov_path.suffix == ".jsonl":
+        rows = [json.loads(x) for x in prov_path.read_text().splitlines() if x.strip()]
+    else:
+        rows = json.loads(prov_path.read_text())
+    for r in rows:
+        p = Path(r["local_path"])
+        if not p.is_absolute():
+            p = ROOT / p
+        ok(p.exists(), f"raw exists: {p.relative_to(ROOT)}")
+        d = p.read_bytes()
+        ok(len(d) == r.get("bytes", r.get("bytes_downloaded")), f"raw bytes: {p.relative_to(ROOT)}")
+        key = "sha256_downloaded" if "sha256_downloaded" in r else "sha256"
+        ok(hashlib.sha256(d).hexdigest() == r[key], f"raw sha256: {p.relative_to(ROOT)}")
+    return len(rows)
+
+
+def gz_lines(p: Path) -> int:
+    n = 0
+    with gzip.open(p, "rt", encoding="utf-8") as f:
+        for _ in f:
+            n += 1
+    return n
+
+
+def gz_csv_rows(p: Path) -> int:
+    with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.reader(f)) - 1
+
+
+def dir_bytes(d: Path) -> int:
+    return sum(p.stat().st_size for p in d.rglob("*") if p.is_file())
+
+
+def gz_newline_count(p: Path) -> int:
+    """Fast newline count over a gzip stream (chunked, no line decoding)."""
+    n = 0
+    with gzip.open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            n += chunk.count(b"\n")
+    return n
+
+
+def main() -> int:
+    # ---- raw provenance / checksums ----
+    ok(verify_prov(ROOT / "raw/bounty-targets/provenance.json") == 8, "bounty-targets raw provenance (8)")
+    ok(verify_prov(ROOT / "raw/domains/provenance.json") == 8, "domains raw provenance (8)")
+    ok(verify_prov(ROOT / "raw/ipasn/provenance.json") == 15, "ipasn raw provenance (15)")
+    ok(verify_prov(ROOT / "raw/ct-names/provenance.jsonl") == 557, "ct-names raw provenance (557)")
+    extras_prov = [json.loads(x) for x in (ROOT / "raw/extras/provenance.jsonl").read_text().splitlines() if x.strip()]
+    for r in extras_prov:
+        p = ROOT / "raw/extras" / r["path"]
+        ok(p.exists(), f"extras raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"extras bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"extras sha256: {r['path']}")
+    ok(len(extras_prov) == 33, "extras raw provenance (33)")
+    extras_manifest = json.loads((ROOT / "normalized/extras/manifest.json").read_text())
+    for f in extras_manifest["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"extras normalized hash: {p.name}")
+    ok(len(extras_manifest["normalized_files"]) == 19, "extras normalized manifest (19 files)")
+
+    # Chaos: small raw files + all 736 zips + normalized row counts.
+    chaos_index = json.loads((ROOT / "raw/chaos/index.json").read_text())
+    ok(len(chaos_index) == 736, "Chaos index records (736)")
+    zip_prov = [json.loads(x) for x in (ROOT / "raw/chaos/zip-provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(zip_prov) == 736, "Chaos zip provenance (736)")
+    for r in zip_prov:
+        p = ROOT / r["local_path"]
+        ok(p.exists(), f"Chaos zip exists: {r['name']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"] and hashlib.sha256(d).hexdigest() == r["sha256"], f"Chaos zip hash: {r['name']}")
+        with zipfile.ZipFile(p) as zf:
+            ok(zf.testzip() is None, f"Chaos zip CRC: {r['name']}")
+    csum = json.loads((ROOT / "normalized/chaos/summary.json").read_text())
+    ok(csum["archive_set"]["zip_files_ok"] == 736, "Chaos summary: 736 zip files OK")
+    ok(csum["parsed"]["total_hostname_lines"] == 9146991, "Chaos summary: 9,146,991 hostname lines")
+    ok(csum["parsed"]["global_unique_hostnames"] == 9146991, "Chaos summary: 9,146,991 unique")
+    ok(csum["archive_set"]["programs_with_count_mismatch"] == 0, "Chaos index counts reconcile")
+
+    # normalized row counts
+    n = lambda p: gz_lines(ROOT / p)
+    ok(len((ROOT / "normalized/bounty-targets/scope_domains.txt").read_text().splitlines()) == 38181, "scope_domains.txt 38,181")
+    ok(len((ROOT / "normalized/bounty-targets/scope_wildcards.txt").read_text().splitlines()) == 3543, "scope_wildcards.txt 3,543")
+    ok(sum(1 for _ in (ROOT / "normalized/bounty-targets/programs.jsonl").open()) == 910, "programs.jsonl 910")
+    ok(n("normalized/domains/tranco_top1m.csv.gz") == 1000001, "Tranco normalized rows (1,000,000 + header)")
+    ok(n("normalized/domains/umbrella_top1m.csv.gz") == 1000001, "Umbrella normalized rows (1,000,000 + header)")
+    ok(n("normalized/domains/majestic_million.csv.gz") == 1000001, "Majestic normalized rows (1,000,000 + header)")
+    ok(n("normalized/domains/openpagerank_top10m.csv.gz") == 10000001, "Open PageRank normalized rows (10,000,000 + header)")
+    ok(n("normalized/domains/domain_seed_union.tsv.gz") == 11281140, "domain seed union 11,281,139 + header")
+    ok(sum(1 for _ in (ROOT / "normalized/domains/common_crawl_crawls.csv").open()) == 132, "Common Crawl 131 crawls + header")
+    ok(n("normalized/domains/common_crawl_latest_warc_paths.txt.gz") == 100000, "latest CC WARC paths 100,000")
+    ok(n("normalized/domains/public_suffix_rules.txt.gz") == 10611, "PSL rules 10,611")
+    ok(sum(1 for _ in (ROOT / "normalized/domains/ct_logs.csv").open()) == 90, "CT logs 89 + header")
+    ok(n("normalized/ipasn/ipasn_v4.tsv.gz") == 540292, "IPv4 ASN rows 540,291 + header")
+    ok(n("normalized/ipasn/ipasn_v6.tsv.gz") == 178859, "IPv6 ASN rows 178,858 + header")
+    ok(n("normalized/ipasn/iana_ipv4_prefixes.csv.gz") == 257, "IANA IPv4 rows 256 + header")
+    ok(n("normalized/ipasn/iana_as_assignments.csv.gz") == 175, "IANA AS rows 174 + header (88 16-bit + 86 32-bit)")
+    ok(n("normalized/ipasn/cloud_ranges.csv.gz") == 19182, "cloud ranges 19,181 + header")
+    ok(n("normalized/ipasn/azure_ranges.csv.gz") == 100884, "Azure ranges 100,883 + header")
+    ok(sum(1 for _ in (ROOT / "normalized/chaos/programs.jsonl").open()) == 736, "Chaos normalized programs 736")
+    ok(n("normalized/chaos/chaos_subdomains.tsv.gz") == 9146992, "Chaos subdomain TSV 9,146,991 + header")
+    ok(n("normalized/chaos/unique_hostnames.txt.gz") == 9146991, "Chaos unique hostnames 9,146,991")
+    ok(n("normalized/ct-names/ct_names.jsonl.gz") == 121380, "CT names JSONL 121,380 records")
+    ok(n("normalized/ct-names/ct_hostnames.tsv.gz") == 139115, "CT per-log hostname rows 139,114 + header")
+    ok(n("normalized/ct-names/unique_hostnames.txt.gz") == 96731, "CT unique hostnames 96,731")
+    ok(n("normalized/hostname_universe.tsv.gz") == 9243689, "hostname universe 9,243,688 rows + header")
+    ct_summary = json.loads((ROOT / "normalized/ct-names/summary.json").read_text())
+    ok(ct_summary["hostnames"]["global_unique"] == 96731 and ct_summary["hostnames"]["unique_hostnames_excluding_wildcards"] == 84007,
+       "CT unique hostnames 96,731 incl. 84,007 non-wildcard (12,724 wildcard-shaped)")
+
+    # CT raw canonical files vs provenance
+    prov = [json.loads(x) for x in (ROOT / "raw/ct-names/provenance.jsonl").read_text().splitlines() if x.strip()]
+    tiled = [r for r in prov if r["kind"] == "tile"]
+    ok(len(tiled) == 493 and len(list((ROOT / "raw/ct-names/tiles").glob("*/*"))) == 493, "CT canonical tile files = provenance = 493")
+    ok(sum(r["parsed_records"] for r in tiled) == 121380 and all(r["json_parse_errors"] == 0 for r in tiled), "CT tile records reconcile, 0 JSON errors")
+    ok(sum(1 for _ in (ROOT / "raw/ct-names/checkpoints").glob("*")) == 63, "CT checkpoints 63")
+
+    # ---- phase 2: deep cloud / crawler / geo / ASN ranges ----
+    dcloud_raw = ROOT / "raw/deep-cloud"
+    cloud_prov = [json.loads(x) for x in (dcloud_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(cloud_prov) == 15, "deep-cloud raw provenance (15)")
+    for r in cloud_prov:
+        p = dcloud_raw / r["filename"]
+        ok(p.exists(), f"deep-cloud raw exists: {r['id']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-cloud raw bytes: {r['id']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-cloud raw sha256: {r['id']}")
+    cloud_probes = [json.loads(x) for x in (dcloud_raw / "probes.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(cloud_probes) == 21, "deep-cloud probes (21)")
+    dcloud_manifest = json.loads((ROOT / "normalized/deep-cloud/manifest.json").read_text())
+    ok(len(dcloud_manifest["normalized_files"]) == 5, "deep-cloud normalized manifest (5 files)")
+    for name in dcloud_manifest["normalized_files"]:
+        ok((ROOT / "normalized/deep-cloud" / name).exists(), f"deep-cloud normalized exists: {name}")
+    ok(gz_csv_rows(ROOT / "normalized/deep-cloud/provider_ranges.csv.gz") == 15172, "deep-cloud provider ranges 15,172 data rows")
+    ok(gz_csv_rows(ROOT / "normalized/deep-cloud/bot_ranges.csv.gz") == 9774, "deep-cloud bot ranges 9,774 data rows")
+    ok(gz_csv_rows(ROOT / "normalized/deep-cloud/dbip_country_lite.csv.gz") == 711243, "deep-cloud DB-IP Country Lite 711,243 rows")
+    ok(gz_csv_rows(ROOT / "normalized/deep-cloud/dbip_asn_lite.csv.gz") == 489858, "deep-cloud DB-IP ASN Lite 489,858 rows")
+    relay_rows = 0
+    relay_unique = set()
+    provider_total = 0
+    with gzip.open(ROOT / "normalized/deep-cloud/provider_ranges.csv.gz", "rt", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            provider_total += 1
+            if r["provider"] == "fastly" and r["source_group"] == "agent-relay":
+                relay_rows += 1
+                relay_unique.add(r["cidr"])
+    ok(provider_total == 15172 and relay_rows == 7268 and len(relay_unique) == 7268, "Fastly agent-relay rows = 7,268 unique prefixes inside 15,172 provider rows")
+    asn_count = 0
+    asn_unique = set()
+    with gzip.open(ROOT / "normalized/deep-cloud/dbip_asn_lite.csv.gz", "rt", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            asn_count += 1
+            asn_unique.add(r["asn"])
+    ok(asn_count == 489858 and len(asn_unique) == 83557, "DB-IP ASN Lite: 489,858 rows, 83,557 unique ASNs")
+    dcloud = json.loads((ROOT / "normalized/deep-cloud/summary.json").read_text())
+    ok(dcloud["provider_rows_total"] == 15172 and dcloud["bot_rows_total"] == 9774, "deep-cloud summary totals reconcile (15,172 / 9,774)")
+    ok(dcloud["dbip_country_lite"]["rows"] == 711243 and dcloud["dbip_country_lite"]["invalid_rows"] == 0, "deep-cloud DB-IP Country Lite summary (711,243, 0 invalid)")
+    ok(dcloud["dbip_asn_lite"]["rows"] == 489858 and dcloud["dbip_asn_lite"]["invalid_rows"] == 0, "deep-cloud DB-IP ASN Lite summary (489,858, 0 invalid)")
+    ok(dcloud["provider_rows_by_provider"]["fastly"] == 7292, "deep-cloud Fastly 7,292 rows (24 CDN + 7,268 relay)")
+    ok(all(r["http_status"] == 200 for r in cloud_prov if r["id"] != "dbip_asn_lite") and
+       next(r for r in cloud_prov if r["id"] == "dbip_asn_lite")["http_status"] == 200, "deep-cloud 15 source GETs HTTP 200")
+
+    # ---- phase 2: deep threat intelligence / vulnerability enrichment ----
+    dintel_raw = ROOT / "raw/deep-intel"
+    intel_manifest = json.loads((ROOT / "normalized/deep-intel/manifest.json").read_text())
+    intel_prov = [json.loads(x) for x in (dintel_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(intel_prov) == 59, "deep-intel raw provenance (59)")
+    intel_payload = 0
+    for r in intel_prov:
+        p = ROOT / r["local_path"]
+        ok(p.exists(), f"deep-intel raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-intel raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-intel raw sha256: {r['path']}")
+        intel_payload += len(d)
+    ok(intel_payload == 239843685, "deep-intel raw payload bytes 239,843,685")
+    ok(intel_manifest["raw_files_count"] == 59 and intel_manifest["raw_bytes_total"] == 239940824, "deep-intel manifest raw totals (59 files / 239,940,824 B)")
+    intel_prov_info = intel_manifest["raw_provenance"]
+    ip = ROOT / intel_prov_info["path"]
+    ok(len(ip.read_bytes()) == intel_prov_info["bytes"] and hashlib.sha256(ip.read_bytes()).hexdigest() == intel_prov_info["sha256"], "deep-intel provenance hash matches manifest")
+    intel_probes_info = intel_manifest["raw_probes"]
+    ipr = ROOT / intel_probes_info["path"]
+    ok(intel_probes_info["records"] == 18 and len(ipr.read_bytes()) == intel_probes_info["bytes"] and
+       hashlib.sha256(ipr.read_bytes()).hexdigest() == intel_probes_info["sha256"], "deep-intel probes: 18 records, hash matches")
+    ok(len(intel_manifest["normalized_files"]) == 23, "deep-intel normalized manifest (23 files)")
+    for f in intel_manifest["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-intel normalized hash: {p.name}")
+        ok(gz_csv_rows(p) == f["rows"], f"deep-intel normalized rows: {p.name} ({f['rows']})")
+    isf = intel_manifest["summary_file"]
+    isp = ROOT / isf["path"]
+    ok(isp.stat().st_size == isf["bytes"] and hashlib.sha256(isp.read_bytes()).hexdigest() == isf["sha256"], "deep-intel summary hash matches manifest")
+    isum = json.loads(isp.read_text())
+    ok(isum["blocklists"]["domain_union"]["unique"] == 980931 and isum["blocklists"]["domain_union"]["multi_source"] == 24339, "deep-intel domain union (980,931 unique / 24,339 multi-source)")
+    ok(isum["blocklists"]["ip_union"]["unique"] == 85026 and isum["blocklists"]["ip_union"]["multi_source"] == 888, "deep-intel IP union (85,026 unique / 888 multi-source)")
+    ok(isum["tor"]["union_exit_unique_ips"] == 1354 and isum["tor"]["tor_exit_nodes_rows"] == 3174, "deep-intel Tor union (1,354 exit IPs; 3,174 exit relays)")
+    ok(isum["nvd"]["unique_cves"] == 161827 and isum["enrichment"]["rows"] == 161827, "deep-intel NVD/enrichment tables (161,827 unique CVEs)")
+    ok(isum["osv"]["total_rows"] == 13654, "deep-intel OSV advisories 13,654")
+    ok(isum["attack"]["techniques_rows"] == 867 and isum["attack"]["groups_rows"] == 193 and isum["attack"]["relationships_rows"] == 21822, "deep-intel ATT&CK v20.1 rows (867 techniques / 193 groups / 21,822 relationships)")
+    ok(isum["misp"]["threat_actor"]["rows"] == 1132 and isum["misp"]["mitre_intrusion_set"]["rows"] == 197, "deep-intel MISP galaxy rows (1,132 actors / 197 crosswalk)")
+    ok(isum["poc"]["rows"] == 31112 and isum["poc"]["cves_with_at_least_one_repo"] == 13133, "deep-intel PoC metadata (31,112 links / 13,133 CVEs)")
+    ok(isum["verification"]["ok"] is True and isum["verification"]["checks"] == 166, "deep-intel lane verification: 166 checks, PASS")
+
+    # ---- phase 2: deep web / registries / disclosed-report corpora ----
+    dweb_raw = ROOT / "raw/deep-web"
+    web_manifest = json.loads((ROOT / "normalized/deep-web/manifest.json").read_text())
+    ok(len(web_manifest["raw_files"]) == 71, "deep-web raw manifest (71 files)")
+    for f in web_manifest["raw_files"]:
+        p = ROOT / web_manifest["raw_dir"] / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-web raw hash: {f['path']}")
+    ok(len(web_manifest["normalized_files"]) == 25, "deep-web normalized manifest (25 artifacts)")
+    for f in web_manifest["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-web normalized hash: {p.name}")
+    wsum = json.loads((ROOT / "normalized/deep-web/summary.json").read_text())
+    ok(wsum["raw_files"] == 71 and wsum["raw_bytes"] == 66210919 and wsum["probe_rows"] == 70, "deep-web summary raw/probes (71 files / 66,210,919 B / 70 probes)")
+    ok(wsum["normalized_csv_files"] == 24 and wsum["normalized_files_listed_in_manifest"] == 25, "deep-web summary normalized counts (24 CSV + summary; 25 manifest entries)")
+    ws = wsum["stats"]
+    ok(ws["hackerone_kaggle_reports"]["rows"] == 12339 and ws["hackerone_bugskill_reports"]["rows"] == 9950 and ws["hackerone_reports_union"]["rows"] == 12385, "deep-web HackerOne metadata rows (12,339 + 9,950 -> 12,385 union)")
+    ok(ws["hackerone_report_index"]["unique_report_ids"] == 10000 and ws["hackerone_report_index"]["union_all_three_sources"] == 13957 and ws["hackerone_report_index"]["duplicate_lines"] == 5, "deep-web HackerOne top-index reach (10,000 IDs; 13,957 all-three union)")
+    ok(ws["vdp_hunter"]["programs_rows"] == 30213 and ws["vdp_hunter"]["hits_rows"] == 5191 and ws["vdp_hunter"]["hits_unique_domains"] == 4549, "deep-web vdp-hunter 30,213 programmes / 5,191 hits / 4,549 hit domains")
+    ok(ws["program_registry_domain_union"]["union_domains"] == 133062 and ws["program_registry_domain_union"]["new_vs_scope_domains_file"] == 127553 and ws["program_registry_domain_union"]["in_existing_scope_domains_file"] == 5509, "deep-web registry domain union (133,062; 127,553 new; 5,509 overlap)")
+    ok(ws["security_txt_host_union"]["union_hosts"] == 9661 and ws["ocodata"]["security_txt"]["has_file"] == 1297 and
+       ws["vdp_hunter"]["hits_unique_domains"] == 4549 and ws["trickest_safe_harbour"]["unique_hosts_all"] == 4901,
+       "deep-web security.txt host union 9,661 (OCODATA has_file 1,297 / vdp-hunter 4,549 hosts / Trickest 4,901)")
+    ok(ws["attackscout_website_security_index"]["rows"] == 11 and ws["trickest_safe_harbour"]["union_hosts"] == 6003, "deep-web AttackScout series (11) and Trickest Safe Harbour hosts (6,003)")
+
+    # ---- phase 2: deep wordlists and fingerprints ----
+    dw = json.loads((ROOT / "normalized/deep-wordlists/manifest.json").read_text())
+    dw_prov = [json.loads(x) for x in (ROOT / "raw/deep-wordlists/provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw_prov) == 242 and dw["raw"]["payload_files"] == 242, "deep-wordlists raw provenance (242)")
+    dw_bytes = 0
+    for r in dw_prov:
+        p = ROOT / "raw/deep-wordlists" / r["path"]
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-wordlists raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-wordlists raw sha256: {r['path']}")
+        dw_bytes += len(d)
+    ok(dw_bytes == 182944554, "deep-wordlists raw payload bytes 182,944,554")
+    ok(dir_bytes(ROOT / "raw/deep-wordlists") == 183508141, "deep-wordlists raw tree bytes 183,508,141")
+    ok(len(dw["normalized_files"]) == 17, "deep-wordlists normalized manifest (17 files)")
+    for f in dw["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-wordlists normalized hash: {p.name}")
+    ok(dw["wordlists"]["unique_labels"] == 6881304 and dw["wordlists"]["unique_labels_casefold"] == 6749066 and dw["wordlists"]["raw_lines"] == 10125265, "deep-wordlists counts (10,125,265 raw -> 6,881,304 unique labels / 6,749,066 casefolded)")
+    ok(dw["fingerprints"]["unified_records"] == 9586 and dw["fingerprints"]["total_signature_entries"] == 167049, "deep-wordlists fingerprints (9,586 unified records / 167,049 signature entries)")
+    ok(dw["verification"]["status"] == "PASS" and dw["verification"]["normalized_files_verified"] == 17, "deep-wordlists lane verification PASS (17 normalized files)")
+
+    # ---- phase 3: deep hidden gems (non-Chaos CT archive hostnames + candidates + DNS liveness) ----
+    dh_raw = ROOT / "raw/deep-hidden"
+    dh_src = dh_raw / "nyuuzyou-hostnames"
+    dh_prov = [json.loads(x) for x in (dh_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dh_prov) == 8, "deep-hidden raw provenance (8: 6 CT archives + README + HF tree)")
+    dh_bytes = 0
+    for r in dh_prov:
+        p = dh_src / r["filename"]
+        ok(p.exists(), f"deep-hidden raw exists: {r['filename']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-hidden raw bytes: {r['filename']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-hidden raw sha256: {r['filename']}")
+        dh_bytes += len(d)
+    ok(dh_bytes == 4277225907, "deep-hidden raw bytes total 4,277,225,907")
+    dh_archives = [r for r in dh_prov if r["log_id"] not in ("readme", "hf_tree")]
+    ok(len(dh_archives) == 6 and sum(r["bytes"] for r in dh_archives) == 4277219972, "deep-hidden 6 CT archives = 4,277,219,972 B")
+    ok(all(r["http_status"] == 200 and r.get("sha256_matches_hf_lfs_oid") for r in dh_archives), "deep-hidden 6 archives HTTP 200 and sha256 == HF LFS OID")
+    dh_probes = [json.loads(x) for x in (dh_raw / "probes.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dh_probes) == 14, "deep-hidden probes (14)")
+    dhm = json.loads((ROOT / "normalized/deep-hidden/manifest.json").read_text())
+    ok(len(dhm["normalized_files"]) == 26, "deep-hidden normalized manifest (26 files)")
+    for f in dhm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-hidden normalized hash: {p.name}")
+    dh_ex = json.loads((ROOT / "normalized/deep-hidden/extract_stats.json").read_text())
+    ok(dh_ex["global_unique_new_hostnames"] == 399215281, "deep-hidden global unique new hostnames 399,215,281")
+    dh_expected = {"google_argon2017": 27953941, "google_xenon2018": 1089568, "google_xenon2019": 2772325, "trustasia_2022": 1598498, "letsencrypt_oak2022": 233400139, "digicert_nessie2022": 158280947}
+    for log_id, exp in dh_expected.items():
+        st = dh_ex["per_log"][log_id]
+        ok(st["unique_hostnames_not_in_chaos_or_ct_snapshot"] == exp and st["lines_match_upstream"], f"deep-hidden per-log stats: {log_id} ({exp:,})")
+    dh_cs = json.loads((ROOT / "normalized/deep-hidden/candidate_stats.json").read_text())
+    dh_c = dh_cs["counts"]
+    ok(dh_c["scanned_new_hostnames"] == 399215281 and dh_c["in_scope"] == 149731, "deep-hidden candidates scanned 399,215,281; in-scope 149,731")
+    ok(dh_c["in_registry"] == 14165691 and dh_c["high_signal"] == 12082284, "deep-hidden registry candidates 14,165,691; high-signal 12,082,284")
+    ok(dh_c["in_scope_and_registry"] == 134107 and dh_c["high_signal_and_registry"] == 297602 and dh_c["high_signal_and_in_scope"] == 10200, "deep-hidden candidate intersections (134,107 / 297,602 / 10,200)")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/ct_archive_new_hostnames.txt.gz") == 399215281, "deep-hidden union hostname file has 399,215,281 lines")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/in_scope_candidates.csv.gz") - 1 == 149731, "deep-hidden in_scope_candidates rows 149,731")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/registry_candidates.csv.gz") - 1 == 14165691, "deep-hidden registry_candidates rows 14,165,691")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/high_signal_candidates.csv.gz") - 1 == 12082284, "deep-hidden high_signal_candidates rows 12,082,284")
+    dh_ds = json.loads((ROOT / "normalized/deep-hidden/dns_summary.json").read_text())
+    dh_live = json.loads((ROOT / "normalized/deep-hidden/dns_live_hosts.json").read_text())
+    ok(dh_ds["targets"] == 250000 and sum(dh_ds["by_priority"].values()) == 250000, "deep-hidden DNS targets 250,000")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/dns_live.csv.gz") - 1 == 250000, "deep-hidden dns_live.csv.gz rows 250,000")
+    ok(sum(dh_ds["status_counts"].values()) == 250000, "deep-hidden DNS status counts sum to 250,000")
+    ok(dh_ds["live_non_wildcard_total"] == len(dh_live["hosts"]) == dh_live["count"] == sum(dh_ds["live_non_wildcard_by_priority"].values()), "deep-hidden live non-wildcard host list reconciles with DNS summary")
+    dh_txt = (ROOT / "normalized/deep-hidden/dns_live_hosts.txt").read_text().splitlines()
+    ok(len(dh_txt) == 81976 and dh_txt == dh_live["hosts"], "deep-hidden dns_live_hosts.txt = 81,976 hosts in same order as JSON list")
+    ok(dh_ds["by_priority"].get("1") == 128106, "deep-hidden DNS priority-1 in-scope targets = 128,106 non-wildcard")
+    dh_rc = json.loads((ROOT / "normalized/deep-hidden/dns_recheck_summary.json").read_text())
+    ok(dh_rc["checked"] == 81976 and dh_rc["recheck_live_non_wildcard"] == 81885 and dh_rc["recheck_live_pct"] == 99.89, "deep-hidden DNS re-check: 81,976 checked, 81,885 still live (99.89%)")
+    ok(sum(dh_rc["recheck_status_counts"].values()) == 81976 and dh_rc["recheck_live_in_scope"] == 45034 and dh_rc["recheck_live_high_signal_in_scope"] == 4300, "deep-hidden DNS re-check status counts and in-scope totals reconcile")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/dns_recheck_2026-12-21.csv.gz") - 1 == 81976, "deep-hidden DNS re-check rows 81,976")
+    dh_hc = json.loads((ROOT / "normalized/deep-hidden/http_live_summary.json").read_text())
+    ok(dh_hc["targets"] == 4304 and dh_hc["any_http_response"] == 2936 and dh_hc["http_2xx_3xx"] == 1330, "deep-hidden HTTP check: 4,304 targets, 2,936 responded, 1,330 2xx/3xx")
+    ok(sum(dh_hc["class_counts"].values()) == 4304 and dh_hc["class_counts"]["2xx"] == 1317 and dh_hc["class_counts"]["no_http_response"] == 1368, "deep-hidden HTTP class counts sum to 4,304")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/http_live_high_signal_in_scope.csv.gz") - 1 == 4304, "deep-hidden HTTP check rows 4,304")
+    dh_hi = json.loads((ROOT / "normalized/deep-hidden/http_in_scope_summary.json").read_text())
+    ok(dh_hi["targets"] == 45062 and dh_hi["http_2xx_3xx"] == 8591 and dh_hi["any_http_response"] == 18073, "deep-hidden full in-scope HTTP: 45,062 targets, 18,073 responded, 8,591 2xx/3xx")
+    ok(sum(dh_hi["class_counts"].values()) == 45062 and dh_hi["class_counts"]["2xx"] == 8535 and dh_hi["class_counts"]["no_http_response"] == 26989, "deep-hidden full in-scope HTTP class counts sum to 45,062")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/http_live_in_scope_all.csv.gz") - 1 == 45062, "deep-hidden http_live_in_scope_all.csv.gz rows 45,062")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/http_live_in_scope_rest.csv.gz") - 1 == 40758, "deep-hidden http_live_in_scope_rest.csv.gz rows 40,758")
+    dh_sl = json.loads((ROOT / "normalized/deep-hidden/shortlist_summary.json").read_text())
+    ok(dh_sl["count"] == 8568 and dh_sl["high_signal"] == 1330 and dh_sl["tls_ok"] == 8387, "deep-hidden shortlist: 8,568 hosts, 1,330 high-signal, 8,387 TLS-ok")
+    ok(sum(dh_sl["by_cert_age"].values()) == 8568 and dh_sl["by_cert_age"]["fresh_<30d"] == 2088, "deep-hidden shortlist cert-age buckets sum to 8,568")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/shortlist_ranked.csv.gz") - 1 == 8568, "deep-hidden shortlist_ranked.csv.gz rows 8,568")
+    ok(gz_newline_count(ROOT / "normalized/deep-hidden/tls_shortlist.csv.gz") - 1 == 8568, "deep-hidden tls_shortlist.csv.gz rows 8,568")
+
+    # ---- phase 4: deep cloud-cert hostnames (Trickest Cloud SSL database, MIT) ----
+    dcc_raw = ROOT / "raw/deep-cloudcerts"
+    dcc_src = dcc_raw / "trickest-cloud"
+    dcc_prov = [json.loads(x) for x in (dcc_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dcc_prov) == 3213, "deep-cloudcerts raw provenance (3,213: 3,210 CSVs + LICENSE + README + commit)")
+    dcc_bytes = 0
+    for r in dcc_prov:
+        p = dcc_src / r["path"]
+        ok(p.exists(), f"deep-cloudcerts raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-cloudcerts raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-cloudcerts raw sha256: {r['path']}")
+        dcc_bytes += len(d)
+    ok(dcc_bytes == 1476943039, "deep-cloudcerts raw bytes total 1,476,943,039")
+    dcc_meta = json.loads((dcc_raw / "source_meta.json").read_text())
+    ok(dcc_meta["commit"] == "950a06122aa4cf14328a4a88b9823aad2dac9c33" and dcc_meta["license"].startswith("MIT"), "deep-cloudcerts source commit 950a0612 and MIT licence recorded")
+    dcc_probes = [json.loads(x) for x in (dcc_raw / "probes.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dcc_probes) == 13, "deep-cloudcerts probes (13)")
+    dccm = json.loads((ROOT / "normalized/deep-cloudcerts/manifest.json").read_text())
+    ok(len(dccm["normalized_files"]) == 18, "deep-cloudcerts normalized manifest (18 files)")
+    for f in dccm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-cloudcerts normalized hash: {p.name}")
+    dcc_ex = json.loads((ROOT / "normalized/deep-cloudcerts/extract_stats.json").read_text())
+    ok(dcc_ex["rows"] == 10317018 and dcc_ex["error_rows"] == 0 and dcc_ex["files"] == 3210, "deep-cloudcerts parsed 3,210 CSVs / 10,317,018 rows / 0 errors")
+    ok(dcc_ex["unique_hostnames_cn_or_san"] == 4690228 and dcc_ex["unique_wildcard_shaped"] == 954240 and dcc_ex["unique_ips"] == 9751005, "deep-cloudcerts hostnames 4,690,228 / wildcards 954,240 / IPs 9,751,005")
+    ok(dcc_ex["new_vs_chaos_and_ct_snapshot"] == 4657827 and dcc_ex["overlap_with_ct_archive_union"] == 634037 and dcc_ex["new_vs_chaos_ct_snapshot_and_ct_archive"] == 4023790, "deep-cloudcerts new hostnames: 4,657,827 vs Chaos/CT snapshot; 634,037 in CT archive; 4,023,790 new overall")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_hostnames_all.txt.gz") == 4690228, "deep-cloudcerts all-hostnames file has 4,690,228 lines")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_new_hostnames.txt.gz") == 4023790, "deep-cloudcerts new-hostnames file has 4,023,790 lines")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_wildcards.txt.gz") == 954240, "deep-cloudcerts wildcard file has 954,240 lines")
+    dcc_cs = json.loads((ROOT / "normalized/deep-cloudcerts/candidate_stats.json").read_text())
+    dcc_c = dcc_cs["counts"]
+    ok(dcc_c["in_scope"] == 17895 and dcc_c["in_registry"] == 1054601 and dcc_c["high_signal"] == 562338, "deep-cloudcerts candidates: in-scope 17,895 / registry 1,054,601 / high-signal 562,338")
+    ok(dcc_c["in_scope_and_registry"] == 17202 and dcc_c["high_signal_and_registry"] == 48515 and dcc_c["high_signal_and_in_scope"] == 1582, "deep-cloudcerts candidate intersections (17,202 / 48,515 / 1,582)")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_in_scope_candidates.csv.gz") - 1 == 17895, "deep-cloudcerts in-scope candidates rows 17,895")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_registry_candidates.csv.gz") - 1 == 1054601, "deep-cloudcerts registry candidates rows 1,054,601")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_high_signal_candidates.csv.gz") - 1 == 562338, "deep-cloudcerts high-signal candidates rows 562,338")
+    dcc_ds = json.loads((ROOT / "normalized/deep-cloudcerts/trickest_dns_summary.json").read_text())
+    ok(dcc_ds["targets"] == 64964 and sum(dcc_ds["status_counts"].values()) == 64964, "deep-cloudcerts DNS targets 64,964 and status counts reconcile")
+    ok(dcc_ds["live_non_wildcard_total"] == 46498 and dcc_ds["live_non_wildcard_by_priority"].get("1") == 10100 and dcc_ds["live_non_wildcard_by_priority"].get("2") == 36398, "deep-cloudcerts DNS live non-wildcard 46,498 (in-scope 10,100; high-signal∩registry 36,398)")
+    ok(dcc_ds["wildcard_roots_checked"] == 4866 and dcc_ds["wildcard_roots_detected"] == 398, "deep-cloudcerts wildcard roots checked 4,866 / detected 398")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_dns_live.csv.gz") - 1 == 64964, "deep-cloudcerts DNS live table rows 64,964")
+    dcc_live_txt = (ROOT / "normalized/deep-cloudcerts/trickest_dns_live_hosts.txt").read_text().splitlines()
+    ok(len(dcc_live_txt) == 46498, "deep-cloudcerts DNS live hosts list 46,498 lines")
+    dcc_http = json.loads((ROOT / "normalized/deep-cloudcerts/trickest_http_summary.json").read_text())
+    ok(dcc_http["targets"] == 10100 and dcc_http["any_http_response"] == 8393 and dcc_http["http_2xx_3xx"] == 2717, "deep-cloudcerts HTTP: 10,100 targets, 8,393 responded, 2,717 2xx/3xx")
+    ok(sum(dcc_http["class_counts"].values()) == 10100 and dcc_http["class_counts"]["2xx"] == 2671 and dcc_http["class_counts"]["no_http_response"] == 1707, "deep-cloudcerts HTTP class counts sum to 10,100")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_http_in_scope_live.csv.gz") - 1 == 10100, "deep-cloudcerts HTTP table rows 10,100")
+    # ---- phase-4 follow-up: bulk DNS over all 4,023,790 new hostnames + HTTP for high-signal∩registry live hosts
+    dcc_bulk = json.loads((ROOT / "normalized/deep-cloudcerts/trickest_dns_all_summary.json").read_text())
+    ok(dcc_bulk["targets"] == 4023790 and sum(dcc_bulk["status_counts"].values()) == 4023790, "deep-cloudcerts bulk DNS targets 4,023,790 and status counts reconcile")
+    ok(dcc_bulk["status_counts"]["resolved"] == 2759470 and dcc_bulk["status_counts"]["nxdomain"] == 1127464 and dcc_bulk["status_counts"]["cname_only"] == 2202, "deep-cloudcerts bulk DNS statuses: resolved 2,759,470 / NXDOMAIN 1,127,464 / cname-only 2,202")
+    ok(dcc_bulk["status_counts"]["noanswer"] == 119241 and dcc_bulk["status_counts"]["timeout"] == 6484 and dcc_bulk["status_counts"]["rcode_2"] == 8929, "deep-cloudcerts bulk DNS: no-answer 119,241 / timeout 6,484 / SERVFAIL 8,929")
+    ok(dcc_bulk["live_total"] == 2761672 and dcc_bulk["live_non_wildcard"] == 2747921, "deep-cloudcerts bulk DNS live: 2,761,672 total / 2,747,921 non-wildcard")
+    ok(sum(dcc_bulk["live_by_class"].values()) == 2761672 and sum(dcc_bulk["live_non_wildcard_by_class"].values()) == 2747921, "deep-cloudcerts bulk DNS live-by-class counts sum to totals")
+    ok(dcc_bulk["live_non_wildcard_by_class"]["in_scope"] == 10101 and dcc_bulk["live_non_wildcard_by_class"]["high_signal"] == 494492 and dcc_bulk["live_non_wildcard_by_class"]["registry"] == 486564 and dcc_bulk["live_non_wildcard_by_class"]["other"] == 1756764, "deep-cloudcerts bulk DNS live non-wildcard by class (in-scope 10,101; high-signal 494,492; registry 486,564; other 1,756,764)")
+    ok(dcc_bulk["wildcard_roots_from_prioritised_pass"] == 398 and dcc_bulk["live_excluded_by_known_wildcard_roots"] == 13751, "deep-cloudcerts bulk DNS wildcard-root exclusion: 398 roots / 13,751 live hosts excluded")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_dns_all.csv.gz") - 1 == 4023790, "deep-cloudcerts bulk DNS table rows 4,023,790")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_dns_all_live.txt.gz") == 2747921, "deep-cloudcerts bulk DNS live hosts list 2,747,921 lines")
+    dcc_h2 = json.loads((ROOT / "normalized/deep-cloudcerts/trickest_http_p2_summary.json").read_text())
+    ok(dcc_h2["targets"] == 36398 and dcc_h2["any_http_response"] == 29179 and dcc_h2["http_2xx_3xx"] == 8606, "deep-cloudcerts P2 HTTP: 36,398 targets, 29,179 responded, 8,606 2xx/3xx")
+    ok(sum(dcc_h2["class_counts"].values()) == 36398 and dcc_h2["class_counts"]["2xx"] == 8555 and dcc_h2["class_counts"]["no_http_response"] == 7219, "deep-cloudcerts P2 HTTP class counts sum to 36,398")
+    ok(gz_newline_count(ROOT / "normalized/deep-cloudcerts/trickest_http_high_signal_registry_live.csv.gz") - 1 == 36398, "deep-cloudcerts P2 HTTP table rows 36,398")
+
+
+    # ---- phase-5 deep hostnames: Argon 2018 CT archive + Common Crawl host web graph + Trickest Inventory
+    dhs_raw = ROOT / "raw/deep-hostnames"
+    dhs_prov = [json.loads(x) for x in (dhs_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dhs_prov) == 903, "deep-hostnames raw provenance (903 records: 3 argon + 50 CC vertices + 840 Trickest hostnames + 10 metadata/docs)")
+    dhs_bytes = 0
+    dhs_ds = {}
+    for r in dhs_prov:
+        p = dhs_raw / r["path"]
+        ok(p.exists(), f"deep-hostnames raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-hostnames raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-hostnames raw sha256: {r['path']}")
+        dhs_bytes += len(d)
+        dhs_ds[r["dataset"]] = dhs_ds.get(r["dataset"], 0) + 1
+    ok(dhs_bytes == 9230088440, "deep-hostnames raw provenance bytes total 9,230,088,440")
+    ok(dhs_ds.get("nyuuzyou-hostnames-argon2018") == 3 and dhs_ds.get("commoncrawl-webgraph") == 50 and dhs_ds.get("commoncrawl-webgraph-meta") == 3 and dhs_ds.get("trickest-inventory-hostnames") == 840 and dhs_ds.get("trickest-inventory-meta") == 7, "deep-hostnames provenance dataset composition (3 / 50 / 3 / 840 / 7)")
+    dhs_meta = json.loads((dhs_raw / "source_meta.json").read_text())
+    ok(dhs_meta["sources"]["argon2018"]["sha256"] == "f8d707e680cc19fd8db136abe01ea6473b8b755dbc962302b4077228a128facd" and dhs_meta["sources"]["argon2018"]["bytes"] == 7201849625, "deep-hostnames argon2018 source sha256/bytes recorded (HF LFS OID)")
+    ok(dhs_meta["sources"]["commoncrawl_webgraph"]["host_nodes"] == 229409498 and dhs_meta["sources"]["commoncrawl_webgraph"]["vertex_files"] == 48, "deep-hostnames CC host graph source: 229,409,498 nodes / 48 vertex files")
+    ok(dhs_meta["sources"]["trickest_inventory"]["hostnames_files"] == 840 and dhs_meta["sources"]["trickest_inventory"]["repo_commit"] == "6bf2fd954cf7c859087dd68e1bc00b216fde4470", "deep-hostnames Trickest Inventory source: 840 files / commit 6bf2fd95")
+    dhsm = json.loads((ROOT / "normalized/deep-hostnames/manifest.json").read_text())
+    ok(len(dhsm["normalized_files"]) == 9, "deep-hostnames normalized manifest (9 artifacts)")
+    for f in dhsm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-hostnames normalized hash: {p.name}")
+    dhs_ex = json.loads((ROOT / "normalized/deep-hostnames/extract_stats.json").read_text())
+    ok(dhs_ex["prior_union_hostnames"] == 412482759, "deep-hostnames prior union 412,482,759 hostnames")
+    ok(dhs_ex["argon2018"]["lines"] == 1405659037 and dhs_ex["argon2018"]["empty_lines"] == 1 and dhs_ex["argon2018"]["wildcard_shaped_lines"] == 231584327, "Argon 2018 lines 1,405,659,037 (wildcard-shaped 231,584,327; 1 empty)")
+    ok(dhs_ex["argon2018"]["unique_hostnames"] == 251815422 and dhs_ex["argon2018"]["new_vs_prior"] == 185577731, "Argon 2018 unique 251,815,422 / new vs prior 185,577,731")
+    ok(dhs_ex["commoncrawl_hostgraph"]["vertex_lines"] == 229409498 and dhs_ex["commoncrawl_hostgraph"]["invalid_or_skipped"] == 1 and dhs_ex["commoncrawl_hostgraph"]["unique_valid_hostnames"] == 229409497, "CC host graph vertices 229,409,498 (invalid 1) / unique valid 229,409,497")
+    ok(dhs_ex["commoncrawl_hostgraph"]["new_vs_prior"] == 188596332 and dhs_ex["commoncrawl_hostgraph"]["new_after_argon"] == 176576565, "CC host graph new vs prior 188,596,332 / new after Argon 176,576,565")
+    ok(dhs_ex["trickest_inventory"]["hostnames_files"] == 840 and dhs_ex["trickest_inventory"]["lines"] == 7693007 and dhs_ex["trickest_inventory"]["invalid_skipped"] == 603, "Trickest Inventory 840 files / 7,693,007 lines / 603 invalid skipped")
+    ok(dhs_ex["trickest_inventory"]["unique_hostnames"] == 7557828 and dhs_ex["trickest_inventory"]["new_vs_prior"] == 6439517 and dhs_ex["trickest_inventory"]["new_after_argon_and_cc"] == 6395979, "Trickest Inventory unique 7,557,828 / new 6,439,517 / after argon+CC 6,395,979")
+    ok(dhs_ex["phase5_new_hostnames"] == 368550275 and dhs_ex["phase5_new_equals"] == 368550275 and dhs_ex["union_check"]["prior_plus_phase5"] == 781033034, "phase-5 new 368,550,275; prior+new = 781,033,034")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/phase5_new_hostnames.txt.gz") == 368550275, "phase5_new_hostnames.txt.gz rows 368,550,275")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/argon2018_new_hostnames.txt.gz") == 185577731, "argon2018_new_hostnames.txt.gz rows 185,577,731")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/cc_hostgraph_new_hostnames.txt.gz") == 176576565, "cc_hostgraph_new_hostnames.txt.gz rows 176,576,565")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/trickest_inventory_new_hostnames.txt.gz") == 6395979, "trickest_inventory_new_hostnames.txt.gz rows 6,395,979")
+    dhs_cs = json.loads((ROOT / "normalized/deep-hostnames/candidate_stats.json").read_text())
+    dhs_c = dhs_cs["counts"]
+    ok(dhs_c["scanned_new_hostnames"] == 368550275 and dhs_c["wildcard_shaped"] == 12344231, "phase-5 candidate scan 368,550,275 / wildcard-shaped 12,344,231")
+    ok(dhs_c["in_scope"] == 5589044 and dhs_c["in_registry"] == 15906211 and dhs_c["high_signal"] == 6050853, "phase-5 candidates: in-scope 5,589,044 / registry 15,906,211 / high-signal 6,050,853")
+    ok(dhs_c["in_scope_and_registry"] == 5572077 and dhs_c["high_signal_and_registry"] == 163331 and dhs_c["high_signal_and_in_scope"] == 20936, "phase-5 candidate intersections (5,572,077 / 163,331 / 20,936)")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/in_scope_candidates.csv.gz") - 1 == 5589044, "phase-5 in-scope candidate rows 5,589,044")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/registry_candidates.csv.gz") - 1 == 15906211, "phase-5 registry candidate rows 15,906,211")
+    ok(gz_newline_count(ROOT / "normalized/deep-hostnames/high_signal_candidates.csv.gz") - 1 == 6050853, "phase-5 high-signal candidate rows 6,050,853")
+    dhs_probes = [json.loads(x) for x in (dhs_raw / "probes.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dhs_probes) == 14, "deep-hostnames probes.jsonl (14 records)")
+
+
+    # ---- phase-6 deep web graphs: earlier Common Crawl host-level web graph release
+    dwg_raw = ROOT / "raw/deep-webgraph"
+    dwg_prov = [json.loads(x) for x in (dwg_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dwg_prov) == 18, "deep-webgraph raw provenance (18 records: release index + paths + 16 host vertex files)")
+    dwg_bytes = 0
+    for r in dwg_prov:
+        p = dwg_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph raw sha256: {r['path']}")
+        dwg_bytes += len(d)
+    ok(dwg_bytes == 4957156510, "deep-webgraph raw provenance bytes total 4,957,156,510")
+    dwg_meta = json.loads((dwg_raw / "source_meta.json").read_text())
+    ok(dwg_meta["releases"][0]["id"] == "cc-main-2025-jun-jul-aug" and dwg_meta["releases"][0]["nodes"] == 691059743 and dwg_meta["releases"][0]["vertices_files"] == 16, "deep-webgraph release cc-main-2025-jun-jul-aug: 691,059,743 nodes / 16 vertex files")
+    dwgm = json.loads((ROOT / "normalized/deep-webgraph/manifest.json").read_text())
+    ok(len(dwgm["normalized_files"]) == 6, "deep-webgraph normalized manifest (6 artifacts)")
+    for f in dwgm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph normalized hash: {p.name}")
+    dwg_ex = json.loads((ROOT / "normalized/deep-webgraph/extract_stats.json").read_text())
+    dwg_r = dwg_ex["releases"][0]
+    ok(dwg_ex["prior_union_hostnames"] == 781033034 and dwg_ex["prior_union_matches"], "deep-webgraph prior union 781,033,034")
+    ok(dwg_r["vertex_lines"] == 691059743 and dwg_r["invalid_or_skipped"] == 1 and dwg_r["unique_valid_hostnames"] == 691059742, "deep-webgraph vertices 691,059,743 (invalid 1) / unique valid 691,059,742")
+    ok(dwg_r["new_vs_prior"] == 563595777 and dwg_ex["all_release_unique_hostnames"] == 691059742, "deep-webgraph new vs prior 563,595,777; all-release unique 691,059,742")
+    ok(dwg_ex["phase6_new_hostnames"] == 563595777 and dwg_ex["running_total"] == 1344628811, "phase-6 new 563,595,777; running total 1,344,628,811")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph/phase6_new_hostnames.txt.gz") == 563595777, "phase6_new_hostnames.txt.gz rows 563,595,777")
+    dwg_cs = json.loads((ROOT / "normalized/deep-webgraph/candidate_stats.json").read_text())
+    dwg_c = dwg_cs["counts"]
+    ok(dwg_c["scanned_new_hostnames"] == 563595777, "phase-6 candidate scan 563,595,777")
+    ok(dwg_c["in_scope"] == 1896535 and dwg_c["in_registry"] == 4296206 and dwg_c["high_signal"] == 1208727, "phase-6 candidates: in-scope 1,896,535 / registry 4,296,206 / high-signal 1,208,727")
+    ok(dwg_c["in_scope_and_registry"] == 1893644 and dwg_c["high_signal_and_registry"] == 22461 and dwg_c["high_signal_and_in_scope"] == 1069, "phase-6 candidate intersections (1,893,644 / 22,461 / 1,069)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph/in_scope_candidates.csv.gz") - 1 == 1896535, "phase-6 in-scope candidate rows 1,896,535")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph/registry_candidates.csv.gz") - 1 == 4296206, "phase-6 registry candidate rows 4,296,206")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph/high_signal_candidates.csv.gz") - 1 == 1208727, "phase-6 high-signal candidate rows 1,208,727")
+    dwg_probes = [json.loads(x) for x in (dwg_raw / "probes.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dwg_probes) == 15, "deep-webgraph probes.jsonl (15 records)")
+
+
+    # ---- bugbounty consolidated subdomain lane
+    bb = ROOT / "normalized/bugbounty"
+    bbm = json.loads((bb / "manifest.json").read_text())
+    ok(len(bbm["normalized_files"]) == 10, "bugbounty normalized manifest (10 artifacts)")
+    for f in bbm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"bugbounty normalized hash: {p.name}")
+    bbs = json.loads((bb / "summary.json").read_text())
+    bi = bbs["in_scope"]; br = bbs["registry"]
+    ok(bi["rows_unique"] == 10446603 and bi["duplicates_skipped"] == 0, "bugbounty in-scope unique rows 10,446,603 (duplicates 0)")
+    ok(bi["valid_nonwildcard_hostnames"] == 10423097 and bi["subdomains_nonwildcard"] == 10415401, "bugbounty in-scope valid non-wildcard 10,423,097 / subdomains 10,415,401")
+    ok(bi["high_signal_in_scope"] == 87828 and bi["dns_resolved_or_cname"] == 62107, "bugbounty in-scope high-signal 87,828 / DNS resolved+cname 62,107")
+    ok(bi["roots_with_hostnames"] == 9714, "bugbounty in-scope distinct roots 9,714")
+    ok(bi["by_phase_rows"] == {"1": 2793398, "3": 149731, "4": 17895, "5": 5589044, "6": 1896535}, "bugbounty in-scope by phase: 2,793,398 / 149,731 / 17,895 / 5,589,044 / 1,896,535")
+    ok(br["rows_total"] == 44394248 and br["unique_hostnames_sorted"] == 44394248, "bugbounty registry rows/unique 44,394,248")
+    ok(br["valid_nonwildcard"] == 29760339 and br["high_signal_registry"] == 531909 and br["roots_with_hostnames"] == 111790, "bugbounty registry valid non-wildcard 29,760,339 / high-signal 531,909 / roots 111,790")
+    ok(gz_csv_rows(bb / "in_scope_candidates.csv.gz") == 10446603, "bugbounty in_scope_candidates.csv.gz rows 10,446,603")
+    ok(gz_newline_count(bb / "in_scope_hostnames.txt.gz") == 10446603, "bugbounty in_scope_hostnames.txt.gz rows 10,446,603")
+    ok(gz_newline_count(bb / "in_scope_valid_nonwildcard_hostnames.txt.gz") == 10423097, "bugbounty valid non-wildcard list rows 10,423,097")
+    ok(gz_newline_count(bb / "in_scope_subdomains_nonwildcard.txt.gz") == 10415401, "bugbounty subdomains list rows 10,415,401")
+    ok(gz_csv_rows(bb / "high_signal_in_scope.csv.gz") == 87828 and gz_newline_count(bb / "high_signal_in_scope_hostnames.txt.gz") == 87828, "bugbounty high-signal in-scope list rows 87,828")
+    ok(gz_newline_count(bb / "registry_hostnames.txt.gz") == 44394248, "bugbounty registry_hostnames.txt.gz rows 44,394,248")
+    ok(gz_newline_count(bb / "high_signal_registry_hostnames.txt.gz") == 531909, "bugbounty high_signal_registry_hostnames.txt.gz rows 531,909")
+    ok(gz_csv_rows(bb / "by_root.csv.gz") == 9714 and gz_csv_rows(bb / "registry_by_root.csv.gz") == 111790, "bugbounty by_root 9,714 / registry_by_root 111,790 rows")
+
+
+    # ---- bugbounty liveness probe lane
+    bp = ROOT / "normalized/bugbounty-probe"
+    bpm = json.loads((bp / "manifest.json").read_text())
+    ok(len(bpm["normalized_files"]) == 11, "bugbounty-probe normalized manifest (11 artifacts)")
+    for f in bpm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"bugbounty-probe normalized hash: {p.name}")
+    bps = json.loads((bp / "summary.json").read_text())
+    bpd = bps["dns"]; bph = bps["http"]
+    ok(bpd["targets_total"] == 10423097 and bpd["live_total"] == 7850986, "bugbounty-probe DNS targets 10,423,097 / live 7,850,986")
+    ok(bpd["status_counts"]["resolved"] == 7682243 and bpd["status_counts"]["cname_only"] == 168743 and bpd["status_counts"]["nxdomain"] == 1753419 and bpd["status_counts"]["noanswer"] == 529902 and bpd["status_counts"]["timeout"] == 131920 and bpd["status_counts"]["rcode_2"] == 145270, "bugbounty-probe DNS status counts (resolved 7,682,243 / cname_only 168,743 / nxdomain 1,753,419 / noanswer 529,902 / timeout 131,920 / rcode_2 145,270)")
+    ok(bpd["wildcard_roots_detected"] == 1263 and bpd["hosts_under_wildcard_roots"] == 6137163 and bpd["live_under_wildcard_roots"] == 5957935, "bugbounty-probe wildcard roots 1,263 / hosts under wildcard roots 6,137,163 / live under wildcard 5,957,935")
+    ok(bpd["hosts_under_nonwildcard_roots"] == 4285934 and bpd["live_under_nonwildcard_roots"] == 1509415 and bpd["live_skipped_non_public_ip"] == 392704 and bpd["roots_with_live_nonwildcard_hosts"] == 6530, "bugbounty-probe non-wildcard hosts 4,285,934 / live public-IP 1,509,415 / non-public skipped 392,704 / roots 6,530")
+    ok(bpd["high_signal_total"] == 87828 and bpd["high_signal_live"] == 40696 and bpd["wildcard_sample_hosts"] == 5490, "bugbounty-probe high-signal 87,828 total / 40,696 live; wildcard sample 5,490")
+    ok(gz_csv_rows(bp / "dns_all.csv.gz") == 10423097, "bugbounty-probe dns_all.csv.gz rows 10,423,097")
+    ok(gz_newline_count(bp / "dns_live_nonwildcard_hosts.txt.gz") == 1509415, "bugbounty-probe dns_live_nonwildcard_hosts.txt.gz rows 1,509,415")
+    ok(gz_newline_count(bp / "http_targets_nonwildcard.tsv.gz") == 1509415, "bugbounty-probe http_targets_nonwildcard.tsv.gz rows 1,509,415")
+    ok(gz_newline_count(bp / "http_targets_wildcard_sample.tsv.gz") == 5490, "bugbounty-probe http_targets_wildcard_sample.tsv.gz rows 5,490")
+    ok(gz_csv_rows(bp / "wildcard_roots.csv.gz") == 9714, "bugbounty-probe wildcard_roots.csv.gz rows 9,714")
+    ok(bph["high_signal"]["rows"] == 38311 and bph["high_signal"]["responded"] == 28579, "bugbounty-probe high-signal HTTP: 38,311 probed / 28,579 responded")
+    ok(bph["nonwildcard_sample"]["rows"] == 12671 and bph["nonwildcard_sample"]["responded"] == 10394, "bugbounty-probe non-wildcard sample HTTP: 12,671 probed / 10,394 responded")
+    ok(bph["wildcard_sample"]["rows"] == 5490 and bph["wildcard_sample"]["responded"] == 4574, "bugbounty-probe wildcard sample HTTP: 5,490 probed / 4,574 responded")
+    ok(gz_csv_rows(bp / "http_high_signal.csv.gz") == 38311 and gz_csv_rows(bp / "http_nonwildcard_sample.csv.gz") == 12671 and gz_csv_rows(bp / "http_wildcard_sample.csv.gz") == 5490, "bugbounty-probe HTTP CSV rows: 38,311 / 12,671 / 5,490")
+
+
+    # ---- focused target extracts: PayPal + Epic Games
+    tg = ROOT / "normalized/targets/paypal-epicgames"
+    tgm = json.loads((tg / "manifest.json").read_text())
+    ok(len(tgm["normalized_files"]) == 11, "targets/paypal-epicgames normalized manifest (11 artifacts)")
+    for f in tgm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"targets normalized hash: {p.name}")
+    tgs = json.loads((tg / "summary.json").read_text())
+    tp = tgs["groups"]["paypal"]; te = tgs["groups"]["epicgames"]
+    ok(tp["in_scope_rows"] == 9379 and tp["valid_nonwildcard"] == 9364 and tp["subdomains_nonwildcard"] == 9360 and tp["high_signal_subdomains"] == 1137, "targets PayPal: rows 9,379 / valid non-wildcard 9,364 / subdomains 9,360 / high-signal 1,137")
+    ok(tp["dns_live"] == 1801 and tp["dns_live_public_ip_probed"] == 1789 and tp["http_answered"] == 962 and tp["http_answered_pct"] == 53.8, "targets PayPal: DNS live 1,801 / HTTP probed 1,789 / answered 962 (53.8%)")
+    ok(te["in_scope_rows"] == 5776 and te["valid_nonwildcard"] == 5648 and te["subdomains_nonwildcard"] == 5646 and te["high_signal_subdomains"] == 241, "targets Epic Games: rows 5,776 / valid non-wildcard 5,648 / subdomains 5,646 / high-signal 241")
+    ok(te["dns_live"] == 1525 and te["dns_live_public_ip_probed"] == 1143 and te["http_answered"] == 801 and te["http_answered_pct"] == 70.1, "targets Epic Games: DNS live 1,525 / HTTP probed 1,143 / answered 801 (70.1%)")
+    ok(tgs["paypalinc_registry_only"]["hostnames"] == 2528 and tgs["paypalinc_registry_only"]["valid_nonwildcard"] == 2525, "targets paypalinc registry-only 2,528 hostnames / 2,525 valid")
+    ok(gz_newline_count(tg / "paypal_subdomains.txt.gz") == 9360 and gz_newline_count(tg / "paypal_valid_nonwildcard_hostnames.txt.gz") == 9364 and gz_newline_count(tg / "paypal_high_signal_subdomains.txt.gz") == 1137 and gz_csv_rows(tg / "paypal_candidates.csv.gz") == 9379, "targets PayPal file rows: subdomains 9,360 / valid 9,364 / high-signal 1,137 / candidates 9,379")
+    ok(gz_newline_count(tg / "epicgames_subdomains.txt.gz") == 5646 and gz_newline_count(tg / "epicgames_valid_nonwildcard_hostnames.txt.gz") == 5648 and gz_newline_count(tg / "epicgames_high_signal_subdomains.txt.gz") == 241 and gz_csv_rows(tg / "epicgames_candidates.csv.gz") == 5776, "targets Epic file rows: subdomains 5,646 / valid 5,648 / high-signal 241 / candidates 5,776")
+    ok(gz_csv_rows(tg / "http_paypal.csv.gz") == 1789 and gz_csv_rows(tg / "http_epicgames.csv.gz") == 1143, "targets HTTP CSV rows: paypal 1,789 / epicgames 1,143")
+    ok(gz_newline_count(tg / "paypalinc_registry_only.txt.gz") == 2528, "targets paypalinc_registry_only.txt.gz rows 2,528")
+
+
+    # ---- hidden gems lane (deep-source high-signal live hosts)
+    hg = ROOT / "normalized/hidden-gems"
+    hgm = json.loads((hg / "manifest.json").read_text())
+    ok(len(hgm["normalized_files"]) == 15, "hidden-gems normalized manifest (15 artifacts)")
+    for f in hgm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"hidden-gems normalized hash: {p.name}")
+    hgs = json.loads((hg / "summary.json").read_text())
+    hc = hgs["counts"]
+    ok(hc["deep_high_signal_http_rows"] == 14282 and hc["deep_answered"] == 11438 and hc["deep_wildcard_root_rows"] == 2574, "hidden-gems deep rows 14,282 / answered 11,438 / wildcard-root 2,574")
+    ok(hc["ranked_gems"] == 389 and hc["top_gems_score_ge_15"] == 52, "hidden-gems ranked 389 / top (score>=15) 52")
+    ok(hc["by_phase_ranked"] == {"5": 196, "3": 130, "4": 53, "6": 10}, "hidden-gems ranked by phase: 5=196 / 3=130 / 4=53 / 6=10")
+    ok(hc["by_status_ranked"] == {"200": 374, "403": 9, "401": 3, "302": 3}, "hidden-gems ranked by status: 200=374 / 403=9 / 401=3 / 302=3")
+    ok(hc["by_category"] == {"admin_panel": 160, "login_portal": 154, "api_docs": 54, "cicd_observability": 29, "auth_required": 12}, "hidden-gems categories: admin 160 / login 154 / api_docs 54 / cicd 29 / auth_required 12")
+    ok(gz_csv_rows(hg / "deep_high_signal_http.csv.gz") == 14282 and gz_csv_rows(hg / "hidden_gems_ranked.csv.gz") == 389 and gz_newline_count(hg / "hidden_gems_ranked_hostnames.txt.gz") == 389, "hidden-gems file rows: deep 14,282 / ranked 389 / ranked hostnames 389")
+    ok(gz_csv_rows(hg / "top_hidden_gems.csv.gz") == 52 and gz_newline_count(hg / "top_hidden_gems.txt.gz") == 52, "hidden-gems top files rows 52")
+    ok(gz_csv_rows(hg / "gems_admin_panel.csv.gz") == 160 and gz_newline_count(hg / "gems_admin_panel.txt.gz") == 160 and gz_csv_rows(hg / "gems_login_portal.csv.gz") == 154 and gz_newline_count(hg / "gems_login_portal.txt.gz") == 154 and gz_csv_rows(hg / "gems_api_docs.csv.gz") == 54 and gz_newline_count(hg / "gems_api_docs.txt.gz") == 54 and gz_csv_rows(hg / "gems_cicd_observability.csv.gz") == 29 and gz_newline_count(hg / "gems_cicd_observability.txt.gz") == 29 and gz_csv_rows(hg / "gems_auth_required.csv.gz") == 12 and gz_newline_count(hg / "gems_auth_required.txt.gz") == 12, "hidden-gems category file rows: admin 160 / login 154 / api_docs 54 / cicd 29 / auth 12")
+
+
+    # ---- chaos-like per-programme database
+    cl = ROOT / "normalized/chaos-like"
+    clm = json.loads((cl / "manifest.json").read_text())
+    ok(len(clm["top_level_files"]) == 4, "chaos-like top-level manifest (4 files)")
+    for f in clm["top_level_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"chaos-like top-level hash: {p.name}")
+    cls = json.loads((cl / "summary.json").read_text())
+    ok(cls["programs_total"] == 910 and cls["programs_with_subdomains"] == 796, "chaos-like programmes 910 total / 796 with subdomains")
+    ok(cls["total_in_scope_rows"] == 10446603 and cls["total_subdomain_memberships"] == 14872503, "chaos-like in-scope rows 10,446,603 / subdomain memberships 14,872,503")
+    ok(cls["total_live_memberships"] == 7931949 and cls["total_high_signal_memberships"] == 163765, "chaos-like live memberships 7,931,949 / high-signal memberships 163,765")
+    ok(cls["total_http_probed_memberships"] == 59137 and cls["total_http_answered_memberships"] == 46211, "chaos-like HTTP probed memberships 59,137 / answered 46,211")
+    ok(cls["multi_program_hostnames"] == 340024 and cls["no_match_rows"] == 98, "chaos-like multi-programme hostnames 340,024 / unmatched rows 98")
+    ok(cls["zip_files"] == 910 and cls["zip_total_bytes"] == 130218208, "chaos-like programme zips 910 / 130,218,208 bytes")
+    cli = json.loads((cl / "index.json").read_text())
+    ok(cli["programs_total"] == 910 and len(cli["programs"]) == 910, "chaos-like index.json has 910 programme entries")
+    ok(sum(x["subdomains"] for x in cli["programs"]) == 14872503 and sum(x["subdomains_live"] for x in cli["programs"]) == 7931949 and sum(x["subdomains_high_signal"] for x in cli["programs"]) == 163765, "chaos-like index sums reconcile (subdomains/live/high-signal)")
+    zips = [cl / x["zip_path"] for x in cli["programs"]]
+    ok(all(p.exists() for p in zips) and len(zips) == 910 and sum(p.stat().st_size for p in zips) == 130218208, "chaos-like all 910 programme zips exist with total bytes 130,218,208")
+    ok(gz_csv_rows(cl / "program_summary.csv.gz") == 910 and gz_csv_rows(cl / "program_wildcards.csv.gz") == 3727 and gz_csv_rows(cl / "program_domains.csv.gz") == 39247, "chaos-like CSV rows: summary 910 / wildcards 3,727 / domains 39,247")
+    az = cli["programs"][0]
+    with zipfile.ZipFile(cl / az["zip_path"]) as z:
+        names = set(z.namelist())
+        ok({"subdomains.txt", "subdomains_live.txt", "subdomains_high_signal.txt", "domains.txt", "wildcards.txt", "http_probed.csv"} <= names, "chaos-like sample zip has the 6 expected files")
+        with z.open("subdomains.txt") as fh:
+            n = sum(1 for _ in fh)
+        ok(n == az["subdomains"], f"chaos-like sample zip subdomains.txt rows match index ({n:,})")
+
+    print(f"\nALL CHECKS PASSED ({checks} assertions)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except AssertionError as e:
+        print("VERIFICATION FAILED:", e)
+        sys.exit(1)

@@ -1,0 +1,977 @@
+{
+  "generated_at_utc": "2026-12-24T12:08:39+00:00",
+  "lane": "bugbounty",
+  "title": "Consolidated bug-bounty subdomains: in-scope candidates, registry candidates and high-signal shortlists from phases 1,3,4,5,6",
+  "scope_snapshot": "2026-12-21 bug-bounty scope snapshot (38,175 scope domains + 3,379 simple entries + 157 complex wildcard entries; see scripts/collect_deep_hidden.py load_scope)",
+  "in_scope": {
+    "rows_unique": 10446603,
+    "duplicates_skipped": 0,
+    "all_hostnames_sorted": 10446603,
+    "valid_nonwildcard_hostnames": 10423097,
+    "subdomains_nonwildcard": 10415401,
+    "high_signal_in_scope": 87828,
+    "by_phase_rows": {
+      "1": 2793398,
+      "3": 149731,
+      "4": 17895,
+      "5": 5589044,
+      "6": 1896535
+    },
+    "by_phase_valid_nonwildcard": {
+      "1": 2793315,
+      "3": 128105,
+      "4": 17895,
+      "5": 5587247,
+      "6": 1896535
+    },
+    "dns_status_counts": {
+      "nxdomain": 70587,
+      "resolved": 61569,
+      "noanswer": 8833,
+      "timeout": 2635,
+      "rcode_2": 1809,
+      "cname_only": 538,
+      "rcode_5": 30
+    },
+    "dns_resolved_or_cname": 62107,
+    "roots_with_hostnames": 9714,
+    "top_roots": [
+      {
+        "root_domain": "wordpress.com",
+        "hostnames": 2776310,
+        "valid_nonwildcard": 2776308,
+        "subdomains": 2776307,
+        "high_signal": 90,
+        "dns_resolved": 0
+      },
+      {
+        "root_domain": "tumblr.com",
+        "hostnames": 1006346,
+        "valid_nonwildcard": 1006340,
+        "subdomains": 1006339,
+        "high_signal": 45,
+        "dns_resolved": 19
+      },
+      {
+        "root_domain": "1688.com",
+        "hostnames": 581659,
+        "valid_nonwildcard": 581592,
+        "subdomains": 581591,
+        "high_signal": 464,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "alibaba.com",
+        "hostnames": 393966,
+        "valid_nonwildcard": 393803,
+        "subdomains": 393802,
+        "high_signal": 187,
+        "dns_resolved": 2
+      },
+      {
+        "root_domain": "nflxvideo.net",
+        "hostnames": 263258,
+        "valid_nonwildcard": 262973,
+        "subdomains": 262972,
+        "high_signal": 5,
+        "dns_resolved": 0
+      },
+      {
+        "root_domain": "speakap.io",
+        "hostnames": 261174,
+        "valid_nonwildcard": 261169,
+        "subdomains": 261168,
+        "high_signal": 526,
+        "dns_resolved": 11
+      },
+      {
+        "root_domain": "openai.com",
+        "hostnames": 230681,
+        "valid_nonwildcard": 230680,
+        "subdomains": 230679,
+        "high_signal": 321,
+        "dns_resolved": 16
+      },
+      {
+        "root_domain": "etsy.com",
+        "hostnames": 228277,
+        "valid_nonwildcard": 228274,
+        "subdomains": 228273,
+        "high_signal": 145,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "slack.com",
+        "hostnames": 213465,
+        "valid_nonwildcard": 213435,
+        "subdomains": 213434,
+        "high_signal": 1722,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "taobao.com",
+        "hostnames": 210110,
+        "valid_nonwildcard": 209776,
+        "subdomains": 209775,
+        "high_signal": 823,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "sqills.com",
+        "hostnames": 198485,
+        "valid_nonwildcard": 198356,
+        "subdomains": 198355,
+        "high_signal": 695,
+        "dns_resolved": 26
+      },
+      {
+        "root_domain": "seek.com",
+        "hostnames": 184679,
+        "valid_nonwildcard": 184667,
+        "subdomains": 184666,
+        "high_signal": 614,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "booth.pm",
+        "hostnames": 174299,
+        "valid_nonwildcard": 174298,
+        "subdomains": 174297,
+        "high_signal": 94,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "mtn.cm",
+        "hostnames": 165397,
+        "valid_nonwildcard": 165392,
+        "subdomains": 165391,
+        "high_signal": 39,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "deribit.com",
+        "hostnames": 161846,
+        "valid_nonwildcard": 161844,
+        "subdomains": 161843,
+        "high_signal": 217,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "wpengine.com",
+        "hostnames": 147522,
+        "valid_nonwildcard": 147515,
+        "subdomains": 147514,
+        "high_signal": 624,
+        "dns_resolved": 43
+      },
+      {
+        "root_domain": "intuit.com",
+        "hostnames": 103722,
+        "valid_nonwildcard": 102321,
+        "subdomains": 102320,
+        "high_signal": 3866,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "statuspage.io",
+        "hostnames": 103526,
+        "valid_nonwildcard": 103525,
+        "subdomains": 103524,
+        "high_signal": 487,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "cloudinary.com",
+        "hostnames": 101995,
+        "valid_nonwildcard": 101982,
+        "subdomains": 101981,
+        "high_signal": 1052,
+        "dns_resolved": 3
+      },
+      {
+        "root_domain": "sbb.ch",
+        "hostnames": 100793,
+        "valid_nonwildcard": 100770,
+        "subdomains": 100769,
+        "high_signal": 378,
+        "dns_resolved": 0
+      },
+      {
+        "root_domain": "instacart.com",
+        "hostnames": 95328,
+        "valid_nonwildcard": 95243,
+        "subdomains": 95242,
+        "high_signal": 227,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "hubspot.net",
+        "hostnames": 92479,
+        "valid_nonwildcard": 92404,
+        "subdomains": 92403,
+        "high_signal": 777,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "tmall.com",
+        "hostnames": 82653,
+        "valid_nonwildcard": 82506,
+        "subdomains": 82505,
+        "high_signal": 379,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "aliexpress.com",
+        "hostnames": 78088,
+        "valid_nonwildcard": 78020,
+        "subdomains": 78019,
+        "high_signal": 275,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "nutanix.com",
+        "hostnames": 77783,
+        "valid_nonwildcard": 77673,
+        "subdomains": 77672,
+        "high_signal": 454,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "quora.com",
+        "hostnames": 73122,
+        "valid_nonwildcard": 72297,
+        "subdomains": 72296,
+        "high_signal": 113,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "ford.com",
+        "hostnames": 71378,
+        "valid_nonwildcard": 71129,
+        "subdomains": 71128,
+        "high_signal": 4464,
+        "dns_resolved": 11
+      },
+      {
+        "root_domain": "paddypower.com",
+        "hostnames": 70868,
+        "valid_nonwildcard": 70859,
+        "subdomains": 70858,
+        "high_signal": 225,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "amazon.com",
+        "hostnames": 70707,
+        "valid_nonwildcard": 70543,
+        "subdomains": 70542,
+        "high_signal": 1104,
+        "dns_resolved": 37
+      },
+      {
+        "root_domain": "aliyun.com",
+        "hostnames": 65138,
+        "valid_nonwildcard": 64977,
+        "subdomains": 64976,
+        "high_signal": 173,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "flexport.com",
+        "hostnames": 64569,
+        "valid_nonwildcard": 64527,
+        "subdomains": 64526,
+        "high_signal": 271,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "transmissionapp.com",
+        "hostnames": 61983,
+        "valid_nonwildcard": 61967,
+        "subdomains": 61966,
+        "high_signal": 83,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "github.com",
+        "hostnames": 57027,
+        "valid_nonwildcard": 57015,
+        "subdomains": 57014,
+        "high_signal": 1010,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "dpgmedia.be",
+        "hostnames": 55447,
+        "valid_nonwildcard": 55446,
+        "subdomains": 55445,
+        "high_signal": 134,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "viator.com",
+        "hostnames": 54223,
+        "valid_nonwildcard": 54205,
+        "subdomains": 54204,
+        "high_signal": 229,
+        "dns_resolved": 36
+      },
+      {
+        "root_domain": "shutterfly.com",
+        "hostnames": 42667,
+        "valid_nonwildcard": 42649,
+        "subdomains": 42648,
+        "high_signal": 102,
+        "dns_resolved": 14
+      },
+      {
+        "root_domain": "vtm.be",
+        "hostnames": 42184,
+        "valid_nonwildcard": 42179,
+        "subdomains": 42178,
+        "high_signal": 112,
+        "dns_resolved": 12
+      },
+      {
+        "root_domain": "transferwise.com",
+        "hostnames": 32991,
+        "valid_nonwildcard": 32989,
+        "subdomains": 32988,
+        "high_signal": 88,
+        "dns_resolved": 9
+      },
+      {
+        "root_domain": "ad.nl",
+        "hostnames": 32122,
+        "valid_nonwildcard": 32121,
+        "subdomains": 32120,
+        "high_signal": 124,
+        "dns_resolved": 15
+      },
+      {
+        "root_domain": "artstation.com",
+        "hostnames": 31280,
+        "valid_nonwildcard": 31279,
+        "subdomains": 31278,
+        "high_signal": 69,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "dell.com",
+        "hostnames": 30786,
+        "valid_nonwildcard": 30623,
+        "subdomains": 30622,
+        "high_signal": 613,
+        "dns_resolved": 97
+      },
+      {
+        "root_domain": "wealthsimple.com",
+        "hostnames": 28130,
+        "valid_nonwildcard": 28126,
+        "subdomains": 28125,
+        "high_signal": 85,
+        "dns_resolved": 14
+      },
+      {
+        "root_domain": "tomorrowland.com",
+        "hostnames": 27386,
+        "valid_nonwildcard": 27375,
+        "subdomains": 27374,
+        "high_signal": 132,
+        "dns_resolved": 38
+      },
+      {
+        "root_domain": "skypicker.com",
+        "hostnames": 27295,
+        "valid_nonwildcard": 27152,
+        "subdomains": 27151,
+        "high_signal": 216,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "shopify.com",
+        "hostnames": 26598,
+        "valid_nonwildcard": 26595,
+        "subdomains": 26594,
+        "high_signal": 450,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "bitdefender.net",
+        "hostnames": 25979,
+        "valid_nonwildcard": 25975,
+        "subdomains": 25974,
+        "high_signal": 106,
+        "dns_resolved": 2
+      },
+      {
+        "root_domain": "opsgenie.com",
+        "hostnames": 25364,
+        "valid_nonwildcard": 25351,
+        "subdomains": 25350,
+        "high_signal": 216,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "tomtom.com",
+        "hostnames": 24438,
+        "valid_nonwildcard": 24384,
+        "subdomains": 24383,
+        "high_signal": 2780,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "mtn.co.ug",
+        "hostnames": 23645,
+        "valid_nonwildcard": 23643,
+        "subdomains": 23642,
+        "high_signal": 17,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "chaturbate.com",
+        "hostnames": 22362,
+        "valid_nonwildcard": 22361,
+        "subdomains": 22360,
+        "high_signal": 314,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "td.com",
+        "hostnames": 21957,
+        "valid_nonwildcard": 21302,
+        "subdomains": 21301,
+        "high_signal": 1061,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "grab.com",
+        "hostnames": 21619,
+        "valid_nonwildcard": 21612,
+        "subdomains": 21611,
+        "high_signal": 2401,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "quip.com",
+        "hostnames": 21259,
+        "valid_nonwildcard": 21258,
+        "subdomains": 21257,
+        "high_signal": 306,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "spotify.net",
+        "hostnames": 20720,
+        "valid_nonwildcard": 20713,
+        "subdomains": 20712,
+        "high_signal": 89,
+        "dns_resolved": 31
+      },
+      {
+        "root_domain": "amazon.in",
+        "hostnames": 20554,
+        "valid_nonwildcard": 20551,
+        "subdomains": 20550,
+        "high_signal": 590,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "cloudflare.com",
+        "hostnames": 20522,
+        "valid_nonwildcard": 20450,
+        "subdomains": 20449,
+        "high_signal": 272,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "ups.com",
+        "hostnames": 20112,
+        "valid_nonwildcard": 20110,
+        "subdomains": 20109,
+        "high_signal": 111,
+        "dns_resolved": 257
+      },
+      {
+        "root_domain": "newegg.com",
+        "hostnames": 19625,
+        "valid_nonwildcard": 19624,
+        "subdomains": 19623,
+        "high_signal": 282,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "tomtomgroup.com",
+        "hostnames": 18870,
+        "valid_nonwildcard": 18692,
+        "subdomains": 18691,
+        "high_signal": 694,
+        "dns_resolved": 1
+      },
+      {
+        "root_domain": "indeed.tech",
+        "hostnames": 18710,
+        "valid_nonwildcard": 18663,
+        "subdomains": 18662,
+        "high_signal": 377,
+        "dns_resolved": 1
+      }
+    ],
+    "in_registry_among_in_scope": null
+  },
+  "registry": {
+    "rows_total": 44394248,
+    "unique_hostnames_sorted": 44394248,
+    "valid_nonwildcard": 29760339,
+    "high_signal_registry": 531909,
+    "by_phase_rows": {
+      "1": 8971539,
+      "3": 14165691,
+      "4": 1054601,
+      "5": 15906211,
+      "6": 4296206
+    },
+    "roots_with_hostnames": 111790,
+    "top_roots": [
+      {
+        "root_domain": "amazonaws.com",
+        "hostnames": 6902033,
+        "valid_nonwildcard": 3107803,
+        "high_signal": 2579
+      },
+      {
+        "root_domain": "wordpress.com",
+        "hostnames": 2776310,
+        "valid_nonwildcard": 2776308,
+        "high_signal": 90
+      },
+      {
+        "root_domain": "ondemand.com",
+        "hostnames": 1376918,
+        "valid_nonwildcard": 64168,
+        "high_signal": 1034
+      },
+      {
+        "root_domain": "zendesk.com",
+        "hostnames": 1235959,
+        "valid_nonwildcard": 1235906,
+        "high_signal": 124
+      },
+      {
+        "root_domain": "bandcamp.com",
+        "hostnames": 1012666,
+        "valid_nonwildcard": 163102,
+        "high_signal": 7
+      },
+      {
+        "root_domain": "tumblr.com",
+        "hostnames": 1006346,
+        "valid_nonwildcard": 1006340,
+        "high_signal": 45
+      },
+      {
+        "root_domain": "aws.dev",
+        "hostnames": 929233,
+        "valid_nonwildcard": 910269,
+        "high_signal": 13332
+      },
+      {
+        "root_domain": "dynamics.com",
+        "hostnames": 823280,
+        "valid_nonwildcard": 822302,
+        "high_signal": 408
+      },
+      {
+        "root_domain": "algolia.net",
+        "hostnames": 689635,
+        "valid_nonwildcard": 675573,
+        "high_signal": 1908
+      },
+      {
+        "root_domain": "list-manage.com",
+        "hostnames": 598957,
+        "valid_nonwildcard": 598936,
+        "high_signal": 656
+      },
+      {
+        "root_domain": "1688.com",
+        "hostnames": 581659,
+        "valid_nonwildcard": 479596,
+        "high_signal": 1
+      },
+      {
+        "root_domain": "ibm.com",
+        "hostnames": 574689,
+        "valid_nonwildcard": 1661,
+        "high_signal": 180
+      },
+      {
+        "root_domain": "softonic.com",
+        "hostnames": 475454,
+        "valid_nonwildcard": 475426,
+        "high_signal": 257
+      },
+      {
+        "root_domain": "jimdo.com",
+        "hostnames": 410264,
+        "valid_nonwildcard": 64127,
+        "high_signal": 1
+      },
+      {
+        "root_domain": "alibaba.com",
+        "hostnames": 393966,
+        "valid_nonwildcard": 145311,
+        "high_signal": 17
+      },
+      {
+        "root_domain": "fc2.com",
+        "hostnames": 369141,
+        "valid_nonwildcard": 369074,
+        "high_signal": 63
+      },
+      {
+        "root_domain": "livejournal.com",
+        "hostnames": 356250,
+        "valid_nonwildcard": 356246,
+        "high_signal": 34
+      },
+      {
+        "root_domain": "att.com",
+        "hostnames": 328423,
+        "valid_nonwildcard": 2450,
+        "high_signal": 25
+      },
+      {
+        "root_domain": "eventbrite.com",
+        "hostnames": 327301,
+        "valid_nonwildcard": 135856,
+        "high_signal": 9
+      },
+      {
+        "root_domain": "stanford.edu",
+        "hostnames": 325149,
+        "valid_nonwildcard": 1929,
+        "high_signal": 11
+      },
+      {
+        "root_domain": "substack.com",
+        "hostnames": 324251,
+        "valid_nonwildcard": 324250,
+        "high_signal": 44
+      },
+      {
+        "root_domain": "cisco.com",
+        "hostnames": 278553,
+        "valid_nonwildcard": 278324,
+        "high_signal": 929
+      },
+      {
+        "root_domain": "vmwarevmc.com",
+        "hostnames": 265016,
+        "valid_nonwildcard": 265004,
+        "high_signal": 66139
+      },
+      {
+        "root_domain": "nflxvideo.net",
+        "hostnames": 263258,
+        "valid_nonwildcard": 7013,
+        "high_signal": 0
+      },
+      {
+        "root_domain": "speakap.io",
+        "hostnames": 261174,
+        "valid_nonwildcard": 261169,
+        "high_signal": 526
+      },
+      {
+        "root_domain": "sharepoint.com",
+        "hostnames": 256644,
+        "valid_nonwildcard": 134817,
+        "high_signal": 36
+      },
+      {
+        "root_domain": "compute.internal",
+        "hostnames": 243286,
+        "valid_nonwildcard": 243286,
+        "high_signal": 0
+      },
+      {
+        "root_domain": "aliyuncs.com",
+        "hostnames": 238570,
+        "valid_nonwildcard": 17606,
+        "high_signal": 3
+      },
+      {
+        "root_domain": "openai.com",
+        "hostnames": 230681,
+        "valid_nonwildcard": 230680,
+        "high_signal": 321
+      },
+      {
+        "root_domain": "etsy.com",
+        "hostnames": 228277,
+        "valid_nonwildcard": 58529,
+        "high_signal": 20
+      },
+      {
+        "root_domain": "amazonaws.com.cn",
+        "hostnames": 221239,
+        "valid_nonwildcard": 18380,
+        "high_signal": 103
+      },
+      {
+        "root_domain": "slack.com",
+        "hostnames": 213465,
+        "valid_nonwildcard": 95931,
+        "high_signal": 274
+      },
+      {
+        "root_domain": "odoo.com",
+        "hostnames": 212775,
+        "valid_nonwildcard": 43915,
+        "high_signal": 141
+      },
+      {
+        "root_domain": "taobao.com",
+        "hostnames": 210110,
+        "valid_nonwildcard": 49334,
+        "high_signal": 4
+      },
+      {
+        "root_domain": "securityscorecard.io",
+        "hostnames": 199894,
+        "valid_nonwildcard": 199837,
+        "high_signal": 227
+      },
+      {
+        "root_domain": "sqills.com",
+        "hostnames": 198485,
+        "valid_nonwildcard": 198356,
+        "high_signal": 695
+      },
+      {
+        "root_domain": "jimdofree.com",
+        "hostnames": 188257,
+        "valid_nonwildcard": 71056,
+        "high_signal": 3
+      },
+      {
+        "root_domain": "peatix.com",
+        "hostnames": 184935,
+        "valid_nonwildcard": 184932,
+        "high_signal": 13
+      },
+      {
+        "root_domain": "seek.com",
+        "hostnames": 184679,
+        "valid_nonwildcard": 183906,
+        "high_signal": 491
+      },
+      {
+        "root_domain": "microsoft.com",
+        "hostnames": 183047,
+        "valid_nonwildcard": 4562,
+        "high_signal": 218
+      },
+      {
+        "root_domain": "squarespace.com",
+        "hostnames": 174453,
+        "valid_nonwildcard": 174452,
+        "high_signal": 51
+      },
+      {
+        "root_domain": "booth.pm",
+        "hostnames": 174299,
+        "valid_nonwildcard": 57811,
+        "high_signal": 6
+      },
+      {
+        "root_domain": "shipt.com",
+        "hostnames": 171465,
+        "valid_nonwildcard": 169800,
+        "high_signal": 207
+      },
+      {
+        "root_domain": "mtn.cm",
+        "hostnames": 165397,
+        "valid_nonwildcard": 6,
+        "high_signal": 1
+      },
+      {
+        "root_domain": "medium.com",
+        "hostnames": 164378,
+        "valid_nonwildcard": 164377,
+        "high_signal": 13
+      },
+      {
+        "root_domain": "deribit.com",
+        "hostnames": 161846,
+        "valid_nonwildcard": 161623,
+        "high_signal": 185
+      },
+      {
+        "root_domain": "free.fr",
+        "hostnames": 160112,
+        "valid_nonwildcard": 160111,
+        "high_signal": 616
+      },
+      {
+        "root_domain": "clickbank.net",
+        "hostnames": 153438,
+        "valid_nonwildcard": 153434,
+        "high_signal": 23
+      },
+      {
+        "root_domain": "google.com",
+        "hostnames": 148868,
+        "valid_nonwildcard": 20444,
+        "high_signal": 253
+      },
+      {
+        "root_domain": "blogspot.co.uk",
+        "hostnames": 148783,
+        "valid_nonwildcard": 148782,
+        "high_signal": 2
+      },
+      {
+        "root_domain": "harvard.edu",
+        "hostnames": 147530,
+        "valid_nonwildcard": 3590,
+        "high_signal": 163
+      },
+      {
+        "root_domain": "wpengine.com",
+        "hostnames": 147522,
+        "valid_nonwildcard": 147515,
+        "high_signal": 624
+      },
+      {
+        "root_domain": "salesforce.com",
+        "hostnames": 142067,
+        "valid_nonwildcard": 9263,
+        "high_signal": 80
+      },
+      {
+        "root_domain": "nasa.gov",
+        "hostnames": 130741,
+        "valid_nonwildcard": 1719,
+        "high_signal": 36
+      },
+      {
+        "root_domain": "jimdosite.com",
+        "hostnames": 126482,
+        "valid_nonwildcard": 86905,
+        "high_signal": 1
+      },
+      {
+        "root_domain": "live.com",
+        "hostnames": 126324,
+        "valid_nonwildcard": 19169,
+        "high_signal": 10
+      },
+      {
+        "root_domain": "eff.org",
+        "hostnames": 122445,
+        "valid_nonwildcard": 120946,
+        "high_signal": 219
+      },
+      {
+        "root_domain": "xfinityhome.com",
+        "hostnames": 118930,
+        "valid_nonwildcard": 118921,
+        "high_signal": 272
+      },
+      {
+        "root_domain": "wildixin.com",
+        "hostnames": 114555,
+        "valid_nonwildcard": 57282,
+        "high_signal": 22
+      },
+      {
+        "root_domain": "asuscomm.com",
+        "hostnames": 112909,
+        "valid_nonwildcard": 112902,
+        "high_signal": 11
+      }
+    ]
+  },
+  "phases_included": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "phase7_note": "Phase-7 raw Common Crawl 2025 releases are not extracted and are not included.",
+  "definitions": {
+    "in_scope": "hostname string suffix/wildcard match against the 2026-12-21 bug-bounty scope snapshot; exact string matching, lowercase hostnames. Candidates only - not authorization to test.",
+    "registry": "registrable root (PSL) is in normalized/deep-web/program_registry_domain_union.csv.gz (bug-bounty programme registry union).",
+    "valid_hostname": "passes scripts/collect_deep_hidden.py valid_hostname (lowercase DNS labels, 2+ labels, no wildcard).",
+    "subdomains_nonwildcard": "valid, non-wildcard in-scope hostnames strictly below their registrable root_domain (hostname != root_domain).",
+    "high_signal": "label_class == interesting (first label in collect_deep_hidden.INTERESTING_LABELS and not a default cpanel/mail label), valid and non-wildcard.",
+    "dns_status": "from phase-3 dns_live.csv.gz + dns_recheck_2026-12-21.csv.gz (recheck overrides) and phase-4 trickest_dns_all.csv.gz; blank for phases 1, 5, 6 (not DNS-checked)."
+  },
+  "seconds": 216.2,
+  "files": [
+    {
+      "path": "normalized/bugbounty/by_root.csv.gz",
+      "bytes": 75411,
+      "sha256": "08858feea684d35835fab75a8da91ea993f3b866590b65ede1c5d874f05c73a2",
+      "rows": 9714
+    },
+    {
+      "path": "normalized/bugbounty/high_signal_in_scope.csv.gz",
+      "bytes": 802748,
+      "sha256": "9bf12c24ae87e917b5f8533f19ae534620336e4fb2f893d12f7c30ed81c53369",
+      "rows": 87828
+    },
+    {
+      "path": "normalized/bugbounty/high_signal_in_scope_hostnames.txt.gz",
+      "bytes": 534846,
+      "sha256": "439b5b05b5ef5f45d34904330833c020ff3e81d6b7b3d3c0bbce0edb52a4e386",
+      "rows": 87828
+    },
+    {
+      "path": "normalized/bugbounty/high_signal_registry_hostnames.txt.gz",
+      "bytes": 3607862,
+      "sha256": "d9d173835a576fbd118f8c8ee544174e383388886c02e3ef02d19a5ddddc41ce",
+      "rows": 531909
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_candidates.csv.gz",
+      "bytes": 91925663,
+      "sha256": "15ae0691b817e54fbdbd3ae45c18fb37aa6b2436238911d2a3b7875cc0101c1b",
+      "rows": 10446603
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_hostnames.txt.gz",
+      "bytes": 61589885,
+      "sha256": "5bd7e4ae2de08c47103ce4a152e14f925e82fe0f57d248a2d606c5133230e7c4",
+      "rows": 10446603
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_subdomains_nonwildcard.txt.gz",
+      "bytes": 61425563,
+      "sha256": "2f7f21ee724b1b69794da3980f0f1a9bc6acde773f61bbea3a77563e431facf9",
+      "rows": 10415401
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_valid_nonwildcard_hostnames.txt.gz",
+      "bytes": 61455863,
+      "sha256": "ff82839f71d3ed4e2f84d5275a0ce5a65e30cc092d23748b0fa5820d158005e7",
+      "rows": 10423097
+    },
+    {
+      "path": "normalized/bugbounty/registry_by_root.csv.gz",
+      "bytes": 847489,
+      "sha256": "ac17de38fffcf52456ffe48fa1f54d8cb134b9bb95230280d2f7e464298f7f50",
+      "rows": 111790
+    },
+    {
+      "path": "normalized/bugbounty/registry_hostnames.txt.gz",
+      "bytes": 357296305,
+      "sha256": "d0e43b10e9a27f6b4675e6b21512ee53b077cc679a405e9ec2bc19426b41eb19",
+      "rows": 44394248
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-12-24T16:17:14+00:00",
+  "lane": "targets/paypal-epicgames",
+  "normalized_dir": "normalized/targets/paypal-epicgames",
+  "normalized_files": [
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_candidates.csv.gz",
+      "bytes": 145847,
+      "sha256": "24096c131c966b6e2cccf95cbc0aefc37e7456b78424f2fe20ab40444c27d768",
+      "rows": 5776
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_high_signal_subdomains.txt.gz",
+      "bytes": 1505,
+      "sha256": "2ffdba4f5981e11290e6651c4926f120452480f96ffb9be975501240776f203f",
+      "rows": 241
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_subdomains.txt.gz",
+      "bytes": 62835,
+      "sha256": "336400f43e5e1fbb2c0bfa644f1b71a64ee6e33fe30758651fb2abad8f41ca19",
+      "rows": 5646
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_valid_nonwildcard_hostnames.txt.gz",
+      "bytes": 62857,
+      "sha256": "1ae2a01a2a454f6f09712f7e46284ef3a5820b77507774e3353f08067b181474",
+      "rows": 5648
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/http_epicgames.csv.gz",
+      "bytes": 36334,
+      "sha256": "ad3ad6ba4c747cbbb8d6e141be3b31679e2296f9a0dcd6de002ef1bc8ebbdcd1",
+      "rows": 1143
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/http_paypal.csv.gz",
+      "bytes": 24037,
+      "sha256": "2fa7055d741d1bea16db92a8411a69c347ae967dace4d4e0157f3e48a5ed3576",
+      "rows": 1789
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_candidates.csv.gz",
+      "bytes": 90462,
+      "sha256": "68642c85ef016092dec322e43bdf59377c4d15bd5488dbe8de389091a56ebd90",
+      "rows": 9379
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_high_signal_subdomains.txt.gz",
+      "bytes": 4405,
+      "sha256": "a53b6cba880377f40d594155dd2f1759aaf2c9565951784ec37de957ac6ca2b6",
+      "rows": 1137
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_subdomains.txt.gz",
+      "bytes": 40893,
+      "sha256": "cf315d299459c6e5e543da5278570bf6a16db11388f68f187bae7b193f89b2b8",
+      "rows": 9360
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_valid_nonwildcard_hostnames.txt.gz",
+      "bytes": 40921,
+      "sha256": "0d4b2de38f487d0a7601f408368f42bfab1ccf44e65e61fbd7e7007f037d5bc9",
+      "rows": 9364
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypalinc_registry_only.txt.gz",
+      "bytes": 13724,
+      "sha256": "2e31c5dc914b37624fec6a443e51efa3456cbc5b312d74c0a0a941c81a1e355b",
+      "rows": 2528
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/targets/paypal-epicgames/summary.json",
+    "bytes": 42429,
+    "sha256": "574f5ef0f2c4d92127f3a2d9aafa26ed9e83d371d713ed75d4843cd908b50729"
+  },
+  "report": "reports/targets-paypal-epicgames.md",
+  "note": "Focused extracts from normalized/bugbounty (in-scope 2026-12-21 snapshot), normalized/bugbounty-probe DNS, target HTTP probe outputs and the registry-only paypalinc.com hostnames."
+}

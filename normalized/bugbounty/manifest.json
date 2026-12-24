@@ -1,0 +1,75 @@
+{
+  "generated_at_utc": "2026-12-24T12:08:39+00:00",
+  "lane": "bugbounty",
+  "raw_dir": null,
+  "normalized_dir": "normalized/bugbounty",
+  "normalized_files": [
+    {
+      "path": "normalized/bugbounty/by_root.csv.gz",
+      "bytes": 75411,
+      "sha256": "08858feea684d35835fab75a8da91ea993f3b866590b65ede1c5d874f05c73a2",
+      "rows": 9714
+    },
+    {
+      "path": "normalized/bugbounty/high_signal_in_scope.csv.gz",
+      "bytes": 802748,
+      "sha256": "9bf12c24ae87e917b5f8533f19ae534620336e4fb2f893d12f7c30ed81c53369",
+      "rows": 87828
+    },
+    {
+      "path": "normalized/bugbounty/high_signal_in_scope_hostnames.txt.gz",
+      "bytes": 534846,
+      "sha256": "439b5b05b5ef5f45d34904330833c020ff3e81d6b7b3d3c0bbce0edb52a4e386",
+      "rows": 87828
+    },
+    {
+      "path": "normalized/bugbounty/high_signal_registry_hostnames.txt.gz",
+      "bytes": 3607862,
+      "sha256": "d9d173835a576fbd118f8c8ee544174e383388886c02e3ef02d19a5ddddc41ce",
+      "rows": 531909
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_candidates.csv.gz",
+      "bytes": 91925663,
+      "sha256": "15ae0691b817e54fbdbd3ae45c18fb37aa6b2436238911d2a3b7875cc0101c1b",
+      "rows": 10446603
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_hostnames.txt.gz",
+      "bytes": 61589885,
+      "sha256": "5bd7e4ae2de08c47103ce4a152e14f925e82fe0f57d248a2d606c5133230e7c4",
+      "rows": 10446603
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_subdomains_nonwildcard.txt.gz",
+      "bytes": 61425563,
+      "sha256": "2f7f21ee724b1b69794da3980f0f1a9bc6acde773f61bbea3a77563e431facf9",
+      "rows": 10415401
+    },
+    {
+      "path": "normalized/bugbounty/in_scope_valid_nonwildcard_hostnames.txt.gz",
+      "bytes": 61455863,
+      "sha256": "ff82839f71d3ed4e2f84d5275a0ce5a65e30cc092d23748b0fa5820d158005e7",
+      "rows": 10423097
+    },
+    {
+      "path": "normalized/bugbounty/registry_by_root.csv.gz",
+      "bytes": 847489,
+      "sha256": "ac17de38fffcf52456ffe48fa1f54d8cb134b9bb95230280d2f7e464298f7f50",
+      "rows": 111790
+    },
+    {
+      "path": "normalized/bugbounty/registry_hostnames.txt.gz",
+      "bytes": 357296305,
+      "sha256": "d0e43b10e9a27f6b4675e6b21512ee53b077cc679a405e9ec2bc19426b41eb19",
+      "rows": 44394248
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/bugbounty/summary.json",
+    "bytes": 25903,
+    "sha256": "a0a7adba039c5ea4f6f7aab242946a74706899f1c51af66803cc8019772c8c11"
+  },
+  "report": "reports/bugbounty-subdomains.md",
+  "note": "Derived lane: filtered/aggregated from normalized hostname phases 1,3,4,5,6 and the existing scope snapshot/registry union. No new raw downloads."
+}

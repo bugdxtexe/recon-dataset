@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "name": "recon-dataset",
+  "description": "Verified target-agnostic collection of free/public reconnaissance datasets",
+  "workspace": "/Users/bugdotexe/Desktop/recon-dataset",
+  "phase": 2,
+  "generated_at_utc": "2026-12-24T17:05:37+00:00",
+  "collection_window_utc": {
+    "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
+    "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
+    "last_dataset_build_utc": "2026-12-24T23:35:00+00:00"
+  },
+  "totals": {
+    "tracked_files_excluding_sha256sums": 7170,
+    "raw_bytes": 20886188256,
+    "normalized_bytes": 15848494696,
+    "total_bytes": 36738322554
+  },
+  "verification": {
+    "script": "scripts/verify_pack.py",
+    "command": "python3 scripts/verify_pack.py",
+    "assertions": 17765,
+    "result": "PASS",
+    "log": "reports/verification.log"
+  },
+  "datasets": [
+    {
+      "id": "chaos",
+      "title": "ProjectDiscovery Chaos public bug-bounty subdomain archive",
+      "category": "hostnames",
+      "source_urls": [
+        "https://chaos-data.projectdiscovery.io/index.json",
+        "https://chaos-data.projectdiscovery.io/<name>.zip",
+        "https://dns.projectdiscovery.io/dns/stats"
+      ],
+      "access": "anonymous public static archive; live DNS API requires token (not used)",
+      "license": "No explicit open-data license found; public download; attribute ProjectDiscovery/Chaos; verify ProjectDiscovery terms before redistribution",
+      "report": "reports/chaos.md",
+      "raw_dir": "raw/chaos",
+      "normalized_dir": "normalized/chaos",
+      "counts": {
+        "programs": 736,
+        "zip_files": 736,
+        "zip_bytes": 73348808,
+        "index_sum_count": 9146991,
+        "hostname_lines": 9146991,
+        "global_unique_hostnames": 9146991,
+        "zero_count_programs": 32,
+        "bounty_true_programs": 487,
+        "swag_true_programs": 28,
+        "platform_counts": {
+          "hackerone": 304,
+          "(blank)": 203,
+          "bugcrowd": 95,
+          "hackenproof": 91,
+          "yeswehack": 20,
+          "bugbountych": 12,
+          "intigriti": 11
+        },
+        "archive_count_mismatches": 0
+      }
+    },
+    {
+      "id": "ct-names",
+      "title": "Bounded static Certificate Transparency names-tile snapshot",
+      "category": "hostnames",
+      "source_urls": [
+        "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "tiled-log monitoring_url + /checkpoint + /tile/names/<index>[.p/<width>]"
+      ],
+      "access": "anonymous; no API key",
+      "license": "Public CT logs; log list has no license field; operator terms apply; attribute logs/operators",
+      "report": "reports/ct-names.md",
+      "raw_dir": "raw/ct-names",
+      "normalized_dir": "normalized/ct-names",
+      "counts": {
+        "log_list_version": "101.5",
+        "log_list_timestamp": "2026-12-20T13:43:14Z",
+        "tiled_logs_in_list": 63,
+        "eligible_logs": 37,
+        "eligible_by_state": {
+          "usable": 29,
+          "qualified": 8
+        },
+        "tiles_fetched": 493,
+        "parsed_records": 121380,
+        "dns_name_occurrences": 207352,
+        "global_unique_hostnames": 96731,
+        "per_log_unique_sum": 139114,
+        "wildcard_hosts": 12724,
+        "timestamp_min_utc": "2026-10-11T15:58:58.948000+00:00",
+        "timestamp_max_utc": "2026-12-20T21:42:18.290000+00:00",
+        "partially_collected_rate_limited_logs": 8,
+        "ineligible_or_failed_logs": 26
+      }
+    },
+    {
+      "id": "hostname-universe",
+      "title": "Unified hostname universe: Chaos unique hostnames + CT snapshot unique hostnames",
+      "category": "derived-hostnames",
+      "source_urls": [
+        "derived locally from normalized/chaos and normalized/ct-names"
+      ],
+      "access": "local derivation",
+      "license": "inherits source dataset terms; keep both source notices",
+      "report": "README.md#high-value-files-by-use-case",
+      "normalized_files": [
+        "normalized/hostname_universe.tsv.gz",
+        "normalized/hostname_universe.summary.json"
+      ],
+      "counts": {
+        "rows": 9243688,
+        "overlap_both": 34,
+        "chaos_only": 9146957,
+        "ct_only": 96697,
+        "flags": {
+          "wildcard": 12737,
+          "leading_dot": 15,
+          "nonascii": 58,
+          "url_or_path": 2
+        }
+      }
+    },
+    {
+      "id": "bounty-targets",
+      "title": "arkadiyt/bounty-targets-data bug-bounty scope snapshots",
+      "category": "bug-bounty-scopes",
+      "source_urls": [
+        "https://github.com/arkadiyt/bounty-targets-data",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/"
+      ],
+      "access": "anonymous public GitHub raw",
+      "license": "MIT",
+      "report": "reports/bounty-targets.md",
+      "raw_dir": "raw/bounty-targets",
+      "normalized_dir": "normalized/bounty-targets",
+      "counts": {
+        "programs": 910,
+        "scope_domains_flat_file": 38181,
+        "scope_wildcards_flat_file": 3543,
+        "in_scope_targets": 48457,
+        "out_of_scope_targets": 4588,
+        "by_platform": {
+          "hackerone": 435,
+          "bugcrowd": 296,
+          "intigriti": 130,
+          "yeswehack": 49
+        },
+        "json_derived_unique_domains": 38677,
+        "json_derived_unique_wildcards": 3682,
+        "domain_hosts_missing_from_flat_domains": 742,
+        "wildcard_hosts_missing_from_flat_wildcards": 147
+      }
+    },
+    {
+      "id": "domains",
+      "title": "Domain popularity universes + CT/Common Crawl/PSL registries",
+      "category": "domains-registries",
+      "source_urls": [
+        "https://tranco-list.eu/top-1m.csv.zip",
+        "https://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip",
+        "https://downloads.majestic.com/majestic_million.csv",
+        "https://download.openpagerank.net/top10milliondomains.csv.zip",
+        "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "https://index.commoncrawl.org/collinfo.json",
+        "https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-51/warc.paths.gz",
+        "https://publicsuffix.org/list/public_suffix_list.dat"
+      ],
+      "access": "anonymous public downloads",
+      "license": "Mixed: Majestic CC BY 3.0; PSL MPL-2.0; CC ToU; Tranco/Umbrella/OPR/CT log data have attribution/terms caveats; see reports/domains.md",
+      "report": "reports/domains.md",
+      "raw_dir": "raw/domains",
+      "normalized_dir": "normalized/domains",
+      "counts": {
+        "ranking_source_rows": 13000000,
+        "unique_domains_union": 11281139,
+        "union_presence_distribution": {
+          "1": 10096016,
+          "2": 757854,
+          "3": 320800,
+          "4": 106469
+        },
+        "pairwise_overlap": {
+          "majestic+openpagerank": 841074,
+          "tranco+majestic": 423449,
+          "tranco+openpagerank": 581108,
+          "tranco+umbrella": 229593,
+          "umbrella+majestic": 108869,
+          "umbrella+openpagerank": 174975
+        },
+        "ct_log_list": {
+          "version": "101.5",
+          "timestamp": "2026-12-20T13:43:14Z",
+          "total_logs": 89,
+          "legacy_logs": 26,
+          "tiled_logs": 63
+        },
+        "common_crawl": {
+          "crawls": 131,
+          "newest_crawl": "CC-MAIN-2026-51",
+          "newest_crawl_name": "December 2026 Index",
+          "newest_crawl_from": "2026-12-01T07:48:56",
+          "newest_crawl_to": "2026-12-14T08:38:56",
+          "latest_warc_path_count": 100000,
+          "latest_warc_first": "crawl-data/CC-MAIN-2026-51/segments/1796106874220.62/warc/CC-MAIN-20261201074856-20261201104856-00000.warc.gz",
+          "latest_warc_last": "crawl-data/CC-MAIN-2026-51/segments/1796107186877.93/warc/CC-MAIN-20261214053856-20261214083856-00999.warc.gz"
+        },
+        "public_suffix_list": {
+          "bytes": 353850,
+          "rules": 10611,
+          "icann": 6953,
+          "private": 3658,
+          "other": 0,
+          "wildcard": 327,
+          "exception": 8
+        }
+      }
+    },
+    {
+      "id": "ipasn",
+      "title": "IP-to-ASN, IANA registries, RDAP bootstrap, and cloud provider ranges",
+      "category": "ip-asn-cloud",
+      "source_urls": [
+        "https://iptoasn.com/data/ip2asn-v4-u32.tsv.gz",
+        "https://iptoasn.com/data/ip2asn-v6.tsv.gz",
+        "https://iptoasn.com/",
+        "https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv",
+        "https://www.iana.org/assignments/as-numbers/as-numbers-1.csv",
+        "https://www.iana.org/assignments/as-numbers/as-numbers-2.csv",
+        "https://data.iana.org/rdap/",
+        "https://ip-ranges.amazonaws.com/ip-ranges.json",
+        "https://www.gstatic.com/ipranges/cloud.json",
+        "https://www.cloudflare.com/ips-v4",
+        "https://www.cloudflare.com/ips-v6",
+        "https://download.microsoft.com/download/7/1/d/71d86715-5596-4529-9b13-da13a5de5b63/ServiceTags_Public_20261214.json"
+      ],
+      "access": "anonymous public downloads",
+      "license": "iptoasn site footer states PDDL v1.0; IANA registries (verify terms); cloud range files AWS/GCP/Cloudflare/Azure have no explicit open-data license found; see reports/ipasn.md",
+      "report": "reports/ipasn.md",
+      "raw_dir": "raw/ipasn",
+      "normalized_dir": "normalized/ipasn",
+      "counts": {
+        "ipasn_v4_rows": 540291,
+        "ipasn_v6_rows": 178858,
+        "ipv4_allocated_addresses": 3133671387,
+        "ipv4_coverage_pct": 87.1094,
+        "ipv6_coverage_pct": 99.8458885821,
+        "iana_ipv4_rows": 256,
+        "iana_as_rows": 174,
+        "rdap_bootstrap": {
+          "dns": {
+            "groups": 594,
+            "resources": 1205,
+            "endpoints": 594
+          },
+          "ipv4": {
+            "groups": 5,
+            "resources": 221,
+            "endpoints": 7
+          },
+          "ipv6": {
+            "groups": 5,
+            "resources": 34,
+            "endpoints": 7
+          },
+          "asn": {
+            "groups": 5,
+            "resources": 159,
+            "endpoints": 7
+          }
+        },
+        "cloud_ranges_aegcf": {
+          "aws": {
+            "rows": 17990,
+            "ipv4_rows": 10898,
+            "ipv6_rows": 7092,
+            "ipv4_addresses_covered": 188824963,
+            "ipv6_addresses_covered": 3669754085567648281526615932941,
+            "distinct_cidrs": 11623
+          },
+          "gcp": {
+            "rows": 1169,
+            "ipv4_rows": 1074,
+            "ipv6_rows": 95,
+            "ipv4_addresses_covered": 19415680,
+            "ipv6_addresses_covered": 1804926248684641357836320768,
+            "distinct_cidrs": 1169
+          },
+          "cloudflare": {
+            "rows": 22,
+            "ipv4_rows": 15,
+            "ipv6_rows": 7,
+            "ipv4_addresses_covered": 1524736,
+            "ipv6_addresses_covered": 1109194275199700726309615304704,
+            "distinct_cidrs": 22
+          }
+        },
+        "azure_service_tags": {
+          "changeNumber": 431,
+          "cloud": "Public",
+          "service_tag_objects": 3398,
+          "rows": 100883,
+          "invalid_prefixes": 0,
+          "empty_tags": 0,
+          "ipv4_rows": 73325,
+          "ipv6_rows": 27558,
+          "distinct_cidrs": 65161,
+          "ipv4_addresses_covered": 122009518,
+          "ipv6_addresses_covered": 12645378885904512356198312205,
+          "top_tags_by_rows": [
+            {
+              "tag_name": "AzureMonitor",
+              "rows": 3201
+            },
+            {
+              "tag_name": "MicrosoftCloudAppSecurity",
+              "rows": 2299
+            },
+            {
+              "tag_name": "AzureCloud",
+              "rows": 2258
+            },
+            {
+              "tag_name": "LogicApps",
+              "rows": 1921
+            },
+            {
+              "tag_name": "AzureDatabricksServerless",
+              "rows": 1822
+            },
+            {
+              "tag_name": "AzureCloud.eastus2",
+              "rows": 1539
+            },
+            {
+              "tag_name": "PowerPlatformInfra",
+              "rows": 1535
+            },
+            {
+              "tag_name": "Sql",
+              "rows": 1517
+            },
+            {
+              "tag_name": "CognitiveServicesManagement",
+              "rows": 1511
+            },
+            {
+              "tag_name": "AppService",
+              "rows": 1298
+            },
+            {
+              "tag_name": "AzureSiteRecovery",
+              "rows": 1292
+            },
+            {
+              "tag_name": "AzureActiveDirectory.ServiceEndpoint",
+              "rows": 1287
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "extras",
+      "title": "Additional open recon datasets: scope registries, wordlists, RIR stats, DNS resolvers, KEV/EPSS, TLDs",
+      "category": "extras",
+      "source_urls": [
+        "https://github.com/projectdiscovery/public-bugbounty-programs",
+        "https://github.com/disclose/diodb",
+        "https://github.com/danielmiessler/SecLists",
+        "https://wordlists-cdn.assetnote.io/data/automated/httparchive_subdomains_2026_02_27.txt",
+        "https://www.apnic.net/",
+        "https://www.ripe.net/",
+        "https://www.afrinic.net/",
+        "https://www.lacnic.net/",
+        "https://www.arin.net/",
+        "https://github.com/blacklanternsecurity/public-dns-servers",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.first.org/epss/",
+        "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
+      ],
+      "access": "anonymous public downloads; no accounts",
+      "license": "Mixed: MIT (PD, SecLists), CC0 (diodb, KEV), Apache-2.0 (Assetnote), AGPL-3.0 (DNS resolvers), public RIR stats, EPSS free-use attribution requested, IANA TLD no explicit license; see reports/extras.md",
+      "report": "reports/extras.md",
+      "raw_dir": "raw/extras",
+      "normalized_dir": "normalized/extras",
+      "counts": {
+        "projectdiscovery_programs": 805,
+        "projectdiscovery_root_domains": 4113,
+        "diodb_programs": 2433,
+        "subdomain_labels_union": 3322017,
+        "rir_rows": 685942,
+        "dns_resolvers": 4608,
+        "cisa_kev_cves": 1861,
+        "epss_scores": 431160,
+        "iana_root_tlds": 1435
+      }
+    },
+    {
+      "id": "deep-cloud",
+      "title": "Phase-2 deep cloud/crawler/geo/ASN ranges: provider ranges incl. Fastly agent-relay, bot ranges, DB-IP Country Lite and ASN Lite",
+      "category": "ip-asn-cloud",
+      "source_urls": [
+        "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json",
+        "https://api.fastly.com/public-ip-list",
+        "https://ip-geolocation.fastly.com/agent-relay",
+        "https://geoip.linode.com/",
+        "https://www.digitalocean.com/geo/google.csv",
+        "https://api.github.com/meta",
+        "https://developers.google.com/static/search/apis/ipranges/googlebot.json",
+        "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json",
+        "https://www.bing.com/toolbox/bingbot.json",
+        "https://openai.com/gptbot.json",
+        "https://openai.com/searchbot.json",
+        "https://openai.com/chatgpt-user.json",
+        "https://duckduckgo.com/duckduckbot.json",
+        "https://download.db-ip.com/free/dbip-country-lite-2026-12.csv.gz",
+        "https://download.db-ip.com/free/dbip-asn-lite-2026-12.csv.gz"
+      ],
+      "access": "anonymous public static files/APIs; no accounts or API keys",
+      "license": "Mixed: DB-IP Country Lite and DB-IP ASN Lite CC BY 4.0 (attribute DB-IP.com, link back); operational provider/crawler feeds have no explicit open-data license found — attribute provider and verify terms",
+      "report": "reports/deep-cloud.md",
+      "raw_dir": "raw/deep-cloud",
+      "normalized_dir": "normalized/deep-cloud",
+      "counts": {
+        "raw_files": 15,
+        "raw_payload_bytes": 12690267,
+        "probe_rows": 21,
+        "provider_rows": 15172,
+        "provider_rows_by_provider": {
+          "oracle": 1121,
+          "fastly": 7292,
+          "linode": 5513,
+          "digitalocean": 1246
+        },
+        "provider_ip_versions": {
+          "IPv4": 11286,
+          "IPv6": 3886
+        },
+        "fastly_agent_relay_rows": 7268,
+        "bot_rows": 9774,
+        "bot_rows_by_provider": {
+          "github": 8249,
+          "google": 589,
+          "bing": 29,
+          "openai": 421,
+          "duckduckgo": 486
+        },
+        "dbip_country_lite_rows": 711243,
+        "dbip_asn_lite_rows": 489858,
+        "dbip_asn_lite_unique_asns": 83557
+      }
+    },
+    {
+      "id": "deep-wordlists",
+      "title": "Phase-2 deep recon wordlists and fingerprint databases: Assetnote, SecLists Web-Content, dirsearch, FuzzDB discovery, GraphQL wordlists, and fingerprint DBs (webappanalyzer, wappalyzergo, WhatWeb, wafw00f, cdncheck, httpx deps)",
+      "category": "wordlists-fingerprints",
+      "source_urls": [
+        "https://github.com/assetnote/wordlists",
+        "https://github.com/danielmiessler/SecLists",
+        "https://github.com/maurosoria/dirsearch",
+        "https://github.com/fuzzdb-project/fuzzdb",
+        "https://github.com/Escape-Technologies/graphql-wordlist",
+        "https://github.com/enthec/webappanalyzer",
+        "https://github.com/projectdiscovery/wappalyzergo",
+        "https://github.com/urbanadventurer/WhatWeb",
+        "https://github.com/EnableSecurity/wafw00f",
+        "https://github.com/projectdiscovery/cdncheck",
+        "https://github.com/projectdiscovery/httpx"
+      ],
+      "access": "anonymous GitHub raw / release downloads; no accounts or API keys",
+      "license": "Mixed per source: Apache-2.0 (Assetnote), MIT (SecLists, wappalyzergo, cdncheck, httpx deps), GPL-2.0 (dirsearch README-only, WhatWeb), AGPL-3.0 (graphql-wordlist), GPL-3.0 (webappanalyzer), BSD-3-Clause (wafw00f), FuzzDB mixed; see reports/deep-wordlists.md",
+      "report": "reports/deep-wordlists.md",
+      "raw_dir": "raw/deep-wordlists",
+      "normalized_dir": "normalized/deep-wordlists",
+      "counts": {
+        "source_families": 11,
+        "raw_payload_files": 242,
+        "raw_payload_bytes": 182944554,
+        "raw_tree_bytes": 183508141,
+        "normalized_files": 17,
+        "wordlist_sources": 182,
+        "raw_lines": 10125265,
+        "accepted_label_lines": 10125150,
+        "unique_labels": 6881304,
+        "unique_labels_casefold": 6749066,
+        "categories_unique_labels": {
+          "api_routes": 372894,
+          "backups": 32151,
+          "cloud_infra": 418,
+          "directories": 2042191,
+          "files": 1182282,
+          "graphql": 305069,
+          "high_signal": 4922,
+          "parameters": 378870,
+          "tech_specific": 21467,
+          "words": 2802102
+        },
+        "fingerprint_unified_records": 9586,
+        "fingerprint_signature_entries": 167049,
+        "probes": 24
+      }
+    },
+    {
+      "id": "deep-web",
+      "title": "Phase-2 deep web corpora and registries: disclosed-report metadata (HackerOne), security.txt/VDP corpora, bug-bounty program registries, Bugcrowd VRT, registry domain union",
+      "category": "disclosed-reports-web-registries",
+      "source_urls": [
+        "https://github.com/AttackScout/website-security-index",
+        "https://github.com/GULJAR-E-MOSTAFA/Bug-Bounty-Atlas",
+        "https://github.com/bugcrowd/vulnerability-rating-taxonomy",
+        "https://commoncrawl.org/",
+        "https://github.com/Security-Talent/bugskill-ai",
+        "https://www.kaggle.com/datasets/esatak/hackerone-hacktivity-2013-2026",
+        "https://github.com/shreyaschavhan/10000-h1-disclosed-reports",
+        "https://huggingface.co/datasets/lesis-lat/bug-bounty-programs-rewards",
+        "https://github.com/lissy93/bug-bounties",
+        "https://github.com/MalikHettige/Bug-bounty-reports",
+        "https://huggingface.co/datasets/ocodata/plain-fetch-index-2026-11",
+        "https://huggingface.co/datasets/ocodata/robots-txt-index-2026-11",
+        "https://huggingface.co/datasets/ocodata/security-txt-index-2026-11",
+        "https://github.com/rix4uni/BugBountyData",
+        "https://github.com/trickest/safe-harbour",
+        "https://github.com/RuneStone0/vdp-hunter"
+      ],
+      "access": "anonymous GitHub raw / Hugging Face / Kaggle public downloads",
+      "license": "Mixed: MIT (several registries and report metadata repos), CC-BY-4.0 (OCODATA indexes, AttackScout data), Apache-2.0 (Bugcrowd VRT), Common Crawl ToU (index layout only); Kaggle metadata snapshot was privacy-minimised; see reports/deep-web.md",
+      "report": "reports/deep-web.md",
+      "raw_dir": "raw/deep-web",
+      "normalized_dir": "normalized/deep-web",
+      "counts": {
+        "datasets": 16,
+        "raw_files": 71,
+        "raw_bytes": 66210919,
+        "normalized_csv_files": 24,
+        "normalized_files_listed": 25,
+        "probe_rows": 70,
+        "hackerone_report_metadata_union": 12385,
+        "hackerone_report_metadata_bugskill_rows": 9950,
+        "hackerone_report_metadata_kaggle_rows": 12339,
+        "hackerone_all_three_union": 13957,
+        "vdp_hunter_programmes": 30213,
+        "security_txt_hits": 5191,
+        "security_txt_hit_domains": 4549,
+        "registry_domain_union": 133062,
+        "registry_domains_new_vs_scope": 127553,
+        "registry_domains_existing_scope_overlap": 5509,
+        "security_txt_host_union": 9661,
+        "bugcrowd_vrt_leaf_rows": 437,
+        "bug_bounty_atlas_rows": 1302,
+        "lissy93_rows": 3210
+      }
+    },
+    {
+      "id": "deep-intel",
+      "title": "Phase-2 deep threat-intelligence and vulnerability enrichment: blocklists, Tor exits, NVD CVEs, OSV, MITRE ATT&CK, MISP galaxy and PoC metadata",
+      "category": "threat-intelligence-vulnerability-enrichment",
+      "source_urls": [
+        "https://github.com/mitre-attack/attack-stix-data",
+        "https://nvd.nist.gov/vuln/data-feeds",
+        "https://cert.pl/en/warning-list/",
+        "https://metrics.torproject.org/",
+        "https://github.com/Phishing-Database/Phishing.Database",
+        "https://github.com/curbengh/urlhaus-filter",
+        "https://github.com/curbengh/botnet-filter",
+        "https://github.com/curbengh/phishing-filter",
+        "https://github.com/blocklistproject/Lists",
+        "https://github.com/nomi-sec/PoC-in-GitHub",
+        "https://github.com/MISP/misp-galaxy",
+        "https://osv.dev/",
+        "https://www.spamhaus.org/blocklists/do-not-route-or-peer/"
+      ],
+      "access": "anonymous public feeds/APIs; no accounts or API keys",
+      "license": "Mixed but licence-clear for retained data: NVD/NIST public domain (notice requested), CERT Polska open data, Tor Metrics CC0, Phishing.Database MIT, urlhaus-filter/botnet-filter CC0/MIT (upstream caveats), Spamhaus DROP with attribution, MITRE ATT&CK royalty-free attribution, MISP galaxy CC0 OR BSD-2-Clause, PoC README CC0, OSV per-ecosystem licences; see reports/deep-intel.md",
+      "report": "reports/deep-intel.md",
+      "raw_dir": "raw/deep-intel",
+      "normalized_dir": "normalized/deep-intel",
+      "counts": {
+        "raw_files": 59,
+        "raw_payload_bytes": 239843685,
+        "raw_tree_bytes": 239940824,
+        "normalized_files": 23,
+        "probe_rows": 18,
+        "blocklist_domain_rows": 1005276,
+        "blocklist_domain_unique": 980931,
+        "blocklist_domain_multi_source": 24339,
+        "blocklist_ip_rows": 85914,
+        "blocklist_ip_unique": 85026,
+        "blocklist_ip_multi_source": 888,
+        "urlhaus_filter_url_rows": 256629,
+        "tor_exit_unique_ips": 1354,
+        "tor_exit_nodes": 3174,
+        "nvd_unique_cves": 161827,
+        "nvd_raw_rows": 176065,
+        "epss_matched_cves": 158273,
+        "kev_matched_cves": 476,
+        "poc_matched_cves": 5725,
+        "kev_epss_poc": 332,
+        "osv_advisories": 13654,
+        "attack_techniques": 867,
+        "attack_groups": 193,
+        "attack_software": 845,
+        "attack_campaigns": 57,
+        "attack_tactics": 15,
+        "attack_relationships": 21822,
+        "misp_threat_actors": 1132,
+        "misp_mitre_intrusion_sets": 197,
+        "poc_links": 31112,
+        "poc_repos": 30844,
+        "poc_cves": 13133
+      }
+    },
+    {
+      "id": "deep-hidden",
+      "title": "Phase-3 deep hidden gems: non-Chaos CT archive hostnames (nyuuzyou/hostnames, CC0), prioritised candidate tables, and DNS liveness results",
+      "category": "hostnames-candidates-dns-liveness",
+      "source_urls": [
+        "https://huggingface.co/datasets/nyuuzyou/hostnames",
+        "https://huggingface.co/datasets/nyuuzyou/hostnames/resolve/main/argon2017.txt.zst",
+        "https://huggingface.co/datasets/nyuuzyou/hostnames/resolve/main/xenon2018.txt.zst",
+        "https://huggingface.co/datasets/nyuuzyou/hostnames/resolve/main/xenon2019.txt.zst",
+        "https://huggingface.co/datasets/nyuuzyou/hostnames/resolve/main/log2022.txt.zst",
+        "https://huggingface.co/datasets/nyuuzyou/hostnames/resolve/main/letsencrypt_oak2022.txt.zst",
+        "https://huggingface.co/datasets/nyuuzyou/hostnames/resolve/main/digicert_nessie2022.txt.zst"
+      ],
+      "access": "anonymous Hugging Face public download (pinned commit c9888b5f); DNS liveness via public resolvers; no accounts or API keys",
+      "license": "Archive hostnames CC0-1.0; candidate tables inherit registry upstream licences where matched; DNS results are our own measurements",
+      "report": "reports/deep-hidden.md",
+      "raw_dir": "raw/deep-hidden",
+      "normalized_dir": "normalized/deep-hidden",
+      "counts": {
+        "raw_archives": 6,
+        "raw_archive_bytes": 4277219972,
+        "raw_hostname_lines": 686513298,
+        "unique_new_hostnames_not_in_chaos_or_ct_snapshot": 399215281,
+        "candidate_in_scope": 149731,
+        "candidate_in_scope_non_wildcard": 128106,
+        "candidate_in_registry": 14165691,
+        "candidate_high_signal": 12082284,
+        "candidate_in_scope_and_registry": 134107,
+        "candidate_high_signal_and_registry": 297602,
+        "candidate_high_signal_and_in_scope": 10200,
+        "dns_targets": 250000,
+        "dns_status_counts": {
+          "nxdomain": 131535,
+          "resolved": 97589,
+          "noanswer": 12778,
+          "timeout": 3647,
+          "rcode_2": 3365,
+          "cname_only": 1043,
+          "rcode_5": 43
+        },
+        "dns_live_non_wildcard": 81976,
+        "dns_live_non_wildcard_by_priority": {
+          "1": 45062,
+          "2": 36914
+        },
+        "dns_wildcard_roots_checked": 18388,
+        "dns_wildcard_roots_detected": 2484,
+        "dns_recheck_checked": 81976,
+        "dns_recheck_live_non_wildcard": 81885,
+        "dns_recheck_live_pct": 99.89,
+        "http_check_targets": 4304,
+        "http_check_any_response": 2936,
+        "http_check_2xx_3xx": 1330,
+        "http_check_class_counts": {
+          "2xx": 1317,
+          "no_http_response": 1368,
+          "4xx": 1433,
+          "5xx": 173,
+          "3xx": 13
+        },
+        "http_in_scope_all_targets": 45062,
+        "http_in_scope_all_any_response": 18073,
+        "http_in_scope_all_2xx_3xx": 8591,
+        "http_in_scope_all_class_counts": {
+          "4xx": 8695,
+          "no_http_response": 26989,
+          "2xx": 8535,
+          "5xx": 787,
+          "3xx": 56
+        },
+        "shortlist_hosts": 8568,
+        "shortlist_high_signal": 1330,
+        "shortlist_tls_ok": 8387,
+        "shortlist_cert_age": {
+          "recent_30-180d": 5468,
+          "fresh_<30d": 2088,
+          "older_180-365d": 605,
+          "unknown": 181,
+          "old_>=365d": 226
+        },
+        "probes": 14
+      }
+    },
+    {
+      "id": "deep-cloudcerts",
+      "title": "Phase-4 deep cloud-cert hostnames: Trickest Cloud SSL certificate database (MIT) — cloud-cert hostnames, in-scope/registry/high-signal candidates, DNS liveness and HTTP check",
+      "category": "hostnames-cloud-certs-candidates-dns-liveness",
+      "source_urls": [
+        "https://github.com/trickest/cloud",
+        "https://github.com/trickest/cloud/tree/main/ssl",
+        "https://github.com/trickest/cloud/blob/main/LICENSE"
+      ],
+      "access": "anonymous git clone (depth 1) of the MIT-licensed repo; DNS/HTTP liveness via public resolvers and single GETs; no accounts or API keys",
+      "license": "MIT (trickest/cloud LICENSE, Copyright (c) 2023 Trickest); candidate tables inherit registry upstream licences where matched; DNS/HTTP results are our own measurements",
+      "report": "reports/deep-cloudcerts.md",
+      "raw_dir": "raw/deep-cloudcerts",
+      "normalized_dir": "normalized/deep-cloudcerts",
+      "counts": {
+        "raw_ssl_csv_files": 3210,
+        "raw_ssl_csv_bytes": 1476934396,
+        "raw_rows": 10317018,
+        "unique_hostnames_cn_or_san": 4690228,
+        "unique_wildcard_shaped": 954240,
+        "unique_ips": 9751005,
+        "in_chaos": 32207,
+        "in_ct_snapshot": 205,
+        "overlap_with_ct_archive_union": 634037,
+        "new_vs_chaos_ct_snapshot_and_ct_archive": 4023790,
+        "candidate_in_scope": 17895,
+        "candidate_in_registry": 1054601,
+        "candidate_high_signal": 562338,
+        "candidate_in_scope_and_registry": 17202,
+        "candidate_high_signal_and_registry": 48515,
+        "candidate_high_signal_and_in_scope": 1582,
+        "dns_targets": 64964,
+        "dns_status_counts": {
+          "noanswer": 3602,
+          "resolved": 50037,
+          "timeout": 81,
+          "nxdomain": 11098,
+          "cname_only": 57,
+          "rcode_2": 89
+        },
+        "dns_live_non_wildcard": 46498,
+        "dns_live_non_wildcard_by_priority": {
+          "1": 10100,
+          "2": 36398
+        },
+        "dns_wildcard_roots_checked": 4866,
+        "dns_wildcard_roots_detected": 398,
+        "http_targets": 10100,
+        "http_any_response": 8393,
+        "http_2xx_3xx": 2717,
+        "http_class_counts": {
+          "5xx": 607,
+          "4xx": 5069,
+          "2xx": 2671,
+          "no_http_response": 1707,
+          "3xx": 46
+        },
+        "dns_all_targets": 4023790,
+        "dns_all_status_counts": {
+          "resolved": 2759470,
+          "nxdomain": 1127464,
+          "noanswer": 119241,
+          "rcode_2": 8929,
+          "cname_only": 2202,
+          "timeout": 6484
+        },
+        "dns_all_live_total": 2761672,
+        "dns_all_live_non_wildcard": 2747921,
+        "dns_all_live_non_wildcard_by_class": {
+          "other": 1756764,
+          "registry": 486564,
+          "in_scope": 10101,
+          "high_signal": 494492
+        },
+        "dns_all_wildcard_roots_from_prioritised_pass": 398,
+        "http_p2_targets": 36398,
+        "http_p2_any_resolved": 29179,
+        "http_p2_2xx_3xx": 8606,
+        "http_p2_class_counts": {
+          "2xx": 8555,
+          "4xx": 19338,
+          "no_http_response": 7219,
+          "3xx": 51,
+          "5xx": 1234,
+          "other": 1
+        },
+        "probes": 13
+      }
+    },
+    {
+      "id": "deep-hostnames",
+      "title": "Phase-5 deep hostname expansion: Argon 2018 CT archive (CC0), Common Crawl host-level web graph cc-main-2026-oct-nov-dec (CC ToU), Trickest Inventory hostnames (MIT) — candidate tables",
+      "category": "hostnames-candidates",
+      "source_urls": [
+        "https://huggingface.co/datasets/nyuuzyou/hostnames",
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2026-oct-nov-dec/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use",
+        "https://github.com/trickest/inventory"
+      ],
+      "access": "anonymous Hugging Face / Common Crawl / GitHub downloads (pinned commits/releases); no accounts or API keys",
+      "license": "Argon 2018 archive CC0-1.0; Common Crawl host graph under Common Crawl Terms of Use (limited licence, snapshot retained); Trickest Inventory hostnames MIT; candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-hostnames.md",
+      "raw_dir": "raw/deep-hostnames",
+      "normalized_dir": "normalized/deep-hostnames",
+      "counts": {
+        "prior_union_hostnames": 412482759,
+        "argon2018_lines": 1405659037,
+        "argon2018_unique_hostnames": 251815422,
+        "argon2018_new_vs_prior": 185577731,
+        "commoncrawl_hostgraph_vertex_lines": 229409498,
+        "commoncrawl_hostgraph_unique_valid": 229409497,
+        "commoncrawl_hostgraph_new_vs_prior": 188596332,
+        "commoncrawl_hostgraph_new_after_argon": 176576565,
+        "trickest_inventory_hostnames_files": 840,
+        "trickest_inventory_lines": 7693007,
+        "trickest_inventory_unique_hostnames": 7557828,
+        "trickest_inventory_new_after_argon_cc": 6395979,
+        "phase5_new_hostnames": 368550275,
+        "total_unique_hostnames_after_phase5": 781033034,
+        "candidate_in_scope": 5589044,
+        "candidate_in_registry": 15906211,
+        "candidate_high_signal": 6050853,
+        "candidate_in_scope_and_registry": 5572077,
+        "candidate_high_signal_and_registry": 163331,
+        "candidate_high_signal_and_in_scope": 20936,
+        "probes": 14
+      }
+    },
+    {
+      "id": "deep-webgraph",
+      "title": "Phase-6 deep web graphs: earlier Common Crawl host-level web graph release cc-main-2025-jun-jul-aug — 691.1M host vertices, new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2025-jun-jul-aug/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (pinned release cc-main-2025-jun-jul-aug); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph.md",
+      "raw_dir": "raw/deep-webgraph",
+      "normalized_dir": "normalized/deep-webgraph",
+      "counts": {
+        "prior_union_hostnames": 781033034,
+        "release": "cc-main-2025-jun-jul-aug",
+        "release_nodes_declared": 691059743,
+        "vertex_lines": 691059743,
+        "invalid_or_skipped": 1,
+        "unique_valid_hostnames": 691059742,
+        "new_vs_prior": 563595777,
+        "phase6_new_hostnames": 563595777,
+        "running_total_unique_hostnames": 1344628811,
+        "candidate_in_scope": 1896535,
+        "candidate_in_registry": 4296206,
+        "candidate_high_signal": 1208727,
+        "candidate_in_scope_and_registry": 1893644,
+        "candidate_high_signal_and_registry": 22461,
+        "candidate_high_signal_and_in_scope": 1069,
+        "probes": 15
+      }
+    },
+    {
+      "id": "bugbounty",
+      "title": "Bug-bounty subdomains — consolidated in-scope candidates (10,446,603), registry candidates (44,394,248) and high-signal shortlists from hostname phases 1,3,4,5,6",
+      "category": "bugbounty-subdomains",
+      "source_urls": [
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt"
+      ],
+      "access": "derived lane built locally from normalized hostname phases 1,3,4,5,6 and the existing 2026-12-21 scope snapshot / bug-bounty registry union; no new raw downloads",
+      "license": "Derived from multiple upstream sources (see per-phase licences); scope snapshot and registry union retain their upstream terms. Candidates only — not authorization to test.",
+      "report": "reports/bugbounty-subdomains.md",
+      "raw_dir": null,
+      "normalized_dir": "normalized/bugbounty",
+      "counts": {
+        "in_scope_rows_unique": 10446603,
+        "in_scope_valid_nonwildcard": 10423097,
+        "in_scope_subdomains_nonwildcard": 10415401,
+        "in_scope_high_signal": 87828,
+        "in_scope_dns_resolved_or_cname": 62107,
+        "in_scope_roots": 9714,
+        "in_scope_by_phase": {
+          "1": 2793398,
+          "3": 149731,
+          "4": 17895,
+          "5": 5589044,
+          "6": 1896535
+        },
+        "registry_rows": 44394248,
+        "registry_unique_hostnames": 44394248,
+        "registry_valid_nonwildcard": 29760339,
+        "registry_high_signal": 531909,
+        "registry_roots": 111790,
+        "registry_by_phase": {
+          "1": 8971539,
+          "3": 14165691,
+          "4": 1054601,
+          "5": 15906211,
+          "6": 4296206
+        },
+        "normalized_artifacts": 10
+      }
+    },
+    {
+      "id": "bugbounty-probe",
+      "title": "Bug-bounty subdomain liveness probe — wildcard DNS check, bulk DNS for 10.42M in-scope hosts, async HTTP(S) status/title/server/tech fingerprints (high-signal all + root-complete samples)",
+      "category": "bugbounty-probe",
+      "source_urls": [
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt"
+      ],
+      "access": "active liveness probe of normalized/bugbounty in-scope hostnames: raw-UDP DNS (dns_bulk_check.py) + aiohttp direct-IP homepage GET (probe_http_bulk.py); one GET per host, HTTPS then HTTP fallback, <=5 same-host redirects, 64 KiB body cap, no payloads/auth/fuzzing",
+      "license": "Probe results derived from public DNS/HTTP responses; candidates only — not authorization to test. Upstream hostname licences apply to the target list.",
+      "report": "reports/bugbounty-probe.md",
+      "raw_dir": null,
+      "normalized_dir": "normalized/bugbounty-probe",
+      "counts": {
+        "dns_targets": 10423097,
+        "dns_live_total": 7850986,
+        "dns_resolved": 7682243,
+        "dns_cname_only": 168743,
+        "dns_nxdomain": 1753419,
+        "dns_timeout": 131920,
+        "wildcard_roots": 1263,
+        "hosts_under_wildcard_roots": 6137163,
+        "live_under_wildcard_roots": 5957935,
+        "hosts_under_nonwildcard_roots": 4285934,
+        "live_under_nonwildcard_roots_public_ip": 1509415,
+        "live_skipped_non_public_ip": 392704,
+        "roots_with_live_nonwildcard_hosts": 6530,
+        "high_signal_total": 87828,
+        "high_signal_live": 40696,
+        "http_high_signal_probed": 38311,
+        "http_high_signal_responded": 28579,
+        "http_nonwildcard_sample_probed": 12671,
+        "http_nonwildcard_sample_responded": 10394,
+        "http_wildcard_sample_probed": 5490,
+        "http_wildcard_sample_responded": 4574,
+        "http_coverage_note": "high-signal = all public-IP live high-signal hosts (38,311); non-wildcard live hosts = 12,671-host sample covering all 6,530 roots; wildcard roots sampled 25/root (5,490). Full non-wildcard target list (1,509,415) provided for resumable batched continuation.",
+        "normalized_artifacts": 11
+      }
+    },
+    {
+      "id": "targets-paypal-epicgames",
+      "title": "Focused target extracts — PayPal (9,360 subdomains) and Epic Games (5,646 subdomains) with DNS liveness, HTTP status/title/server/tech and registry-only paypalinc.com",
+      "category": "target-subdomains",
+      "source_urls": [
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt"
+      ],
+      "access": "derived extracts from normalized/bugbounty in-scope candidates + normalized/bugbounty-probe DNS + target-specific aiohttp HTTP(S) homepage probes; paypalinc.com from registry tier",
+      "license": "Derived from public DNS/HTTP responses and upstream hostname data; candidates only — not authorization to test. Always verify current programme scope/exclusions.",
+      "report": "reports/targets-paypal-epicgames.md",
+      "raw_dir": null,
+      "normalized_dir": "normalized/targets/paypal-epicgames",
+      "counts": {
+        "paypal_in_scope_rows": 9379,
+        "paypal_valid_nonwildcard": 9364,
+        "paypal_subdomains_nonwildcard": 9360,
+        "paypal_high_signal_subdomains": 1137,
+        "paypal_dns_live": 1801,
+        "paypal_http_probed": 1789,
+        "paypal_http_answered": 962,
+        "epicgames_in_scope_rows": 5776,
+        "epicgames_valid_nonwildcard": 5648,
+        "epicgames_subdomains_nonwildcard": 5646,
+        "epicgames_high_signal_subdomains": 241,
+        "epicgames_dns_live": 1525,
+        "epicgames_http_probed": 1143,
+        "epicgames_http_answered": 801,
+        "paypalinc_registry_only_hostnames": 2528,
+        "paypalinc_registry_only_valid": 2525,
+        "normalized_artifacts": 11
+      }
+    },
+    {
+      "id": "hidden-gems",
+      "title": "Hidden gems — 389 deep-source-only high-signal live bug-bounty hosts (admin/login/dashboard/API-docs/CI-CD/observability/auth signals) absent from Chaos + CT snapshot",
+      "category": "hidden-gems",
+      "source_urls": [
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt"
+      ],
+      "access": "derived from normalized/bugbounty in-scope candidates (phases 3-6 only), normalized/bugbounty-probe/http_high_signal.csv.gz and wildcard_roots.csv.gz; no new network traffic",
+      "license": "Derived from public DNS/HTTP responses and deep hostname sources; candidates only — not authorization to test. Re-check current programme scope/exclusions before any interaction.",
+      "report": "reports/hidden-gems.md",
+      "raw_dir": null,
+      "normalized_dir": "normalized/hidden-gems",
+      "counts": {
+        "deep_high_signal_http_rows": 14282,
+        "deep_answered": 11438,
+        "deep_wildcard_root_rows": 2574,
+        "ranked_gems": 389,
+        "top_gems_score_ge_15": 52,
+        "by_phase_ranked": {
+          "5": 196,
+          "3": 130,
+          "4": 53,
+          "6": 10
+        },
+        "by_status_ranked": {
+          "200": 374,
+          "403": 9,
+          "401": 3,
+          "302": 3
+        },
+        "by_category": {
+          "admin_panel": 160,
+          "login_portal": 154,
+          "api_docs": 54,
+          "cicd_observability": 29,
+          "auth_required": 12
+        },
+        "normalized_artifacts": 15
+      }
+    },
+    {
+      "id": "chaos-like",
+      "title": "Chaos-style per-programme bug-bounty subdomain database — 910 programmes, 796 with subdomains, 14,872,503 subdomain memberships, 910 programme zips",
+      "category": "program-database",
+      "source_urls": [
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt"
+      ],
+      "access": "derived from normalized/bounty-targets/programs.jsonl (2026-12-21 snapshot), normalized/bugbounty in-scope candidates, normalized/bugbounty-probe DNS and HTTP results; no new network traffic",
+      "license": "Derived from upstream scope data and public DNS/HTTP responses; candidates only — not authorization to test. Upstream licences apply.",
+      "report": "reports/chaos-like-programs.md",
+      "raw_dir": null,
+      "normalized_dir": "normalized/chaos-like",
+      "counts": {
+        "programs_total": 910,
+        "programs_with_subdomains": 796,
+        "in_scope_rows_mapped": 10446603,
+        "subdomain_memberships": 14872503,
+        "live_memberships": 7931949,
+        "high_signal_memberships": 163765,
+        "http_probed_memberships": 59137,
+        "http_answered_memberships": 46211,
+        "multi_programme_hostnames": 340024,
+        "unmatched_rows": 98,
+        "programme_zips": 910,
+        "programme_zip_bytes": 130218208,
+        "top_level_artifacts": 4
+      }
+    }
+  ],
+  "documentation": {
+    "readme": "README.md",
+    "catalog": "CATALOG.md",
+    "reports": [
+      "reports/bounty-targets.md",
+      "reports/domains.md",
+      "reports/ipasn.md",
+      "reports/ct-names.md",
+      "reports/chaos.md",
+      "reports/extras.md",
+      "reports/deep-cloud.md",
+      "reports/deep-wordlists.md",
+      "reports/deep-web.md",
+      "reports/deep-intel.md",
+      "reports/deep-hidden.md",
+      "reports/deep-cloudcerts.md",
+      "reports/deep-hostnames.md",
+      "reports/deep-webgraph.md",
+      "reports/bugbounty-subdomains.md",
+      "reports/bugbounty-probe.md",
+      "reports/targets-paypal-epicgames.md",
+      "reports/hidden-gems.md",
+      "reports/chaos-like-programs.md",
+      "reports/verification.md"
+    ],
+    "checksums": "SHA256SUMS"
+  }
+}

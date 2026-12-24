@@ -1,0 +1,1232 @@
+{
+  "generated_at_utc": "2026-12-24T16:17:13+00:00",
+  "lane": "targets/paypal-epicgames",
+  "groups": {
+    "paypal": {
+      "roots": [
+        "paypal.com",
+        "paypalcorp.com",
+        "paypalobjects.com",
+        "paypal.me"
+      ],
+      "in_scope_rows": 9379,
+      "valid_nonwildcard": 9364,
+      "subdomains_nonwildcard": 9360,
+      "high_signal_subdomains": 1137,
+      "dns_status_counts": {
+        "nxdomain": 6993,
+        "resolved": 1798,
+        "noanswer": 365,
+        "timeout": 203,
+        "nodns": 15,
+        "cname_only": 3,
+        "rcode_5": 1,
+        "rcode_2": 1
+      },
+      "dns_live": 1801,
+      "dns_live_public_ip_probed": 1789,
+      "http_answered": 962,
+      "http_answered_pct": 53.8,
+      "http_status_counts": {
+        "403": 686,
+        "200": 113,
+        "404": 52,
+        "421": 33,
+        "400": 22,
+        "503": 20,
+        "301": 18,
+        "302": 13,
+        "406": 2,
+        "502": 2,
+        "500": 1
+      },
+      "http_no_response": 827,
+      "http_errors": {
+        "https:timeout;http:timeout": 716,
+        "https:connect_errno_None;http:timeout": 38,
+        "https:timeout;http:server_disconnected": 21,
+        "https:connect_errno_None;http:server_disconnected": 17,
+        "https:server_disconnected;http:server_disconnected": 14,
+        "https:error:ClientOSError;http:error:ClientOSError": 13,
+        "https:ssl_connect;http:server_disconnected": 5,
+        "https:connect_errno_None;http:connect_errno_None": 3
+      },
+      "top_tech": {
+        "fastly": 734,
+        "forbidden-page": 649,
+        "nginx": 56,
+        "cloudflare": 51,
+        "google-analytics": 39,
+        "not-found-page": 26,
+        "apache": 21,
+        "aws": 16,
+        "jquery": 16,
+        "cloudfront": 13,
+        "akamai": 6,
+        "nextjs": 4,
+        "recaptcha": 4,
+        "aws-alb": 3,
+        "express": 2,
+        "envoy": 2,
+        "azure": 1
+      },
+      "top_servers": {
+        "nginx": 56,
+        "cloudflare": 51,
+        "Varnish": 32,
+        "Apache": 21,
+        "AmazonS3": 9,
+        "jag": 7,
+        "PayPal-B.Stats/1.0": 6,
+        "CloudFront": 4,
+        "AkamaiGHost": 4,
+        "Splunkd": 3,
+        "volt-adc": 3,
+        "DataDome": 1,
+        "awselb/2.0": 1
+      },
+      "tls_versions": {
+        "TLSv1.3": 103,
+        "TLSv1.2": 10
+      },
+      "http_200_examples": [
+        {
+          "hostname": "api-3t.sandbox.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://api-3t.sandbox.glb.paypal.com/sg/home",
+          "server": "",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "google-analytics"
+        },
+        {
+          "hostname": "api-aa-3t.sandbox.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://api-aa-3t.sandbox.glb.paypal.com/sg/home",
+          "server": "",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "google-analytics"
+        },
+        {
+          "hostname": "api-c.paypal.com",
+          "http_status": "200",
+          "final_url": "https://api-c.paypal.com/sg/home",
+          "server": "cloudflare",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "api-c.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://api-c.sandbox.paypal.com/sg/home",
+          "server": "",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "fastly"
+        },
+        {
+          "hostname": "api-s.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://api-s.sandbox.paypal.com/sg/home",
+          "server": "",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "fastly;google-analytics"
+        },
+        {
+          "hostname": "api.sandbox.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://api.sandbox.glb.paypal.com/sg/home",
+          "server": "",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "google-analytics"
+        },
+        {
+          "hostname": "azc-hdx.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azc-hdx.paypalcorp.com/logon/LogonPoint/tmindex.html",
+          "server": "Apache",
+          "title": "NetScaler AAA",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azc-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azc-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azneu-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azneu-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azure-eu-hdx.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azure-eu-hdx.paypalcorp.com/logon/LogonPoint/tmindex.html",
+          "server": "Apache",
+          "title": "NetScaler AAA",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azure-eu-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azure-eu-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azure-hdx.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azure-hdx.paypalcorp.com/logon/LogonPoint/tmindex.html",
+          "server": "Apache",
+          "title": "NetScaler AAA",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azure-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azure-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azw-hdx.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azw-hdx.paypalcorp.com/logon/LogonPoint/tmindex.html",
+          "server": "Apache",
+          "title": "NetScaler AAA",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azw-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azw-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "azwcg-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://azwcg-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "balancepayout.paypal.com",
+          "http_status": "200",
+          "final_url": "https://balancepayout.paypal.com/",
+          "server": "",
+          "title": "",
+          "tech": "fastly;aws-alb"
+        },
+        {
+          "hostname": "bom.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://bom.paypalcorp.com/",
+          "server": "",
+          "title": "Support Portal",
+          "tech": "jquery"
+        },
+        {
+          "hostname": "braintreeppp.paypal.com",
+          "http_status": "200",
+          "final_url": "https://braintreeppp.paypal.com/login",
+          "server": "",
+          "title": "Shopify App — Installation",
+          "tech": "fastly"
+        },
+        {
+          "hostname": "bridgemailer.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://bridgemailer.paypalcorp.com/",
+          "server": "",
+          "title": "Your Azure Function App is up and running.",
+          "tech": ""
+        },
+        {
+          "hostname": "c-v2.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://c-v2.sandbox.paypal.com/sg/home",
+          "server": "",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "fastly;google-analytics"
+        },
+        {
+          "hostname": "ccg01-origin-api-ebay.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg01-origin-api-ebay.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ccg01-origin-payflowlink.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg01-origin-payflowlink.paypal.com/",
+          "server": "Apache",
+          "title": "Payflow Link",
+          "tech": "apache"
+        },
+        {
+          "hostname": "ccg01-origin-pns.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg01-origin-pns.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ccg13-origin-pns.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg13-origin-pns.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ccg13-origin-www-signal-science.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg13-origin-www-signal-science.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ccg14-origin-pns.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg14-origin-pns.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ccg14-origin-www-signal-science.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ccg14-origin-www-signal-science.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "creditcard.paypal.com",
+          "http_status": "200",
+          "final_url": "http://creditcard.paypal.com/",
+          "server": "",
+          "title": "Registered & Protected by MarkMonitor",
+          "tech": ""
+        },
+        {
+          "hostname": "demo.paypal.com",
+          "http_status": "200",
+          "final_url": "https://demo.paypal.com/us/",
+          "server": "",
+          "title": "PayPal Demo Portal",
+          "tech": "fastly;nextjs"
+        },
+        {
+          "hostname": "developer.paypal.com",
+          "http_status": "200",
+          "final_url": "https://developer.paypal.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare;nextjs"
+        },
+        {
+          "hostname": "dub-hdx.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://dub-hdx.paypalcorp.com/logon/LogonPoint/tmindex.html",
+          "server": "Apache",
+          "title": "NetScaler AAA",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "dub-ogr.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://dub-ogr.paypalcorp.com/logon/LogonPoint/index.html",
+          "server": "Apache",
+          "title": "Citrix Gateway",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "fastlane.paypal.com",
+          "http_status": "200",
+          "final_url": "https://fastlane.paypal.com/fastlane/login",
+          "server": "",
+          "title": "A faster, easier way to pay | Fastlane by PayPal",
+          "tech": "fastly;nextjs"
+        },
+        {
+          "hostname": "fastlane.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://fastlane.sandbox.paypal.com/fastlane/login",
+          "server": "",
+          "title": "A faster, easier way to pay | Fastlane by PayPal",
+          "tech": "fastly;nextjs"
+        },
+        {
+          "hostname": "history.paypal.com",
+          "http_status": "200",
+          "final_url": "https://history.paypal.com/sg/home",
+          "server": "",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "fastly"
+        },
+        {
+          "hostname": "images.payflowlink-edge.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://images.payflowlink-edge.glb.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "images.payflowlink-edgemigration.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://images.payflowlink-edgemigration.glb.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "images.payflowlink.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://images.payflowlink.glb.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "ipnpb-v2.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ipnpb-v2.sandbox.paypal.com/sg/home",
+          "server": "",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "fastly;google-analytics"
+        },
+        {
+          "hostname": "ipnpb.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ipnpb.glb.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ipnpb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ipnpb.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "ipnpb.sandbox.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ipnpb.sandbox.glb.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "ipnpb.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://ipnpb.sandbox.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "Send Money, Pay Online or Set Up a Merchant Account - PayPal",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "lvs-hdx.paypalcorp.com",
+          "http_status": "200",
+          "final_url": "https://lvs-hdx.paypalcorp.com/logon/LogonPoint/tmindex.html",
+          "server": "Apache",
+          "title": "NetScaler AAA",
+          "tech": "apache;jquery"
+        },
+        {
+          "hostname": "manager-edge.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://manager-edge.payflow.edge.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "manager-edgemigration.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://manager-edgemigration.payflow.edge.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "manager-migration.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://manager-migration.payflow.edge.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "manager.paypal.com",
+          "http_status": "200",
+          "final_url": "https://manager.paypal.com/",
+          "server": "nginx",
+          "title": "PayPal Manager",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "newassets.hcaptcha.paypal.com",
+          "http_status": "200",
+          "final_url": "https://newassets.hcaptcha.paypal.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare;fastly;aws"
+        },
+        {
+          "hostname": "newassets.hcaptcha.sandbox.paypal.com",
+          "http_status": "200",
+          "final_url": "https://newassets.hcaptcha.sandbox.paypal.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare;fastly;aws"
+        },
+        {
+          "hostname": "partnermanager-edge.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://partnermanager-edge.glb.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "partnermanager-migration.glb.paypal.com",
+          "http_status": "200",
+          "final_url": "https://partnermanager-migration.glb.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "partnermanager.paypal.com",
+          "http_status": "200",
+          "final_url": "https://partnermanager.paypal.com/",
+          "server": "nginx",
+          "title": "PayPal Partner Manager",
+          "tech": "nginx"
+        },
+        {
+          "hostname": "payflowlink-edgemigration.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://payflowlink-edgemigration.payflow.edge.paypal.com/us/home",
+          "server": "nginx",
+          "title": "Pay, Send and Save Money with PayPal | PayPal US",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "payflowlink-migration.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://payflowlink-migration.payflow.edge.paypal.com/",
+          "server": "Apache",
+          "title": "Payflow Link",
+          "tech": "apache"
+        },
+        {
+          "hostname": "payflowlink.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://payflowlink.payflow.edge.paypal.com/",
+          "server": "Apache",
+          "title": "Payflow Link",
+          "tech": "apache"
+        },
+        {
+          "hostname": "payflowlink.paypal.com",
+          "http_status": "200",
+          "final_url": "https://payflowlink.paypal.com/",
+          "server": "Apache",
+          "title": "Payflow Link",
+          "tech": "apache"
+        },
+        {
+          "hostname": "payflowpro-edge.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://payflowpro-edge.payflow.edge.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        },
+        {
+          "hostname": "payflowpro-edgemigration.payflow.edge.paypal.com",
+          "http_status": "200",
+          "final_url": "https://payflowpro-edgemigration.payflow.edge.paypal.com/sg/home",
+          "server": "nginx",
+          "title": "PayPal Open | PayPal SG",
+          "tech": "nginx;google-analytics"
+        }
+      ],
+      "top_roots": {
+        "paypal.com": 8359,
+        "paypalcorp.com": 975,
+        "paypalobjects.com": 29,
+        "paypal.me": 16
+      }
+    },
+    "epicgames": {
+      "roots": [
+        "epicgames.com",
+        "epicgames.dev",
+        "epicgames.net"
+      ],
+      "in_scope_rows": 5776,
+      "valid_nonwildcard": 5648,
+      "subdomains_nonwildcard": 5646,
+      "high_signal_subdomains": 241,
+      "dns_status_counts": {
+        "nxdomain": 3907,
+        "resolved": 1513,
+        "noanswer": 191,
+        "nodns": 128,
+        "timeout": 22,
+        "cname_only": 12,
+        "rcode_5": 3
+      },
+      "dns_live": 1525,
+      "dns_live_public_ip_probed": 1143,
+      "http_answered": 801,
+      "http_answered_pct": 70.1,
+      "http_status_counts": {
+        "404": 405,
+        "403": 155,
+        "200": 85,
+        "302": 43,
+        "301": 31,
+        "400": 22,
+        "503": 18,
+        "401": 15,
+        "530": 13,
+        "464": 6,
+        "407": 4,
+        "405": 2,
+        "502": 1,
+        "522": 1
+      },
+      "http_no_response": 342,
+      "http_errors": {
+        "https:timeout;http:timeout": 337,
+        "https:server_disconnected;http:timeout": 3,
+        "https:error:ClientResponseError;http:timeout": 1,
+        "https:timeout;http:server_disconnected": 1
+      },
+      "top_tech": {
+        "aws": 128,
+        "cloudflare": 123,
+        "cloudfront": 93,
+        "forbidden-page": 28,
+        "aws-alb": 14,
+        "not-found-page": 13,
+        "nginx": 9,
+        "nextjs": 7,
+        "fastly": 6,
+        "apache": 6,
+        "jquery": 5,
+        "bootstrap": 4,
+        "react": 4,
+        "recaptcha": 2,
+        "powered-by:next.js": 1,
+        "akamai": 1,
+        "caddy": 1,
+        "gunicorn": 1,
+        "python": 1
+      },
+      "top_servers": {
+        "fn-gateway": 186,
+        "awselb/2.0": 176,
+        "cloudflare": 120,
+        "AmazonS3": 58,
+        "CloudFront": 33,
+        "Apache": 6,
+        "nginx": 6,
+        "Varnish": 5,
+        "sfdcedge": 5,
+        "uvicorn": 4,
+        "ghs": 3,
+        "nginx/1.30.7": 3,
+        "waitress": 2,
+        "ESF": 2,
+        "Kestrel": 1
+      },
+      "tls_versions": {
+        "TLSv1.3": 71,
+        "TLSv1.2": 6
+      },
+      "http_200_examples": [
+        {
+          "hostname": "bpt-rc.dev.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://bpt-rc.dev.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "Build Patch Tool",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "bpt.dev.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://bpt.dev.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "Build Patch Tool",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "caldera-service-prod.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://caldera-service-prod.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "compass-service-prod.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://compass-service-prod.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "content-service-live-testing.bfda.live.use1a.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://content-service-live-testing.bfda.live.use1a.on.epicgames.com/",
+          "server": "",
+          "title": "UEFN - Content Service",
+          "tech": "cloudfront;aws;jquery;bootstrap"
+        },
+        {
+          "hostname": "content-service.bfda.live.use1a.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://content-service.bfda.live.use1a.on.epicgames.com/",
+          "server": "",
+          "title": "UEFN - Content Service",
+          "tech": "cloudfront;aws;jquery;bootstrap"
+        },
+        {
+          "hostname": "dcv.megastation-dev.it.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://dcv.megastation-dev.it.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "Amazon DCV",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "dcv.megastation.it.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://dcv.megastation.it.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "Amazon DCV",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "dev.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://dev.epicgames.com/",
+          "server": "cloudflare",
+          "title": "Built by developers to help all developers succeed. - Epic Games Developers",
+          "tech": "cloudflare;nextjs;powered-by:next.js"
+        },
+        {
+          "hostname": "developerissuereporting.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://developerissuereporting.epicgames.com/s/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "e.acct.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://e.acct.epicgames.com/",
+          "server": "Apache",
+          "title": "",
+          "tech": "apache"
+        },
+        {
+          "hostname": "e.developers.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://e.developers.epicgames.com/",
+          "server": "Apache",
+          "title": "",
+          "tech": "apache"
+        },
+        {
+          "hostname": "e.email.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://e.email.epicgames.com/",
+          "server": "Apache",
+          "title": "",
+          "tech": "apache"
+        },
+        {
+          "hostname": "emerald-service-live.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://emerald-service-live.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "eoshelp.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://eoshelp.epicgames.com/s/?language=en_US",
+          "server": "sfdcedge",
+          "title": "Epic Online Services (EOS) Developer Support",
+          "tech": "jquery;recaptcha;cloudflare"
+        },
+        {
+          "hostname": "epicprosupport.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://epicprosupport.epicgames.com/s/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "fn-hotconfigs.ogs.live.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://fn-hotconfigs.ogs.live.on.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "fortnitecontent-website-prod.ak.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://fortnitecontent-website-prod.ak.epicgames.com/static/preview.html",
+          "server": "",
+          "title": "",
+          "tech": "bootstrap"
+        },
+        {
+          "hostname": "fortnitecontent-website-prod07.ol.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://fortnitecontent-website-prod07.ol.epicgames.com/static/preview.html",
+          "server": "",
+          "title": "",
+          "tech": "cloudfront;aws;jquery;bootstrap;cloudflare"
+        },
+        {
+          "hostname": "geofeed.coreinfra.it.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://geofeed.coreinfra.it.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "geofeed.it.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://geofeed.it.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "hcaptcha-api.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://hcaptcha-api.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "hCaptcha: Real-Time Bot Detection & Fraud Prevention",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "hcaptcha-assets.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://hcaptcha-assets.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare;aws"
+        },
+        {
+          "hostname": "hcaptcha-endpoint.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://hcaptcha-endpoint.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "hCaptcha: Real-Time Bot Detection & Fraud Prevention",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "hcaptcha-js.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://hcaptcha-js.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare;aws"
+        },
+        {
+          "hostname": "images.acct.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://images.acct.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "404 HTML Template by Colorlib",
+          "tech": "cloudfront;aws;not-found-page"
+        },
+        {
+          "hostname": "images.developers.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://images.developers.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "404 HTML Template by Colorlib",
+          "tech": "cloudfront;aws;not-found-page"
+        },
+        {
+          "hostname": "images.email.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://images.email.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "404 HTML Template by Colorlib",
+          "tech": "cloudfront;aws;not-found-page"
+        },
+        {
+          "hostname": "ip-data-provider-service-prod.ol.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://ip-data-provider-service-prod.ol.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "ip-data-service-prod.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://ip-data-service-prod.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "kairos.ex.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://kairos.ex.epicgames.com/",
+          "server": "Google Frontend",
+          "title": "Kairos",
+          "tech": ""
+        },
+        {
+          "hostname": "kargo-dev.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://kargo-dev.on.epicgames.com/",
+          "server": "",
+          "title": "Kargo Enterprise",
+          "tech": ""
+        },
+        {
+          "hostname": "kargo.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://kargo.on.epicgames.com/",
+          "server": "",
+          "title": "Kargo Enterprise",
+          "tech": ""
+        },
+        {
+          "hostname": "launcher-website-prod07.ol.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://launcher-website-prod07.ol.epicgames.com/en-US/ue/community",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "launcher.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://launcher.epicgames.com/",
+          "server": "",
+          "title": "Epic Games Launcher",
+          "tech": "cloudfront;aws;react"
+        },
+        {
+          "hostname": "lighthouse.beef.live.use1a.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://lighthouse.beef.live.use1a.on.epicgames.com/",
+          "server": "",
+          "title": "Lighthouse",
+          "tech": "react"
+        },
+        {
+          "hostname": "maintenance.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://maintenance.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "Maintenance Mode",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "model-catalog-live.dfaf.live.use1a.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://model-catalog-live.dfaf.live.use1a.on.epicgames.com/",
+          "server": "",
+          "title": "Model Catalog - Coverage Matrix",
+          "tech": ""
+        },
+        {
+          "hostname": "modules-cdn.eac-prod.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://modules-cdn.eac-prod.on.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "nelly-service-prod-cloudflare.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://nelly-service-prod-cloudflare.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "nelly-service-prod-cloudfront.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://nelly-service-prod-cloudfront.ecosec.on.epicgames.com/",
+          "server": "",
+          "title": "",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "nelly-service-prod-fastly.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://nelly-service-prod-fastly.ecosec.on.epicgames.com/",
+          "server": "",
+          "title": "",
+          "tech": "fastly"
+        },
+        {
+          "hostname": "postparty-cdn-gamedev.gs.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://postparty-cdn-gamedev.gs.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws"
+        },
+        {
+          "hostname": "prodstaging.store.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://prodstaging.store.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "publickey-service-live.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://publickey-service-live.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "publickey-service-prod.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://publickey-service-prod.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "pullflow-v2.it.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://pullflow-v2.it.epicgames.com/",
+          "server": "Caddy",
+          "title": "PullFlow",
+          "tech": "caddy"
+        },
+        {
+          "hostname": "redirect-rc.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://redirect-rc.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws;nextjs;react"
+        },
+        {
+          "hostname": "redirect.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://redirect.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws;nextjs;react"
+        },
+        {
+          "hostname": "safety.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://safety.epicgames.com/",
+          "server": "cloudflare",
+          "title": "Epic Games Safety and Security Center",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "scaleops.fabd.dev.use1a.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://scaleops.fabd.dev.use1a.on.epicgames.com/",
+          "server": "",
+          "title": "ScaleOps",
+          "tech": ""
+        },
+        {
+          "hostname": "scaleops.faeb.live.use1a.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://scaleops.faeb.live.use1a.on.epicgames.com/",
+          "server": "",
+          "title": "ScaleOps",
+          "tech": ""
+        },
+        {
+          "hostname": "skelly.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://skelly.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "social.prodstaging.store.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://social.prodstaging.store.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "static-errors-rc.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://static-errors-rc.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws;nextjs"
+        },
+        {
+          "hostname": "static-errors.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://static-errors.epicgames.com/",
+          "server": "AmazonS3",
+          "title": "",
+          "tech": "cloudfront;aws;nextjs"
+        },
+        {
+          "hostname": "status.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://status.epicgames.com/",
+          "server": "AtlassianEdge",
+          "title": "Epic Games Public Status",
+          "tech": "cloudfront;aws;jquery;recaptcha;cloudflare"
+        },
+        {
+          "hostname": "talon-service-prod.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://talon-service-prod.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "",
+          "tech": "cloudflare"
+        },
+        {
+          "hostname": "talon-website-dev.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://talon-website-dev.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "Talon",
+          "tech": "cloudflare;nextjs"
+        },
+        {
+          "hostname": "talon-website-prod.ecosec.on.epicgames.com",
+          "http_status": "200",
+          "final_url": "https://talon-website-prod.ecosec.on.epicgames.com/",
+          "server": "cloudflare",
+          "title": "Talon",
+          "tech": "cloudflare;nextjs"
+        }
+      ],
+      "top_roots": {
+        "epicgames.com": 5766,
+        "epicgames.dev": 8,
+        "epicgames.net": 2
+      }
+    }
+  },
+  "paypalinc_registry_only": {
+    "note": "paypalinc.com hostnames present in the bug-bounty programme registry union (registry tier), NOT in the 2026-12-21 in-scope snapshot; not DNS/HTTP-probed in this extract.",
+    "hostnames": 2528,
+    "valid_nonwildcard": 2525,
+    "wildcard_shaped": 3
+  },
+  "files": [
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_candidates.csv.gz",
+      "bytes": 145847,
+      "sha256": "24096c131c966b6e2cccf95cbc0aefc37e7456b78424f2fe20ab40444c27d768",
+      "rows": 5776
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_high_signal_subdomains.txt.gz",
+      "bytes": 1505,
+      "sha256": "2ffdba4f5981e11290e6651c4926f120452480f96ffb9be975501240776f203f",
+      "rows": 241
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_subdomains.txt.gz",
+      "bytes": 62835,
+      "sha256": "336400f43e5e1fbb2c0bfa644f1b71a64ee6e33fe30758651fb2abad8f41ca19",
+      "rows": 5646
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/epicgames_valid_nonwildcard_hostnames.txt.gz",
+      "bytes": 62857,
+      "sha256": "1ae2a01a2a454f6f09712f7e46284ef3a5820b77507774e3353f08067b181474",
+      "rows": 5648
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/http_epicgames.csv.gz",
+      "bytes": 36334,
+      "sha256": "ad3ad6ba4c747cbbb8d6e141be3b31679e2296f9a0dcd6de002ef1bc8ebbdcd1",
+      "rows": 1143
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/http_paypal.csv.gz",
+      "bytes": 24037,
+      "sha256": "2fa7055d741d1bea16db92a8411a69c347ae967dace4d4e0157f3e48a5ed3576",
+      "rows": 1789
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_candidates.csv.gz",
+      "bytes": 90462,
+      "sha256": "68642c85ef016092dec322e43bdf59377c4d15bd5488dbe8de389091a56ebd90",
+      "rows": 9379
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_high_signal_subdomains.txt.gz",
+      "bytes": 4405,
+      "sha256": "a53b6cba880377f40d594155dd2f1759aaf2c9565951784ec37de957ac6ca2b6",
+      "rows": 1137
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_subdomains.txt.gz",
+      "bytes": 40893,
+      "sha256": "cf315d299459c6e5e543da5278570bf6a16db11388f68f187bae7b193f89b2b8",
+      "rows": 9360
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypal_valid_nonwildcard_hostnames.txt.gz",
+      "bytes": 40921,
+      "sha256": "0d4b2de38f487d0a7601f408368f42bfab1ccf44e65e61fbd7e7007f037d5bc9",
+      "rows": 9364
+    },
+    {
+      "path": "normalized/targets/paypal-epicgames/paypalinc_registry_only.txt.gz",
+      "bytes": 13724,
+      "sha256": "2e31c5dc914b37624fec6a443e51efa3456cbc5b312d74c0a0a941c81a1e355b",
+      "rows": 2528
+    }
+  ]
+}

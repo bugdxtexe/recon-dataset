@@ -1,0 +1,97 @@
+# recon-dataset — bug-bounty subdomain & reconnaissance pack
+
+Curated, verified reconnaissance dataset pack (snapshot **2026-12-24 UTC**). This GitHub repository holds the **scripts, reports, manifests and small curated datasets** (Chaos-style per-programme index, hidden gems, probe samples, scope tables). The full **36.74 GB** raw + normalized dataset lives on Hugging Face Datasets (see [Full dataset](#full-dataset-hugging-face) below).
+
+> ⚠️ Everything here is public reconnaissance data / candidates from the 2026-12-21 bounty-targets scope snapshot. **It is not authorization to test any host.** Always re-check the current programme scope, exclusions and rules on the platform before any interaction. A live host, login page, admin panel or API docs page is **not** a vulnerability finding.
+
+## What's in this repository (20 MB, 107 files)
+
+| Path | What |
+|---|---|
+| `normalized/chaos-like/index.json` | Chaos-style index of **910 bug-bounty programmes** (796 with subdomains): platform, program_id, url, bounty flags, scope domain/wildcard counts, subdomain/live/high-signal/http counts, zip path |
+| `normalized/chaos-like/program_summary.csv.gz` | Flat per-programme summary (910 rows) |
+| `normalized/chaos-like/program_wildcards.csv.gz` | Every programme's in-scope **wildcard targets** (3,727 rows) |
+| `normalized/chaos-like/program_domains.csv.gz` | Every programme's in-scope **domain targets** (39,247 rows) |
+| `normalized/hidden-gems/` | **389 ranked hidden gems** (52 top): deep-source-only live admin/login/dashboard/API-docs/CI-CD hosts absent from Chaos + CT snapshot |
+| `normalized/targets/paypal-epicgames/` | PayPal (9,360 subdomains) and Epic Games (5,646 subdomains) extracts with DNS + HTTP metadata; paypalinc.com registry-only list |
+| `normalized/bugbounty-probe/` | HTTP results for 38,311 high-signal hosts, 12,671 non-wildcard sample, 5,490 wildcard sample; wildcard-root table; DNS/HTTP stats |
+| `normalized/bugbounty/` | High-signal in-scope hostnames (87,828) + summary |
+| `normalized/bounty-targets/` | Scope snapshot metadata: `programs.jsonl` (910 programmes), `scope_domains.txt`, `scope_wildcards.txt` (MIT, arkadiyt/bounty-targets-data) |
+| `normalized/deep-web/program_registry_domain_union.csv.gz` | Bug-bounty programme registry domain union |
+| `scripts/` | All collector/prober/builder/verifier scripts (Python 3) |
+| `reports/` | All reports, including `verification.md` + `verification.log` (17,765 assertions passed) |
+| `manifest.full.json`, `SHA256SUMS.full` | Full-pack manifest and checksums for the 36.74 GB dataset on Hugging Face |
+
+Headline numbers: **1,344,628,811 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **17,765 verification assertions**, 7,170 tracked files.
+
+## Full dataset (Hugging Face)
+
+The complete pack — raw provenance files, normalized hostname lists, 910 Chaos-style programme zips (130 MB), DNS/HTTP probe tables, all intermediate stats — is published as a Hugging Face Dataset repo:
+
+```
+REPO_ID="YOUR_HF_USER/recon-dataset"   # replace after publishing
+```
+
+Download options:
+
+```bash
+# whole dataset (git + xet)
+pip install -U huggingface_hub
+hf download YOUR_HF_USER/recon-dataset --repo-type dataset --local-dir recon-dataset-full
+
+# one programme zip via helper
+python publish/fetch.py --repo-id YOUR_HF_USER/recon-dataset --program automattic --out ./downloads
+
+# a single file
+hf download YOUR_HF_USER/recon-dataset normalized/bugbounty-probe/http_high_signal.csv.gz --repo-type dataset --local-dir ./downloads
+```
+
+Verify a full download against `SHA256SUMS.full` from this repo:
+
+```bash
+cd recon-dataset-full && shasum -a 256 -c /path/to/SHA256SUMS.full
+```
+
+If a CDN mirror is configured (Cloudflare R2 / Backblaze B2), set `DATASET_BASE_URL` and use `python publish/fetch.py --base-url "$DATASET_BASE_URL" --program <slug>`.
+
+### Parquet tables on Hugging Face (`parquet/`)
+
+For the dataset viewer and DuckDB/SQL without downloading gigabytes, the following tables are also uploaded as Parquet (ZSTD, all columns VARCHAR): `in_scope_candidates.parquet` (10,446,603 rows), `dns_all.parquet` (10,423,097), `http_high_signal.parquet` (38,311), `http_nonwildcard_sample.parquet` (12,671), `http_wildcard_sample.parquet` (5,490), `wildcard_roots.parquet` (9,714), `high_signal_in_scope.parquet` (87,828), `hidden_gems_ranked.parquet` (389), `deep_high_signal_http.parquet` (14,282), `program_summary.parquet` (910), `program_wildcards.parquet` (3,727), `program_domains.parquet` (39,247). 273 MB total. Example:
+
+```sql
+-- DuckDB over the Parquet mirror
+SELECT http_status, count(*) FROM 'parquet/http_high_signal.parquet' GROUP BY 1 ORDER BY 2 DESC;
+SELECT * FROM 'parquet/hidden_gems_ranked.parquet' ORDER BY rank LIMIT 50;
+```
+
+### Chaos-style programme zips
+
+`normalized/chaos-like/programs/<slug>.zip` (910 zips, 130,218,208 B total) each contain:
+
+- `subdomains.txt` — sorted valid non-wildcard in-scope hostnames
+- `subdomains_live.txt` — DNS-live subset (`resolved` / `cname_only`)
+- `subdomains_high_signal.txt` — interesting first labels (admin, api, dev, staging, vpn, jenkins, …)
+- `domains.txt` — programme in-scope domain targets
+- `wildcards.txt` — programme in-scope wildcard patterns
+- `http_probed.csv` — HTTP(S) probe rows for programme hosts (status, final_url, server, content_type, title, tech, error, elapsed_ms, TLS, remote_ip, body_bytes)
+
+Top programmes: Automattic 3,784,333 · Alibaba VDP 1,420,921 · Slack 292,632 · Netflix 277,883 · OpenAI (Bugcrowd) 233,509 · MTN Group 232,266 · Etsy 228,291 · Seek 190,828 · Pixiv 188,880 · Deribit 161,850. See `normalized/chaos-like/index.json` for all 910.
+
+## Publishing from the full pack
+
+Run from the full pack directory (`/Users/bugdotexe/Desktop/recon-dataset`):
+
+```bash
+# Hugging Face (needs `hf auth login` or HF_TOKEN)
+/tmp/hf-venv/bin/python publish/upload_hf.py --repo-id YOUR_HF_USER/recon-dataset --private
+
+# GitHub (needs `gh auth login`)
+cd /Users/bugdotexe/Desktop/recon-dataset-git
+gh repo create YOUR_GH_USER/recon-dataset --public --source . --remote origin --push
+gh release create v1.0 /Users/bugdotexe/Desktop/recon-dataset-release/chaos-like-programs-910-zips.tar.zst \
+  /Users/bugdotexe/Desktop/recon-dataset-release/SHA256SUMS.txt --title "recon-dataset v1.0 (2026-12-24)" --notes-file RELEASE_NOTES.md
+```
+
+## Licensing / responsible use
+
+Mixed upstream licences — see `reports/verification.md` and the per-lane reports. Argon 2018 CT archive is CC0-1.0; Trickest Inventory / Trickest Cloud SSL are MIT; arkadiyt/bounty-targets-data is MIT; **Common Crawl data is under the Common Crawl Terms of Use (limited licence — check redistribution terms before re-hosting raw Common Crawl files)**. Keep upstream LICENSE/ToU snapshots with any redistribution. Probe results are derived from public DNS/HTTP responses; 4xx/5xx responses are not vulnerability evidence. No vulnerability findings are included in this pack.

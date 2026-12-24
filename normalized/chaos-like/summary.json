@@ -1,0 +1,435 @@
+{
+  "generated_at_utc": "2026-12-24T16:59:09+00:00",
+  "lane": "chaos-like",
+  "title": "Chaos-style per-programme bug-bounty subdomain database (910 programmes, 10,446,603 in-scope hostnames grouped by matching programme scope)",
+  "programs_total": 910,
+  "programs_with_subdomains": 796,
+  "total_in_scope_rows": 10446603,
+  "total_subdomain_memberships": 14872503,
+  "total_live_memberships": 7931949,
+  "total_high_signal_memberships": 163765,
+  "total_http_probed_memberships": 59137,
+  "total_http_answered_memberships": 46211,
+  "multi_program_hostnames": 340024,
+  "no_match_rows": 98,
+  "top_no_match_rules": [
+    [
+      "buddypress.org",
+      46
+    ],
+    [
+      "experience.hyland.com",
+      16
+    ],
+    [
+      "bbpress.org",
+      11
+    ],
+    [
+      "mytrainpal.com",
+      10
+    ],
+    [
+      "app.hyland.eu",
+      6
+    ],
+    [
+      "trainpal.com",
+      4
+    ],
+    [
+      "nymbrands.com",
+      2
+    ],
+    [
+      "codex.bbpress.org",
+      1
+    ],
+    [
+      "codex.buddypress.org",
+      1
+    ],
+    [
+      "momo_psb.ng",
+      1
+    ]
+  ],
+  "top_programs_by_subdomains": [
+    {
+      "name": "Automattic",
+      "platform": "hackerone",
+      "slug": "automattic",
+      "subdomains": 3784333,
+      "live": 3739787,
+      "high_signal": 270
+    },
+    {
+      "name": "Alibaba VDP",
+      "platform": "hackerone",
+      "slug": "alibaba-vdp",
+      "subdomains": 1418202,
+      "live": 1354982,
+      "high_signal": 2822
+    },
+    {
+      "name": "Slack",
+      "platform": "hackerone",
+      "slug": "slack",
+      "subdomains": 292586,
+      "live": 233136,
+      "high_signal": 3048
+    },
+    {
+      "name": "Netflix",
+      "platform": "hackerone",
+      "slug": "netflix",
+      "subdomains": 277588,
+      "live": 22413,
+      "high_signal": 527
+    },
+    {
+      "name": "Speakap Responsible Disclosure",
+      "platform": "intigriti",
+      "slug": "speakap-responsible-disclosure",
+      "subdomains": 261628,
+      "live": 169724,
+      "high_signal": 541
+    },
+    {
+      "name": "OpenAI",
+      "platform": "bugcrowd",
+      "slug": "openai",
+      "subdomains": 233501,
+      "live": 3540,
+      "high_signal": 432
+    },
+    {
+      "name": "MTN Group",
+      "platform": "hackerone",
+      "slug": "mtn-group",
+      "subdomains": 232192,
+      "live": 20004,
+      "high_signal": 429
+    },
+    {
+      "name": "Safety Bug Bounty",
+      "platform": "bugcrowd",
+      "slug": "safety-bug-bounty",
+      "subdomains": 230680,
+      "live": 1437,
+      "high_signal": 321
+    },
+    {
+      "name": "Etsy",
+      "platform": "bugcrowd",
+      "slug": "etsy",
+      "subdomains": 228288,
+      "live": 225701,
+      "high_signal": 148
+    },
+    {
+      "name": "Sqills",
+      "platform": "intigriti",
+      "slug": "sqills",
+      "subdomains": 199907,
+      "live": 15520,
+      "high_signal": 719
+    },
+    {
+      "name": "SEEK ",
+      "platform": "bugcrowd",
+      "slug": "seek",
+      "subdomains": 190608,
+      "live": 951,
+      "high_signal": 847
+    },
+    {
+      "name": "pixiv",
+      "platform": "hackerone",
+      "slug": "pixiv",
+      "subdomains": 188876,
+      "live": 186786,
+      "high_signal": 103
+    },
+    {
+      "name": "Deribit",
+      "platform": "hackerone",
+      "slug": "deribit",
+      "subdomains": 161848,
+      "live": 138919,
+      "high_signal": 217
+    },
+    {
+      "name": "WP Engine VDP",
+      "platform": "intigriti",
+      "slug": "wp-engine-vdp",
+      "subdomains": 148002,
+      "live": 144826,
+      "high_signal": 722
+    },
+    {
+      "name": "Flexport VDP",
+      "platform": "hackerone",
+      "slug": "flexport-vdp",
+      "subdomains": 126494,
+      "live": 45419,
+      "high_signal": 354
+    },
+    {
+      "name": "HubSpot",
+      "platform": "hackerone",
+      "slug": "hubspot",
+      "subdomains": 104828,
+      "live": 100095,
+      "high_signal": 785
+    },
+    {
+      "name": "Intuit",
+      "platform": "hackerone",
+      "slug": "intuit",
+      "subdomains": 104303,
+      "live": 12571,
+      "high_signal": 4040
+    },
+    {
+      "name": "Statuspage",
+      "platform": "bugcrowd",
+      "slug": "statuspage",
+      "subdomains": 103525,
+      "live": 102596,
+      "high_signal": 487
+    },
+    {
+      "name": "Cloudinary",
+      "platform": "bugcrowd",
+      "slug": "cloudinary",
+      "subdomains": 101982,
+      "live": 100959,
+      "high_signal": 1052
+    },
+    {
+      "name": "SBB - Swiss Federal Railways",
+      "platform": "intigriti",
+      "slug": "sbb-swiss-federal-railways",
+      "subdomains": 100977,
+      "live": 96589,
+      "high_signal": 391
+    },
+    {
+      "name": "TomTom",
+      "platform": "hackerone",
+      "slug": "tomtom",
+      "subdomains": 100295,
+      "live": 13659,
+      "high_signal": 4546
+    },
+    {
+      "name": "Amazon Vulnerability Research Program",
+      "platform": "hackerone",
+      "slug": "amazon-vulnerability-research-program",
+      "subdomains": 96415,
+      "live": 59610,
+      "high_signal": 2164
+    },
+    {
+      "name": "Instacart",
+      "platform": "hackerone",
+      "slug": "instacart",
+      "subdomains": 95604,
+      "live": 94124,
+      "high_signal": 253
+    },
+    {
+      "name": "Wise (ex-TransferWise)",
+      "platform": "bugcrowd",
+      "slug": "wise-ex-transferwise",
+      "subdomains": 90117,
+      "live": 33125,
+      "high_signal": 1108
+    },
+    {
+      "name": "Shopify",
+      "platform": "hackerone",
+      "slug": "shopify",
+      "subdomains": 88269,
+      "live": 26910,
+      "high_signal": 1719
+    },
+    {
+      "name": "Spotify",
+      "platform": "hackerone",
+      "slug": "spotify",
+      "subdomains": 80963,
+      "live": 1054,
+      "high_signal": 1177
+    },
+    {
+      "name": "Cloudflare Public Bug Bounty",
+      "platform": "hackerone",
+      "slug": "cloudflare-public-bug-bounty",
+      "subdomains": 77931,
+      "live": 3074,
+      "high_signal": 1283
+    },
+    {
+      "name": "Nutanix",
+      "platform": "hackerone",
+      "slug": "nutanix",
+      "subdomains": 77674,
+      "live": 34688,
+      "high_signal": 454
+    },
+    {
+      "name": "Flutter UK&I",
+      "platform": "hackerone",
+      "slug": "flutter-uk-i",
+      "subdomains": 75930,
+      "live": 1865,
+      "high_signal": 877
+    },
+    {
+      "name": "Ford",
+      "platform": "hackerone",
+      "slug": "ford",
+      "subdomains": 72611,
+      "live": 9017,
+      "high_signal": 4537
+    },
+    {
+      "name": "Quora",
+      "platform": "hackerone",
+      "slug": "quora",
+      "subdomains": 72313,
+      "live": 71582,
+      "high_signal": 116
+    },
+    {
+      "name": "Just Eat Takeaway.com",
+      "platform": "bugcrowd",
+      "slug": "just-eat-takeaway-com",
+      "subdomains": 65590,
+      "live": 8375,
+      "high_signal": 1448
+    },
+    {
+      "name": "8x8",
+      "platform": "hackerone",
+      "slug": "8x8",
+      "subdomains": 65162,
+      "live": 3620,
+      "high_signal": 1446
+    },
+    {
+      "name": "AWS VDP",
+      "platform": "hackerone",
+      "slug": "aws-vdp",
+      "subdomains": 60298,
+      "live": 3014,
+      "high_signal": 1200
+    },
+    {
+      "name": "ExpressVPN - Bug Bounty Program",
+      "platform": "yeswehack",
+      "slug": "expressvpn-bug-bounty-program",
+      "subdomains": 60061,
+      "live": 743,
+      "high_signal": 1137
+    },
+    {
+      "name": "PagerDuty",
+      "platform": "hackerone",
+      "slug": "pagerduty",
+      "subdomains": 59301,
+      "live": 2375,
+      "high_signal": 1068
+    },
+    {
+      "name": "CM.com",
+      "platform": "intigriti",
+      "slug": "cm-com",
+      "subdomains": 59248,
+      "live": 894,
+      "high_signal": 1135
+    },
+    {
+      "name": "Nextcloud",
+      "platform": "hackerone",
+      "slug": "nextcloud",
+      "subdomains": 59156,
+      "live": 2553,
+      "high_signal": 1065
+    },
+    {
+      "name": "U.S. Department of State",
+      "platform": "hackerone",
+      "slug": "u-s-department-of-state",
+      "subdomains": 59151,
+      "live": 1207,
+      "high_signal": 1117
+    },
+    {
+      "name": "Mattermost Public Bug Bounty Engagement ",
+      "platform": "bugcrowd",
+      "slug": "mattermost-public-bug-bounty-engagement",
+      "subdomains": 59060,
+      "live": 1565,
+      "high_signal": 1134
+    }
+  ],
+  "by_platform": {
+    "bugcrowd": {
+      "programs": 296,
+      "programs_with_subdomains": 256,
+      "subdomains": 2326522
+    },
+    "hackerone": {
+      "programs": 435,
+      "programs_with_subdomains": 388,
+      "subdomains": 11095883
+    },
+    "intigriti": {
+      "programs": 130,
+      "programs_with_subdomains": 108,
+      "subdomains": 1321874
+    },
+    "yeswehack": {
+      "programs": 49,
+      "programs_with_subdomains": 44,
+      "subdomains": 128224
+    }
+  },
+  "method": {
+    "scope_snapshot": "normalized/bounty-targets/programs.jsonl (arkadiyt/bounty-targets-data, refreshed 2026-12-21); host_kind domain targets matched by suffix, host_kind wildcard targets by simple suffix or complex regex; IP/CIDR/mobile/app/other targets do not produce subdomain matches",
+    "subdomains": "valid non-wildcard in-scope hostnames (phases 1,3,4,5,6; all absent from easy sources only in deep phases 3-6); hostname can appear in multiple programmes if scopes overlap",
+    "live": "DNS status resolved or cname_only from normalized/bugbounty-probe/dns_all.csv.gz",
+    "high_signal": "label_class interesting (admin, api, dev, staging, vpn, jenkins, ...) valid non-wildcard",
+    "http": "HTTP(S) homepage probe rows available in normalized/bugbounty-probe/http_high_signal.csv.gz + nonwildcard_sample + wildcard_sample; not every programme host was HTTP-probed"
+  },
+  "zip_files": 910,
+  "zip_total_bytes": 130218208,
+  "files": [
+    {
+      "path": "normalized/chaos-like/index.json",
+      "bytes": 610926,
+      "sha256": "ba9cd1ab79550daefbf1a614f1afb0b975558cc017ae1f8aca26160f0e1587d9"
+    },
+    {
+      "path": "normalized/chaos-like/program_domains.csv.gz",
+      "bytes": 252419,
+      "sha256": "a2bc68b666aeaae71a52cc73ffdb0b860c33a118e8a521e6428dbb99b317f75c",
+      "rows": 39247
+    },
+    {
+      "path": "normalized/chaos-like/program_summary.csv.gz",
+      "bytes": 38830,
+      "sha256": "8ec1b1d03003433ea902c7e65992720df0a5c84641ef299635ea7a0517034fc5",
+      "rows": 910
+    },
+    {
+      "path": "normalized/chaos-like/program_wildcards.csv.gz",
+      "bytes": 33631,
+      "sha256": "bccfb2960d2b2821b85b59da09c8c4d1fd70dd66174a6943609444f0079eb2ff",
+      "rows": 3727
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "generated_at_utc": "2026-12-24T14:14:57+00:00",
+  "targets_total": 10423097,
+  "status_counts": {
+    "resolved": 7682243,
+    "nxdomain": 1753419,
+    "noanswer": 529902,
+    "cname_only": 168743,
+    "rcode_2": 145270,
+    "timeout": 131920,
+    "rcode_5": 11325,
+    "error:OSError": 275
+  },
+  "live_total": 7850986,
+  "wildcard_roots_detected": 1263,
+  "hosts_under_wildcard_roots": 6137163,
+  "hosts_under_nonwildcard_roots": 4285934,
+  "status_under_wildcard_roots": {
+    "resolved": 5957572,
+    "timeout": 79080,
+    "rcode_2": 71300,
+    "nxdomain": 19598,
+    "rcode_5": 6189,
+    "noanswer": 2870,
+    "cname_only": 363,
+    "error:OSError": 191
+  },
+  "status_under_nonwildcard_roots": {
+    "nxdomain": 1733821,
+    "resolved": 1724671,
+    "noanswer": 527032,
+    "cname_only": 168380,
+    "rcode_2": 73970,
+    "timeout": 52840,
+    "rcode_5": 5136,
+    "error:OSError": 84
+  },
+  "live_under_wildcard_roots": 5957935,
+  "live_under_nonwildcard_roots": 1509415,
+  "live_under_nonwildcard_roots_public_ip": 1509415,
+  "live_skipped_non_public_ip": 392704,
+  "live_nonwildcard_high_signal": 28953,
+  "live_wildcard_high_signal": 11743,
+  "high_signal_total": 87828,
+  "high_signal_live": 40696,
+  "wildcard_sample_hosts": 5490,
+  "wildcard_sample_per_root": 25,
+  "roots_with_live_nonwildcard_hosts": 6530,
+  "top_live_nonwildcard_roots": [
+    {
+      "root_domain": "alibaba.com",
+      "live_hosts": 387654
+    },
+    {
+      "root_domain": "speakap.io",
+      "live_hosts": 169595
+    },
+    {
+      "root_domain": "hubspot.net",
+      "live_hosts": 89951
+    },
+    {
+      "root_domain": "dpgmedia.be",
+      "live_hosts": 47439
+    },
+    {
+      "root_domain": "aliyun.com",
+      "live_hosts": 43338
+    },
+    {
+      "root_domain": "vtm.be",
+      "live_hosts": 41648
+    },
+    {
+      "root_domain": "amazon.com",
+      "live_hosts": 35645
+    },
+    {
+      "root_domain": "nutanix.com",
+      "live_hosts": 34624
+    },
+    {
+      "root_domain": "transferwise.com",
+      "live_hosts": 32556
+    },
+    {
+      "root_domain": "viator.com",
+      "live_hosts": 29167
+    },
+    {
+      "root_domain": "wealthsimple.com",
+      "live_hosts": 27764
+    },
+    {
+      "root_domain": "tomorrowland.com",
+      "live_hosts": 26099
+    },
+    {
+      "root_domain": "bitdefender.net",
+      "live_hosts": 25148
+    },
+    {
+      "root_domain": "opsgenie.com",
+      "live_hosts": 25003
+    },
+    {
+      "root_domain": "flexport.com",
+      "live_hosts": 22872
+    },
+    {
+      "root_domain": "grab.com",
+      "live_hosts": 20860
+    },
+    {
+      "root_domain": "amazon.in",
+      "live_hosts": 19974
+    },
+    {
+      "root_domain": "mtn.com",
+      "live_hosts": 17646
+    },
+    {
+      "root_domain": "sqills.com",
+      "live_hosts": 15492
+    },
+    {
+      "root_domain": "nestle.com",
+      "live_hosts": 14115
+    },
+    {
+      "root_domain": "opera-mini.net",
+      "live_hosts": 11463
+    },
+    {
+      "root_domain": "intuit.com",
+      "live_hosts": 11188
+    },
+    {
+      "root_domain": "dell.com",
+      "live_hosts": 10832
+    },
+    {
+      "root_domain": "elstc.co",
+      "live_hosts": 10673
+    },
+    {
+      "root_domain": "cbre.com",
+      "live_hosts": 10618
+    },
+    {
+      "root_domain": "scopely.io",
+      "live_hosts": 10145
+    },
+    {
+      "root_domain": "netflix.com",
+      "live_hosts": 8629
+    },
+    {
+      "root_domain": "ford.com",
+      "live_hosts": 8468
+    },
+    {
+      "root_domain": "jetblue.com",
+      "live_hosts": 8430
+    },
+    {
+      "root_domain": "nflxvideo.net",
+      "live_hosts": 8390
+    },
+    {
+      "root_domain": "lululemon.com",
+      "live_hosts": 7772
+    },
+    {
+      "root_domain": "tomtomgroup.com",
+      "live_hosts": 7553
+    },
+    {
+      "root_domain": "ownit.se",
+      "live_hosts": 7145
+    },
+    {
+      "root_domain": "fidelity.com",
+      "live_hosts": 7080
+    },
+    {
+      "root_domain": "sbb.ch",
+      "live_hosts": 6624
+    },
+    {
+      "root_domain": "bluehost.com",
+      "live_hosts": 6356
+    },
+    {
+      "root_domain": "hubspotemail.net",
+      "live_hosts": 5742
+    },
+    {
+      "root_domain": "service-now.com",
+      "live_hosts": 5676
+    },
+    {
+      "root_domain": "dashlane.com",
+      "live_hosts": 5472
+    },
+    {
+      "root_domain": "backblazeb2.com",
+      "live_hosts": 4928
+    }
+  ],
+  "seconds": 147.7,
+  "notes": {
+    "wildcard_roots": "random-label DNS check zz-<12hex>.<root> per in-scope registrable root; roots returning resolved/cname_only flagged wildcard",
+    "live": "status resolved or cname_only from raw-UDP bulk DNS",
+    "nonwildcard": "root not in wildcard_roots; full HTTP probing applies to these live hosts",
+    "wildcard": "hosts under wildcard-DNS roots: DNS liveness is not evidence; high-signal hosts probed in http_high_signal.csv.gz; bounded random sample (<=25/root) probed in http_wildcard_sample.csv.gz"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-24T16:59:09+00:00",
+  "lane": "chaos-like",
+  "normalized_dir": "normalized/chaos-like",
+  "top_level_files": [
+    {
+      "path": "normalized/chaos-like/index.json",
+      "bytes": 610926,
+      "sha256": "ba9cd1ab79550daefbf1a614f1afb0b975558cc017ae1f8aca26160f0e1587d9"
+    },
+    {
+      "path": "normalized/chaos-like/program_domains.csv.gz",
+      "bytes": 252419,
+      "sha256": "a2bc68b666aeaae71a52cc73ffdb0b860c33a118e8a521e6428dbb99b317f75c",
+      "rows": 39247
+    },
+    {
+      "path": "normalized/chaos-like/program_summary.csv.gz",
+      "bytes": 38830,
+      "sha256": "8ec1b1d03003433ea902c7e65992720df0a5c84641ef299635ea7a0517034fc5",
+      "rows": 910
+    },
+    {
+      "path": "normalized/chaos-like/program_wildcards.csv.gz",
+      "bytes": 33631,
+      "sha256": "bccfb2960d2b2821b85b59da09c8c4d1fd70dd66174a6943609444f0079eb2ff",
+      "rows": 3727
+    }
+  ],
+  "program_zip_files": 910,
+  "program_zip_total_bytes": 130218208,
+  "summary_file": {
+    "path": "normalized/chaos-like/summary.json",
+    "bytes": 10491,
+    "sha256": "7cdbe80547c3d2bca42c60681cf36148568aa93688b483b7894896b02ed07385"
+  },
+  "report": "reports/chaos-like-programs.md",
+  "note": "Per-programme zip files are listed in index.json and covered by root SHA256SUMS; each zip contains subdomains.txt, subdomains_live.txt, subdomains_high_signal.txt, domains.txt, wildcards.txt, http_probed.csv."
+}

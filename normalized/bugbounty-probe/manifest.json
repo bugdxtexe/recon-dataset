@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-12-24T14:17:14+00:00",
+  "lane": "bugbounty-probe",
+  "raw_dir": null,
+  "normalized_dir": "normalized/bugbounty-probe",
+  "normalized_files": [
+    {
+      "path": "normalized/bugbounty-probe/dns_all.csv.gz",
+      "bytes": 104759596,
+      "sha256": "34e950d1cafd055c18f7effb3ecf3388ef7beee8c5e68a499854e8867ccb46e8",
+      "rows": 10423097
+    },
+    {
+      "path": "normalized/bugbounty-probe/dns_live_nonwildcard_hosts.txt.gz",
+      "bytes": 7799319,
+      "sha256": "96943dffa4bb075cb25aa70070d9603c0abab26b8b900a125364a429bd9fdecd",
+      "rows": 1509415
+    },
+    {
+      "path": "normalized/bugbounty-probe/dns_stats.json",
+      "bytes": 4916,
+      "sha256": "3e04c820e857aff5b94f62f3a9a5ffb3374cae947a7ea00fd363ba3dab970caf"
+    },
+    {
+      "path": "normalized/bugbounty-probe/http_high_signal.csv.gz",
+      "bytes": 1258451,
+      "sha256": "b034c0a6a37d5facbf96ab32b5f88053b55145425be8d27c6d68e38c480d7f45",
+      "rows": 38311
+    },
+    {
+      "path": "normalized/bugbounty-probe/http_nonwildcard_sample.csv.gz",
+      "bytes": 580113,
+      "sha256": "039eaa657870fec2940cad674a15d5d70dc6445eb0e4120455121dea441a51ff",
+      "rows": 12671
+    },
+    {
+      "path": "normalized/bugbounty-probe/http_stats.json",
+      "bytes": 20581,
+      "sha256": "711f95ffd5b45ca726bd9f2038aca9e97f80899873580a61764375d131aaaed2"
+    },
+    {
+      "path": "normalized/bugbounty-probe/http_targets_nonwildcard.tsv.gz",
+      "bytes": 13029002,
+      "sha256": "a868607dfbc3fe01595ad5cfdb54c500e00b4fb628183c8cfe86d5bf9f7f7ea9",
+      "rows": 1509415
+    },
+    {
+      "path": "normalized/bugbounty-probe/http_targets_wildcard_sample.tsv.gz",
+      "bytes": 70302,
+      "sha256": "80f52e9a8dfdbe7c4e76cccf41caf54689ad474a1d02019cfaf56792ad92c7b0",
+      "rows": 5490
+    },
+    {
+      "path": "normalized/bugbounty-probe/http_wildcard_sample.csv.gz",
+      "bytes": 195207,
+      "sha256": "18c13dd1db051830bf3ace67f6368c7b7fcc80d603c6c2d3c547099414ab29c5",
+      "rows": 5490
+    },
+    {
+      "path": "normalized/bugbounty-probe/per_root_limits.json",
+      "bytes": 158926,
+      "sha256": "3ddcb21628642101587b613a4bd78788c135fff5e4265734eff06cac7554dd36"
+    },
+    {
+      "path": "normalized/bugbounty-probe/wildcard_roots.csv.gz",
+      "bytes": 185528,
+      "sha256": "420acd8fccfa355928bb3ce8a5952c17ddb7b96f17a0efad6d350dcc524a6f02",
+      "rows": 9714
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/bugbounty-probe/summary.json",
+    "bytes": 24195,
+    "sha256": "2ac2862de569830bdf2d7aa23cefe173cd1a77382c7da4d88e2e74e572df6cc4"
+  },
+  "report": "reports/bugbounty-probe.md",
+  "note": "Liveness probe outputs derived from normalized/bugbounty in-scope hosts: wildcard-root detection, raw-UDP DNS (dns_bulk_check.py), aiohttp direct-IP homepage GET (probe_http_bulk.py: one GET per host, HTTPS then HTTP fallback, <=5 same-host redirects, 64 KiB body cap, no payloads/auth/fuzzing)."
+}

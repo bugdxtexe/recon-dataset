@@ -1,0 +1,334 @@
+{
+  "hackerone": {
+    "programs": 435,
+    "in_scope_targets": 42961,
+    "out_of_scope_targets": 2871,
+    "in_scope_host_kinds": {
+      "domain": 37367,
+      "wildcard": 2916,
+      "other": 2090,
+      "ip": 358,
+      "cidr": 230
+    },
+    "out_of_scope_host_kinds": {
+      "domain": 2183,
+      "wildcard": 466,
+      "other": 205,
+      "ip": 13,
+      "cidr": 4
+    },
+    "in_scope_types": {
+      "URL": 36623,
+      "WILDCARD": 2638,
+      "OTHER": 1315,
+      "GOOGLE_PLAY_APP_ID": 481,
+      "APPLE_STORE_APP_ID": 441,
+      "IP_ADDRESS": 330,
+      "SOURCE_CODE": 288,
+      "HARDWARE": 246,
+      "CIDR": 230,
+      "DOWNLOADABLE_EXECUTABLES": 164,
+      "API": 80,
+      "OTHER_APK": 59,
+      "SMART_CONTRACT": 41,
+      "AI_MODEL": 12,
+      "WINDOWS_APP_STORE_APP_ID": 6,
+      "TESTFLIGHT": 5,
+      "OTHER_IPA": 2
+    },
+    "out_of_scope_types": {
+      "URL": 2046,
+      "WILDCARD": 432,
+      "OTHER": 179,
+      "SOURCE_CODE": 96,
+      "DOWNLOADABLE_EXECUTABLES": 34,
+      "GOOGLE_PLAY_APP_ID": 29,
+      "APPLE_STORE_APP_ID": 23,
+      "HARDWARE": 11,
+      "API": 8,
+      "SMART_CONTRACT": 4,
+      "CIDR": 3,
+      "OTHER_APK": 2,
+      "IP_ADDRESS": 2,
+      "AI_MODEL": 1,
+      "WINDOWS_APP_STORE_APP_ID": 1
+    },
+    "flag_value_counts": {
+      "offers_bounties": {
+        "false": 223,
+        "true": 212
+      },
+      "offers_swag": {
+        "false": 369,
+        "true": 66
+      },
+      "submission_state": {
+        "open": 435
+      },
+      "managed_program": {
+        "true": 302,
+        "false": 133
+      },
+      "allows_bounty_splitting": {
+        "false": 226,
+        "true": 209
+      }
+    },
+    "bounty_amount_fields_present": {},
+    "unique_parsed_domains": 36404,
+    "unique_parsed_wildcards": 2868,
+    "unique_parsed_domains_matching_raw_domains": 35773,
+    "unique_parsed_wildcards_matching_raw_wildcards": 2758
+  },
+  "bugcrowd": {
+    "programs": 296,
+    "in_scope_targets": 3085,
+    "out_of_scope_targets": 1181,
+    "in_scope_host_kinds": {
+      "domain": 2177,
+      "other": 566,
+      "wildcard": 183,
+      "ip": 128,
+      "cidr": 31
+    },
+    "out_of_scope_host_kinds": {
+      "domain": 695,
+      "other": 265,
+      "wildcard": 188,
+      "cidr": 31,
+      "ip": 2
+    },
+    "in_scope_types": {
+      "website": 1762,
+      "other": 543,
+      "api": 305,
+      "network": 138,
+      "ios": 131,
+      "android": 130,
+      "hardware": 26,
+      "ip_address": 26,
+      "iot": 23,
+      "collection": 1
+    },
+    "out_of_scope_types": {
+      "website": 878,
+      "other": 207,
+      "api": 32,
+      "ip_address": 30,
+      "network": 22,
+      "ios": 5,
+      "android": 4,
+      "iot": 2,
+      "hardware": 1
+    },
+    "flag_value_counts": {
+      "allows_disclosure": {
+        "false": 203,
+        "true": 93
+      },
+      "managed_by_bugcrowd": {
+        "true": 296
+      },
+      "safe_harbor": {
+        "full": 221,
+        "partial": 51,
+        "null": 24
+      }
+    },
+    "bounty_amount_fields_present": {
+      "max_payout": 291
+    },
+    "unique_parsed_domains": 1044,
+    "unique_parsed_wildcards": 182,
+    "unique_parsed_domains_matching_raw_domains": 995,
+    "unique_parsed_wildcards_matching_raw_wildcards": 178
+  },
+  "intigriti": {
+    "programs": 130,
+    "in_scope_targets": 1763,
+    "out_of_scope_targets": 305,
+    "in_scope_host_kinds": {
+      "domain": 918,
+      "wildcard": 577,
+      "other": 233,
+      "cidr": 35
+    },
+    "out_of_scope_host_kinds": {
+      "domain": 190,
+      "wildcard": 57,
+      "other": 47,
+      "cidr": 11
+    },
+    "in_scope_types": {
+      "url": 859,
+      "wildcard": 601,
+      "other": 78,
+      "android": 72,
+      "ios": 69,
+      "iprange": 39,
+      "device": 26,
+      "None": 19
+    },
+    "out_of_scope_types": {
+      "url": 185,
+      "wildcard": 61,
+      "other": 39,
+      "iprange": 14,
+      "ios": 3,
+      "android": 3
+    },
+    "flag_value_counts": {
+      "status": {
+        "open": 130
+      },
+      "confidentiality_level": {
+        "public": 130
+      },
+      "tacRequired": {
+        "false": 130
+      },
+      "twoFactorRequired": {
+        "false": 130
+      }
+    },
+    "bounty_amount_fields_present": {
+      "min_bounty": 130,
+      "max_bounty": 130
+    },
+    "unique_parsed_domains": 832,
+    "unique_parsed_wildcards": 575,
+    "unique_parsed_domains_matching_raw_domains": 781,
+    "unique_parsed_wildcards_matching_raw_wildcards": 571
+  },
+  "yeswehack": {
+    "programs": 49,
+    "in_scope_targets": 648,
+    "out_of_scope_targets": 231,
+    "in_scope_host_kinds": {
+      "domain": 519,
+      "other": 71,
+      "wildcard": 58
+    },
+    "out_of_scope_host_kinds": {
+      "other": 144,
+      "domain": 72,
+      "wildcard": 15
+    },
+    "in_scope_types": {
+      "web-application": 374,
+      "api": 83,
+      "mobile-application-android": 44,
+      "mobile-application-ios": 43,
+      "other": 37,
+      "wildcard": 25,
+      "application": 20,
+      "mobile-application": 11,
+      "hardware": 10,
+      "challenge": 1
+    },
+    "out_of_scope_types": {
+      "other": 231
+    },
+    "flag_value_counts": {
+      "public": {
+        "true": 49
+      },
+      "disabled": {
+        "false": 49
+      },
+      "managed": {
+        "null": 49
+      }
+    },
+    "bounty_amount_fields_present": {
+      "min_bounty": 47,
+      "max_bounty": 47
+    },
+    "unique_parsed_domains": 414,
+    "unique_parsed_wildcards": 57,
+    "unique_parsed_domains_matching_raw_domains": 397,
+    "unique_parsed_wildcards_matching_raw_wildcards": 28
+  },
+  "upstream_lists": {
+    "domains_lines": 38181,
+    "wildcards_lines": 3543,
+    "domains_unique": 38181,
+    "wildcards_unique": 3543,
+    "domains_file_ends_with_newline": false,
+    "wildcards_file_ends_with_newline": false,
+    "domains_host_kind_counts": {
+      "domain": 37944,
+      "other": 192,
+      "ip": 45
+    },
+    "wildcards_host_kind_counts": {
+      "wildcard": 3542,
+      "other": 1
+    }
+  },
+  "derived_from_json_in_scope": {
+    "unique_domain_hosts": 38677,
+    "unique_wildcard_hosts": 3682,
+    "domain_hosts_not_in_upstream_domains": 742,
+    "wildcard_hosts_not_in_upstream_wildcards": 147,
+    "upstream_domains_not_in_derived_hosts": 246,
+    "upstream_wildcards_not_in_derived_hosts": 8,
+    "domain_hosts_not_in_upstream_domains_by_declared_type": {
+      "GOOGLE_PLAY_APP_ID": 340,
+      "APPLE_STORE_APP_ID": 100,
+      "OTHER": 66,
+      "API": 63,
+      "OTHER_APK": 58,
+      "android": 32,
+      "network": 25,
+      "url": 22,
+      "DOWNLOADABLE_EXECUTABLES": 14,
+      "website": 11,
+      "mobile-application": 10,
+      "SMART_CONTRACT": 5,
+      "ios": 5,
+      "application": 4,
+      "TESTFLIGHT": 3,
+      "WINDOWS_APP_STORE_APP_ID": 3,
+      "api": 3,
+      "other": 3,
+      "SOURCE_CODE": 2,
+      "URL": 2,
+      "mobile-application-android": 2,
+      "HARDWARE": 1,
+      "OTHER_IPA": 1,
+      "hardware": 1,
+      "iot": 1,
+      "mobile-application-ios": 1
+    },
+    "wildcard_hosts_not_in_upstream_wildcards_by_declared_type": {
+      "OTHER": 110,
+      "wildcard": 28,
+      "other": 3,
+      "website": 3,
+      "application": 2,
+      "network": 1
+    },
+    "note": "Counts are distinct normalized host strings. By-declared-type values are unique hosts per type and can overlap when a host has several declared types. host_kind is a string heuristic: reverse-DNS mobile app identifiers (e.g. com.example.app) also match the hostname pattern."
+  },
+  "hackerone_target_flags": {
+    "in_scope": {
+      "eligible_for_bounty": {
+        "false": 38402,
+        "true": 4559
+      },
+      "eligible_for_submission": {
+        "true": 42961
+      }
+    },
+    "out_of_scope": {
+      "eligible_for_bounty": {
+        "false": 2871
+      },
+      "eligible_for_submission": {
+        "false": 2871
+      }
+    }
+  },
+  "programs_total": 910
+}

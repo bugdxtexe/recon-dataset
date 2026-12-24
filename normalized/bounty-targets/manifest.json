@@ -1,0 +1,152 @@
+{
+  "generated_at_utc": "2026-12-21T07:24:02+00:00",
+  "script": "scripts/collect_bounty_targets.py",
+  "upstream": {
+    "repository": "https://github.com/arkadiyt/bounty-targets-data",
+    "branch": "main",
+    "raw_mode": "refreshed",
+    "head_observed_at_utc": "2026-12-21T07:24:02+00:00",
+    "head": {
+      "source_url": "https://api.github.com/repos/arkadiyt/bounty-targets-data/commits/main",
+      "fetched_at_utc": "2026-12-21T07:24:01+00:00",
+      "http_status": 200,
+      "etag": "W/\"03125073143321f75c7dd17964cff9d381332403c9c7ef4bb1e05588a3be45ad\"",
+      "sha": "c5fe87a419630fe5b2dc5f5f2d0f9793f93a27f2",
+      "commit_timestamp_utc": "2026-12-21T07:05:08Z",
+      "message": "Chumpish Excelente (12-21-2026 07:00)"
+    },
+    "readme_last_change_statement": "Monday 12/21/2026 07:00 (UTC)",
+    "head_before_refresh": {
+      "sha": "c5fe87a419630fe5b2dc5f5f2d0f9793f93a27f2",
+      "commit_timestamp_utc": "2026-12-21T07:05:08Z",
+      "http_status": 200
+    },
+    "head_unchanged_during_refresh": true
+  },
+  "raw_files": [
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+      "local_path": "raw/bounty-targets/data/domains.txt",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 954852,
+      "sha256": "2624d01bd90490321dab7ec4cd6793e46efb4058a5c885a9967148e6ccd78052",
+      "last_modified": null,
+      "etag": "\"a41263c061c86b6ab28c37cffba1fa27eae194d31f7a50177c00fbd280368574\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:55 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt",
+      "local_path": "raw/bounty-targets/data/wildcards.txt",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 63725,
+      "sha256": "486c8acc7ee8b010d11010e71a92b5af83d8dcbfc5832ab2596b56d47024f438",
+      "last_modified": null,
+      "etag": "\"e6a679a21f15287e37065c558bf8a63bc551e4702b55fda4da3848d4ff537e44\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:55 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/hackerone_data.json",
+      "local_path": "raw/bounty-targets/data/hackerone_data.json",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 18912649,
+      "sha256": "b08195fbf0c13821797f5c9e2e900f39102da51d620db6c65ac49961edfa95a5",
+      "last_modified": null,
+      "etag": "\"00934eb383573e50cea8bd0aa12b3b4a604e06b87d2ed7eccca62f3fa3dc7987\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:55 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/bugcrowd_data.json",
+      "local_path": "raw/bounty-targets/data/bugcrowd_data.json",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 1243719,
+      "sha256": "f7ea19e750e0d926a601b388ef9359ba07269fd4f91784258f146f6012d7daa2",
+      "last_modified": null,
+      "etag": "\"fd973f7765c6fa144c344c83e35f0c7947b094d5421f777fd441ced752e3e363\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:54 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/intigriti_data.json",
+      "local_path": "raw/bounty-targets/data/intigriti_data.json",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 522988,
+      "sha256": "06f690b87d96ad7348815c1cf86fae4481ccc80b2804a5371910f598c9c0c854",
+      "last_modified": null,
+      "etag": "\"e673d7ca84d7af75279ffe1b65c03d28854ada4744622f40d3d5af6cec05f111\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:56 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/yeswehack_data.json",
+      "local_path": "raw/bounty-targets/data/yeswehack_data.json",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 117536,
+      "sha256": "89ea4339e8b96a6c06db9d23282bbd6ec62abdb027e5cf4002f0cf4d17dfa92c",
+      "last_modified": null,
+      "etag": "\"b24373f4a8f84302aa68a3d229e46d066b3b627c0ccff85e4c1bd801ec7bda13\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:56 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/README.md",
+      "local_path": "raw/bounty-targets/README.md",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 2226,
+      "sha256": "cb8b275db375b328d31a1bb1e520dce62c7cf72446cb8ba06cbf54e80abb5880",
+      "last_modified": null,
+      "etag": "\"0759292b18a800925586bf3e44e3c8761af221f5290cd8d0bccd957644e68da1\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:56 GMT"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/LICENSE.md",
+      "local_path": "raw/bounty-targets/LICENSE.md",
+      "fetched_at_utc": "2026-12-21T07:23:54+00:00",
+      "http_status": 200,
+      "bytes": 1060,
+      "sha256": "5570c7251ec35b12f11b335243410c7f345d52b67df58de47eac387a2a4a05f3",
+      "last_modified": null,
+      "etag": "\"f6e677c5c667460b811be626c6c1537b8541c86563bc57cb38202804de26cb87\"",
+      "content_type": "text/plain; charset=utf-8",
+      "http_date": "Mon, 21 Dec 2026 07:23:57 GMT"
+    }
+  ],
+  "normalized_files": [
+    "scope_domains.txt",
+    "scope_wildcards.txt",
+    "programs.jsonl",
+    "platform_summary.json"
+  ],
+  "normalized_file_stats": [
+    {
+      "path": "normalized/bounty-targets/scope_domains.txt",
+      "bytes": 954853,
+      "sha256": "abadf29c8ddc0a6af7a5808e46de611d2f03ec7a3703e8bf2ad04c5d5c4096d6"
+    },
+    {
+      "path": "normalized/bounty-targets/scope_wildcards.txt",
+      "bytes": 63726,
+      "sha256": "6de886f9f2e32a36b8b81d260a8cd108fdc20e43c57d18e5b1ab4a6624155cee"
+    },
+    {
+      "path": "normalized/bounty-targets/programs.jsonl",
+      "bytes": 8943214,
+      "sha256": "b883c258e2cd09726250507aeca3caf244d99f5355373b6b82fd3281b954ed2a"
+    },
+    {
+      "path": "normalized/bounty-targets/platform_summary.json",
+      "bytes": 7854,
+      "sha256": "5b7dc1d39355bdf0f43d32b2baa826410e4c5547800d5eec34eab9e669a954fb"
+    }
+  ]
+}

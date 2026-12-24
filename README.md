@@ -29,7 +29,7 @@ Headline numbers: **1,344,628,811 unique hostnames** in the full union · **10,4
 The complete pack — raw provenance files, normalized hostname lists, 910 Chaos-style programme zips (130 MB), DNS/HTTP probe tables, all intermediate stats — is published as a Hugging Face Dataset repo:
 
 ```
-REPO_ID="YOUR_HF_USER/recon-dataset"   # replace after publishing
+REPO_ID="bugdxtexe/recon-dataset"   # replace if your Hugging Face username differs
 ```
 
 Download options:
@@ -37,13 +37,13 @@ Download options:
 ```bash
 # whole dataset (git + xet)
 pip install -U huggingface_hub
-hf download YOUR_HF_USER/recon-dataset --repo-type dataset --local-dir recon-dataset-full
+hf download bugdxtexe/recon-dataset --repo-type dataset --local-dir recon-dataset-full
 
 # one programme zip via helper
-python publish/fetch.py --repo-id YOUR_HF_USER/recon-dataset --program automattic --out ./downloads
+python publish/fetch.py --repo-id bugdxtexe/recon-dataset --program automattic --out ./downloads
 
 # a single file
-hf download YOUR_HF_USER/recon-dataset normalized/bugbounty-probe/http_high_signal.csv.gz --repo-type dataset --local-dir ./downloads
+hf download bugdxtexe/recon-dataset normalized/bugbounty-probe/http_high_signal.csv.gz --repo-type dataset --local-dir ./downloads
 ```
 
 Verify a full download against `SHA256SUMS.full` from this repo:
@@ -83,11 +83,11 @@ Run from the full pack directory (`/Users/bugdotexe/Desktop/recon-dataset`):
 
 ```bash
 # Hugging Face (needs `hf auth login` or HF_TOKEN)
-/tmp/hf-venv/bin/python publish/upload_hf.py --repo-id YOUR_HF_USER/recon-dataset --private
+/tmp/hf-venv/bin/python publish/upload_hf.py --repo-id bugdxtexe/recon-dataset --private
 
 # GitHub (needs `gh auth login`)
 cd /Users/bugdotexe/Desktop/recon-dataset-git
-gh repo create YOUR_GH_USER/recon-dataset --public --source . --remote origin --push
+gh repo create bugdxtexe/recon-dataset --public --source . --remote origin --push
 gh release create v1.0 /Users/bugdotexe/Desktop/recon-dataset-release/chaos-like-programs-910-zips.tar.zst \
   /Users/bugdotexe/Desktop/recon-dataset-release/SHA256SUMS.txt --title "recon-dataset v1.0 (2026-12-24)" --notes-file RELEASE_NOTES.md
 ```

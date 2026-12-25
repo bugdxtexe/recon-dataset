@@ -59,6 +59,8 @@ def main() -> int:
     hgm = j("normalized/hidden-gems/manifest.json")
     cl = j("normalized/chaos-like/summary.json")
     clm = j("normalized/chaos-like/manifest.json")
+    ql = j("normalized/queryable/summary.json")
+    qlm = j("normalized/queryable/manifest.json")
 
     def repo_home_from_license_url(u: str) -> str:
         # https://raw.githubusercontent.com/<owner>/<repo>/<ref>/LICENSE -> repo page
@@ -755,6 +757,32 @@ def main() -> int:
                 "top_level_artifacts": len(clm["top_level_files"]),
             },
         },
+        {
+            "id": "queryable",
+            "title": "Queryable dataset layer — 10 typed Parquet tables (35,864,651 rows): master host table, programme×subdomain membership, programmes, scope wildcards/domains, DNS, HTTP, wildcard roots, hidden gems + data dictionary + SQL examples + query.py",
+            "category": "queryable-parquet",
+            "source_urls": [
+                "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+                "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt",
+            ],
+            "access": "derived typed Parquet tables built with DuckDB from normalized bug-bounty/probe/hidden-gems/chaos-like data; no new network traffic",
+            "license": "Derived from upstream scope data and public DNS/HTTP responses; candidates only — not authorization to test. Upstream licences apply.",
+            "report": "reports/queryable-datasets.md",
+            "raw_dir": None,
+            "normalized_dir": "normalized/queryable",
+            "counts": {
+                "tables": ql["totals"]["tables"],
+                "rows": ql["totals"]["rows"],
+                "bytes": ql["totals"]["bytes"],
+                "in_scope_hosts_rows": next(t["rows"] for t in ql["tables"] if t["table"] == "in_scope_hosts.parquet"),
+                "program_subdomains_rows": next(t["rows"] for t in ql["tables"] if t["table"] == "program_subdomains.parquet"),
+                "dns_results_rows": next(t["rows"] for t in ql["tables"] if t["table"] == "dns_results.parquet"),
+                "http_results_rows": next(t["rows"] for t in ql["tables"] if t["table"] == "http_results.parquet"),
+                "programs_rows": next(t["rows"] for t in ql["tables"] if t["table"] == "programs.parquet"),
+                "hidden_gems_rows": next(t["rows"] for t in ql["tables"] if t["table"] == "hidden_gems.parquet"),
+                "artifacts": len(qlm["files"]),
+            },
+        },
     ]
 
     tracked = []
@@ -783,7 +811,7 @@ def main() -> int:
         "collection_window_utc": {
             "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
             "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
-            "last_dataset_build_utc": "2026-12-24T23:35:00+00:00",
+            "last_dataset_build_utc": "2026-12-25T00:56:00+00:00",
         },
         "totals": {
             "tracked_files_excluding_sha256sums": len(tracked),
@@ -794,7 +822,7 @@ def main() -> int:
         "verification": {
             "script": "scripts/verify_pack.py",
             "command": "python3 scripts/verify_pack.py",
-            "assertions": 17765,
+            "assertions": 17784,
             "result": "PASS",
             "log": "reports/verification.log",
         },
@@ -822,6 +850,7 @@ def main() -> int:
                 "reports/targets-paypal-epicgames.md",
                 "reports/hidden-gems.md",
                 "reports/chaos-like-programs.md",
+                "reports/queryable-datasets.md",
                 "reports/verification.md",
             ],
             "checksums": "SHA256SUMS",

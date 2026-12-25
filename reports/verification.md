@@ -1,4 +1,4 @@
-# Pack verification — 2026-12-24 23:35 UTC
+# Pack verification — 2026-12-25 06:56 UTC
 
 Command:
 
@@ -6,7 +6,7 @@ Command:
 python3 scripts/verify_pack.py
 ```
 
-Result: **ALL CHECKS PASSED (17,765 assertions, exit 0)**. Full assertion log: [`reports/verification.log`](verification.log).
+Result: **ALL CHECKS PASSED (17,784 assertions, exit 0)**. Full assertion log: [`reports/verification.log`](verification.log).
 
 ## What was verified
 
@@ -64,6 +64,8 @@ Target extracts lane verified: normalized/targets/paypal-epicgames manifest has 
 Hidden-gems lane verified: normalized/hidden-gems manifest has 15 artifacts with matching SHA-256/bytes. Deep high-signal HTTP rows 14,282; deep answered 11,438; deep wildcard-root rows 2,574; ranked hidden gems 389 (score >= 8); top gems score >= 15: 52. By phase ranked: 5=196, 3=130, 4=53, 6=10. By status: 200=374, 403=9, 401=3, 302=3. Categories: admin_panel 160, login_portal 154, api_docs 54, cicd_observability 29, auth_required 12. File rows: deep_high_signal_http.csv.gz 14,282; hidden_gems_ranked.csv.gz 389; hidden_gems_ranked_hostnames.txt.gz 389; top_hidden_gems.csv.gz/.txt.gz 52; gems_admin_panel 160; gems_login_portal 154; gems_api_docs 54; gems_cicd_observability 29; gems_auth_required 12.
 
 Chaos-style per-programme database verified: top-level manifest has 4 files with matching hashes; summary: 910 programmes, 796 with subdomains, 10,446,603 in-scope rows mapped, 14,872,503 subdomain memberships, 7,931,949 live memberships, 163,765 high-signal memberships, 59,137 HTTP-probed / 46,211 answered memberships, 340,024 multi-programme hostnames, 98 unmatched rows, 910 zips totalling 130,218,208 bytes. index.json has 910 entries and its sums reconcile (subdomains 14,872,503 / live 7,931,949 / high-signal 163,765); all 910 zip files exist with total bytes 130,218,208; CSV rows: program_summary 910, program_wildcards 3,727, program_domains 39,247; sample zip (Automattic) contains the 6 expected files and subdomains.txt has 3,784,333 rows matching the index.
+
+Queryable Parquet layer verified: 14 artifacts in `normalized/queryable/manifest.json` with matching bytes and SHA-256 (10 Parquet tables + README + DATA_DICTIONARY + examples.sql + query.py); summary totals 10 tables / 35,864,651 rows / 470,374,011 bytes; per-table row counts: in_scope_hosts 10,446,603, program_subdomains 14,872,503, programs 910, program_wildcards 3,727, program_domains 39,247, dns_results 10,423,097, http_results 54,179, wildcard_roots 9,714, hidden_gems 389, deep_high_signal_http 14,282; all Parquet files carry valid PAR1 magic bytes; README/DATA_DICTIONARY/examples.sql/query.py present. `query.py` tested against the Parquet tables (per-programme extraction and SQL count returned expected rows).
 
 Deep-hidden deeper checks verified: `http_live_in_scope_all.csv.gz` = 45,062 rows; `http_in_scope_summary.json` reports 2xx/3xx 8,591, any response 18,073, class counts summing to 45,062 (2xx 8,535, no-response 26,989); `http_live_in_scope_rest.csv.gz` = 40,758 rows. `shortlist_summary.json` reports 8,568 hosts, 1,330 high-signal, 8,387 TLS-ok, cert-age buckets summing to 8,568; `shortlist_ranked.csv.gz` and `tls_shortlist.csv.gz` both have 8,568 rows.
 

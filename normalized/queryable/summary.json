@@ -1,0 +1,733 @@
+{
+  "generated_at_utc": "2026-12-25T00:24:56+00:00",
+  "lane": "queryable",
+  "title": "Queryable dataset layer: typed Parquet tables + data dictionary + SQL examples",
+  "tables": [
+    {
+      "table": "in_scope_hosts.parquet",
+      "rows": 10446603,
+      "bytes": 176883063,
+      "description": "Master in-scope bug-bounty host table: one row per in-scope hostname with scope metadata, phase/source, DNS result, wildcard-root flag, HTTP probe result and matching programme slugs.",
+      "columns": [
+        {
+          "name": "hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "root_domain",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "matched_scope_rule",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "first_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "high_signal",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "valid_hostname",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "wildcard_shaped",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "in_registry",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_subdomain",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "phase",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "deep_source",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "wildcard_root",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "dns_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_live",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "dns_ips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_cname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_probed",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "http_segment",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_scheme",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "http_final_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_server",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_content_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_tech",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_error",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_elapsed_ms",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tls_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tls_cipher",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "remote_ip",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "n_programs",
+          "type": "BIGINT"
+        },
+        {
+          "name": "programs",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "program_subdomains.parquet",
+      "rows": 14872503,
+      "bytes": 175515291,
+      "description": "Programme × subdomain membership table (one row per matching programme): the queryable equivalent of the 910 Chaos-style programme zips.",
+      "columns": [
+        {
+          "name": "program_slug",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "root_domain",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "first_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "high_signal",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "phase",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_live",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "http_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_server",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_tech",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "programs.parquet",
+      "rows": 910,
+      "bytes": 57516,
+      "description": "One row per bug-bounty programme (910) with platform, scope counts, subdomain/live/high-signal/HTTP counts and zip path.",
+      "columns": [
+        {
+          "name": "platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "offers_bounties",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "offers_swag",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "in_scope_targets",
+          "type": "INTEGER"
+        },
+        {
+          "name": "out_of_scope_targets",
+          "type": "INTEGER"
+        },
+        {
+          "name": "scope_domains",
+          "type": "INTEGER"
+        },
+        {
+          "name": "scope_wildcards",
+          "type": "INTEGER"
+        },
+        {
+          "name": "subdomains",
+          "type": "INTEGER"
+        },
+        {
+          "name": "subdomains_live",
+          "type": "INTEGER"
+        },
+        {
+          "name": "subdomains_high_signal",
+          "type": "INTEGER"
+        },
+        {
+          "name": "http_probed",
+          "type": "INTEGER"
+        },
+        {
+          "name": "http_answered",
+          "type": "INTEGER"
+        },
+        {
+          "name": "zip_path",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "program_wildcards.parquet",
+      "rows": 3727,
+      "bytes": 44643,
+      "description": "Programme in-scope wildcard targets (3,727 rows) with eligibility flags.",
+      "columns": [
+        {
+          "name": "platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "wildcard",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "eligible_for_bounty",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "eligible_for_submission",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "table": "program_domains.parquet",
+      "rows": 39247,
+      "bytes": 307699,
+      "description": "Programme in-scope domain targets (39,247 rows) with eligibility flags.",
+      "columns": [
+        {
+          "name": "platform",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "domain",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "eligible_for_bounty",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "eligible_for_submission",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "table": "dns_results.parquet",
+      "rows": 10423097,
+      "bytes": 114882535,
+      "description": "Bulk DNS result for every valid in-scope non-wildcard hostname (10,423,097 rows).",
+      "columns": [
+        {
+          "name": "hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_live",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "dns_ips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_cname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_rcode",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "http_results.parquet",
+      "rows": 54179,
+      "bytes": 1754414,
+      "description": "Combined unique HTTP(S) probe rows (high-signal + non-wildcard sample + wildcard sample) with title/server/tech/TLS fields.",
+      "columns": [
+        {
+          "name": "hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "segment",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scheme",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "final_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "redirect_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "server",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tech",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "error",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tls_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tls_cipher",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "remote_ip",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "body_bytes",
+          "type": "INTEGER"
+        }
+      ]
+    },
+    {
+      "table": "wildcard_roots.parquet",
+      "rows": 9714,
+      "bytes": 223084,
+      "description": "Random-label wildcard-DNS check per in-scope registrable root (9,714 rows).",
+      "columns": [
+        {
+          "name": "root_domain",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "query_hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "wildcard_dns",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "rcode",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "hidden_gems.parquet",
+      "rows": 389,
+      "bytes": 37551,
+      "description": "389 ranked deep-source-only hidden gems with score/categories/title/tech.",
+      "columns": [
+        {
+          "name": "rank",
+          "type": "INTEGER"
+        },
+        {
+          "name": "gem_score",
+          "type": "INTEGER"
+        },
+        {
+          "name": "categories",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "root_domain",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phase",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "deep_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "first_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "matched_scope_rule",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "in_registry",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "wildcard_root",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "http_scheme",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "final_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "server",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tech",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "error",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tls_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tls_cipher",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "remote_ip",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_ips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "generic_title",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "table": "deep_high_signal_http.parquet",
+      "rows": 14282,
+      "bytes": 668215,
+      "description": "All 14,282 deep (phase 3-6) high-signal HTTP rows with gem score/categories.",
+      "columns": [
+        {
+          "name": "hostname",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "root_domain",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "phase",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "deep_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "first_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "matched_scope_rule",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "in_registry",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "wildcard_root",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "http_scheme",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "final_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "server",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tech",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "error",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "INTEGER"
+        },
+        {
+          "name": "tls_version",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "tls_cipher",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "remote_ip",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dns_ips",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "gem_score",
+          "type": "INTEGER"
+        },
+        {
+          "name": "categories",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "generic_title",
+          "type": "BOOLEAN"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tables": 10,
+    "rows": 35864651,
+    "bytes": 470374011
+  },
+  "how_to_query": "duckdb (pip install duckdb) or Python: duckdb.sql(\"SELECT * FROM 'normalized/queryable/in_scope_hosts.parquet' LIMIT 10\"); see examples.sql and query.py"
+}

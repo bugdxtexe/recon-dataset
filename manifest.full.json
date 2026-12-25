@@ -4,22 +4,22 @@
   "description": "Verified target-agnostic collection of free/public reconnaissance datasets",
   "workspace": "/Users/bugdotexe/Desktop/recon-dataset",
   "phase": 2,
-  "generated_at_utc": "2026-12-24T17:05:37+00:00",
+  "generated_at_utc": "2026-12-25T00:32:51+00:00",
   "collection_window_utc": {
     "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
     "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
-    "last_dataset_build_utc": "2026-12-24T23:35:00+00:00"
+    "last_dataset_build_utc": "2026-12-25T00:56:00+00:00"
   },
   "totals": {
-    "tracked_files_excluding_sha256sums": 7170,
+    "tracked_files_excluding_sha256sums": 7188,
     "raw_bytes": 20886188256,
-    "normalized_bytes": 15848494696,
-    "total_bytes": 36738322554
+    "normalized_bytes": 16318904045,
+    "total_bytes": 37208784252
   },
   "verification": {
     "script": "scripts/verify_pack.py",
     "command": "python3 scripts/verify_pack.py",
-    "assertions": 17765,
+    "assertions": 17784,
     "result": "PASS",
     "log": "reports/verification.log"
   },
@@ -1038,6 +1038,32 @@
         "programme_zip_bytes": 130218208,
         "top_level_artifacts": 4
       }
+    },
+    {
+      "id": "queryable",
+      "title": "Queryable dataset layer — 10 typed Parquet tables (35,864,651 rows): master host table, programme×subdomain membership, programmes, scope wildcards/domains, DNS, HTTP, wildcard roots, hidden gems + data dictionary + SQL examples + query.py",
+      "category": "queryable-parquet",
+      "source_urls": [
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/domains.txt",
+        "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/wildcards.txt"
+      ],
+      "access": "derived typed Parquet tables built with DuckDB from normalized bug-bounty/probe/hidden-gems/chaos-like data; no new network traffic",
+      "license": "Derived from upstream scope data and public DNS/HTTP responses; candidates only — not authorization to test. Upstream licences apply.",
+      "report": "reports/queryable-datasets.md",
+      "raw_dir": null,
+      "normalized_dir": "normalized/queryable",
+      "counts": {
+        "tables": 10,
+        "rows": 35864651,
+        "bytes": 470374011,
+        "in_scope_hosts_rows": 10446603,
+        "program_subdomains_rows": 14872503,
+        "dns_results_rows": 10423097,
+        "http_results_rows": 54179,
+        "programs_rows": 910,
+        "hidden_gems_rows": 389,
+        "artifacts": 14
+      }
     }
   ],
   "documentation": {
@@ -1063,6 +1089,7 @@
       "reports/targets-paypal-epicgames.md",
       "reports/hidden-gems.md",
       "reports/chaos-like-programs.md",
+      "reports/queryable-datasets.md",
       "reports/verification.md"
     ],
     "checksums": "SHA256SUMS"

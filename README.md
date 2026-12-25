@@ -18,11 +18,44 @@ Curated, verified reconnaissance dataset pack (snapshot **2026-12-24 UTC**). Thi
 | `normalized/bugbounty/` | High-signal in-scope hostnames (87,828) + summary |
 | `normalized/bounty-targets/` | Scope snapshot metadata: `programs.jsonl` (910 programmes), `scope_domains.txt`, `scope_wildcards.txt` (MIT, arkadiyt/bounty-targets-data) |
 | `normalized/deep-web/program_registry_domain_union.csv.gz` | Bug-bounty programme registry domain union |
+| `normalized/queryable/` | **Typed Parquet tables** (small tables in git: `programs`, `program_wildcards`, `program_domains`, `hidden_gems`, `deep_high_signal_http`, `wildcard_roots`, `http_results`) + `README.md`, `DATA_DICTIONARY.md`, `examples.sql`, `query.py`. The 3 large tables (`in_scope_hosts` 10.4M rows, `program_subdomains` 14.87M rows, `dns_results` 10.4M rows) are in the [`v1.0-queryable` release asset](https://github.com/bugdxtexe/recon-dataset/releases/download/v1.0-queryable/recon-dataset-queryable.tar.zst) (446 MB, all 10 tables). |
 | `scripts/` | All collector/prober/builder/verifier scripts (Python 3) |
 | `reports/` | All reports, including `verification.md` + `verification.log` (17,765 assertions passed) |
 | `manifest.full.json`, `SHA256SUMS.full` | Full-pack manifest and checksums for the 36.74 GB dataset on Hugging Face |
 
 Headline numbers: **1,344,628,811 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **17,765 verification assertions**, 7,170 tracked files.
+
+## Queryable datasets (Parquet) — release `v1.0-queryable`
+
+Typed Parquet tables for DuckDB / pandas / Polars — extract and query directly instead of parsing gzip CSVs or unzipping 910 programme zips. **10 tables, 35,864,651 rows, 470 MB.**
+
+- **All 10 tables (446 MB tar.zst):** https://github.com/bugdxtexe/recon-dataset/releases/download/v1.0-queryable/recon-dataset-queryable.tar.zst
+- **Small tables in this repo:** `normalized/queryable/programs.parquet`, `program_wildcards.parquet`, `program_domains.parquet`, `hidden_gems.parquet`, `deep_high_signal_http.parquet`, `wildcard_roots.parquet`, `http_results.parquet`
+- **Docs/helpers in this repo:** `normalized/queryable/README.md`, `DATA_DICTIONARY.md` (every column/type), `examples.sql` (10 ready queries), `query.py`
+
+| Table | Rows | What |
+|---|---:|---|
+| `in_scope_hosts.parquet` | 10,446,603 | Master host table: scope metadata + phase/source + DNS + wildcard_root + HTTP + matching programme slugs |
+| `program_subdomains.parquet` | 14,872,503 | Programme × subdomain membership: `program_slug`, `hostname`, `root_domain`, `first_label`, `high_signal`, `phase`, `dns_live`, `http_status`, `http_title`, `http_server`, `http_tech` |
+| `programs.parquet` | 910 | Programme metadata + scope/subdomain/live/high-signal/HTTP counts + zip path |
+| `program_wildcards.parquet` / `program_domains.parquet` | 3,727 / 39,247 | Programme in-scope wildcard/domain targets with eligibility flags |
+| `dns_results.parquet` | 10,423,097 | Bulk DNS results (`dns_status`, `dns_live`, `dns_ips`, `dns_cname`, `dns_rcode`) |
+| `http_results.parquet` | 54,179 | Unique HTTP-probed hosts with segment/scheme/status/title/server/tech/TLS |
+| `wildcard_roots.parquet` | 9,714 | Root wildcard-DNS checks |
+| `hidden_gems.parquet` / `deep_high_signal_http.parquet` | 389 / 14,282 | Ranked hidden gems + all deep high-signal HTTP rows |
+
+```bash
+# extract one programme (only needs duckdb: pip install duckdb)
+python normalized/queryable/query.py --program automattic --live --high-signal --out automattic.csv
+python normalized/queryable/query.py --sql "SELECT program_slug, count(*) FROM 'normalized/queryable/program_subdomains.parquet' GROUP BY 1 ORDER BY 2 DESC LIMIT 20"
+python normalized/queryable/query.py --examples
+
+# or download the full 10-table Parquet bundle from the release
+curl -L -O https://github.com/bugdxtexe/recon-dataset/releases/download/v1.0-queryable/recon-dataset-queryable.tar.zst
+tar --zstd -xf recon-dataset-queryable.tar.zst   # -> normalized/queryable/*.parquet
+```
+
+Caveats: candidates from the 2026-12-21 scope snapshot — **not authorization to test**. DNS liveness includes wildcard-DNS roots (filter `wildcard_root = FALSE`). HTTP fields are populated only for the 54,179 probed hosts; 4xx/5xx count as answered, not vulnerability evidence.
 
 ## Full dataset (Hugging Face)
 

@@ -635,6 +635,22 @@ def main() -> int:
             n = sum(1 for _ in fh)
         ok(n == az["subdomains"], f"chaos-like sample zip subdomains.txt rows match index ({n:,})")
 
+
+    # ---- queryable Parquet dataset layer
+    ql = ROOT / "normalized/queryable"
+    qlm = json.loads((ql / "manifest.json").read_text())
+    ok(len(qlm["files"]) == 14, "queryable manifest (14 artifacts)")
+    for f in qlm["files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"queryable artifact hash: {p.name}")
+    qls = json.loads((ql / "summary.json").read_text())
+    ok(qls["totals"] == {"tables": 10, "rows": 35864651, "bytes": 470374011}, "queryable totals: 10 tables / 35,864,651 rows / 470,374,011 bytes")
+    qrows = {t["table"]: t["rows"] for t in qls["tables"]}
+    ok(qrows == {"in_scope_hosts.parquet": 10446603, "program_subdomains.parquet": 14872503, "programs.parquet": 910, "program_wildcards.parquet": 3727, "program_domains.parquet": 39247, "dns_results.parquet": 10423097, "http_results.parquet": 54179, "wildcard_roots.parquet": 9714, "hidden_gems.parquet": 389, "deep_high_signal_http.parquet": 14282}, "queryable table row counts match expected (in_scope_hosts 10,446,603 / program_subdomains 14,872,503 / dns_results 10,423,097 / http_results 54,179 / programs 910 / hidden_gems 389 / ...)")
+    ok(all((ql / t).read_bytes()[:4] == b"PAR1" and (ql / t).read_bytes()[-4:] == b"PAR1" for t in qrows), "queryable tables have valid Parquet magic bytes (PAR1)")
+    ok((ql / "query.py").exists() and (ql / "examples.sql").exists() and (ql / "README.md").exists() and (ql / "DATA_DICTIONARY.md").exists(), "queryable docs/helpers present (README, DATA_DICTIONARY, examples.sql, query.py)")
+
     print(f"\nALL CHECKS PASSED ({checks} assertions)")
     return 0
 

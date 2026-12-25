@@ -17763,5 +17763,24 @@ PASS  chaos-like all 910 programme zips exist with total bytes 130,218,208
 PASS  chaos-like CSV rows: summary 910 / wildcards 3,727 / domains 39,247
 PASS  chaos-like sample zip has the 6 expected files
 PASS  chaos-like sample zip subdomains.txt rows match index (3,784,333)
+PASS  queryable manifest (14 artifacts)
+PASS  queryable artifact hash: DATA_DICTIONARY.md
+PASS  queryable artifact hash: README.md
+PASS  queryable artifact hash: deep_high_signal_http.parquet
+PASS  queryable artifact hash: dns_results.parquet
+PASS  queryable artifact hash: examples.sql
+PASS  queryable artifact hash: hidden_gems.parquet
+PASS  queryable artifact hash: http_results.parquet
+PASS  queryable artifact hash: in_scope_hosts.parquet
+PASS  queryable artifact hash: program_domains.parquet
+PASS  queryable artifact hash: program_subdomains.parquet
+PASS  queryable artifact hash: program_wildcards.parquet
+PASS  queryable artifact hash: programs.parquet
+PASS  queryable artifact hash: query.py
+PASS  queryable artifact hash: wildcard_roots.parquet
+PASS  queryable totals: 10 tables / 35,864,651 rows / 470,374,011 bytes
+PASS  queryable table row counts match expected (in_scope_hosts 10,446,603 / program_subdomains 14,872,503 / dns_results 10,423,097 / http_results 54,179 / programs 910 / hidden_gems 389 / ...)
+PASS  queryable tables have valid Parquet magic bytes (PAR1)
+PASS  queryable docs/helpers present (README, DATA_DICTIONARY, examples.sql, query.py)
 
-ALL CHECKS PASSED (17765 assertions)
+ALL CHECKS PASSED (17784 assertions)

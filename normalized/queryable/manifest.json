@@ -1,0 +1,83 @@
+{
+  "generated_at_utc": "2026-12-25T00:24:56+00:00",
+  "lane": "queryable",
+  "normalized_dir": "normalized/queryable",
+  "files": [
+    {
+      "path": "normalized/queryable/DATA_DICTIONARY.md",
+      "bytes": 6370,
+      "sha256": "b19fd8bd09b48855b1faa06ec0cdbe173960ee7de15e2bf95a1bf7a429d9d69c"
+    },
+    {
+      "path": "normalized/queryable/README.md",
+      "bytes": 3481,
+      "sha256": "c0f1cec92d6b9c4f6748795cc5b5530b73701e988c528a5daf95efd1f2240960"
+    },
+    {
+      "path": "normalized/queryable/deep_high_signal_http.parquet",
+      "bytes": 668215,
+      "sha256": "f595d7141acf571cdc8522c5ae33d204bc32c051e0806e2d60fe535d381756b6"
+    },
+    {
+      "path": "normalized/queryable/dns_results.parquet",
+      "bytes": 114882535,
+      "sha256": "a4d7f41db4605224f62fc7810003354821809f392682b1511f9dfda877926dd8"
+    },
+    {
+      "path": "normalized/queryable/examples.sql",
+      "bytes": 2996,
+      "sha256": "411ffd62b27d5da6d5ba28953b4021b4491af33495417eb665fb16e81585f616"
+    },
+    {
+      "path": "normalized/queryable/hidden_gems.parquet",
+      "bytes": 37551,
+      "sha256": "09b2d3df5b241dc91c02566a3bcd0d02665b0fe073c27e7532b44b3f5a28f6ea"
+    },
+    {
+      "path": "normalized/queryable/http_results.parquet",
+      "bytes": 1754414,
+      "sha256": "9472ae0989aaa29149b7e99cbe49cb49aa119210a3c29b050957aefa28a909f9"
+    },
+    {
+      "path": "normalized/queryable/in_scope_hosts.parquet",
+      "bytes": 176883063,
+      "sha256": "d0910bc03e224c8ca1fbd432dae181b2522b4efd86b2a78cbca7cae2aadb8e0a"
+    },
+    {
+      "path": "normalized/queryable/program_domains.parquet",
+      "bytes": 307699,
+      "sha256": "042efe3a78e9a2dd9aef582a11b7beddd395d6fd66ec8e1848763e045b4b5bd3"
+    },
+    {
+      "path": "normalized/queryable/program_subdomains.parquet",
+      "bytes": 175515291,
+      "sha256": "32ca629125caf4129616b876380fce8c73e9da2023c9a644589aba44589d8641"
+    },
+    {
+      "path": "normalized/queryable/program_wildcards.parquet",
+      "bytes": 44643,
+      "sha256": "9d4e219bbd96be41e7d39a7fdac89f845c79f0a8279948c1e05dc0ab0c0af1e2"
+    },
+    {
+      "path": "normalized/queryable/programs.parquet",
+      "bytes": 57516,
+      "sha256": "52e58e4abe984ef575d8272504d1d02dec898742ac4eb299ca9002979b976377"
+    },
+    {
+      "path": "normalized/queryable/query.py",
+      "bytes": 3761,
+      "sha256": "23162d49424c81ac44af2103554e0c29db2552808a6f1876ee003513638cf38d"
+    },
+    {
+      "path": "normalized/queryable/wildcard_roots.parquet",
+      "bytes": 223084,
+      "sha256": "a0cf64e9e557b0226e70b381d94cd9a185146fa7a1aa193b65c2bbf600147d1d"
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/queryable/summary.json",
+    "bytes": 15893,
+    "sha256": "fdc06f10e90ec2698272b45e3444d9705f1510e9dce6ee3d9f432f2e6183ffb9"
+  },
+  "report": "reports/queryable-datasets.md"
+}

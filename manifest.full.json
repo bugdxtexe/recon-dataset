@@ -4,22 +4,22 @@
   "description": "Verified target-agnostic collection of free/public reconnaissance datasets",
   "workspace": "/Users/bugdotexe/Desktop/recon-dataset",
   "phase": 2,
-  "generated_at_utc": "2026-12-25T08:00:49+00:00",
+  "generated_at_utc": "2026-12-25T09:22:15+00:00",
   "collection_window_utc": {
     "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
     "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
-    "last_dataset_build_utc": "2026-12-25T07:57:00+00:00"
+    "last_dataset_build_utc": "2026-12-25T09:20:00+00:00"
   },
   "totals": {
-    "tracked_files_excluding_sha256sums": 7249,
-    "raw_bytes": 32525577245,
-    "normalized_bytes": 17191278486,
-    "total_bytes": 49720600589
+    "tracked_files_excluding_sha256sums": 7305,
+    "raw_bytes": 38073608337,
+    "normalized_bytes": 17764248209,
+    "total_bytes": 55841703741
   },
   "verification": {
     "script": "scripts/verify_pack.py",
     "command": "python3 scripts/verify_pack.py",
-    "assertions": 17944,
+    "assertions": 18072,
     "result": "PASS",
     "log": "reports/verification.log"
   },
@@ -896,6 +896,74 @@
       }
     },
     {
+      "id": "deep-webgraph3",
+      "title": "Phase-8 deep web graphs: Common Crawl 2025 host-level web graph cc-main-2025-apr-may-jun — 371.6M host vertices, 36.66M new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2025-apr-may-jun/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2025-apr-may-jun); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph3.md",
+      "raw_dir": "raw/deep-webgraph3",
+      "normalized_dir": "normalized/deep-webgraph3",
+      "counts": {
+        "prior_union_hostnames": 1449369596,
+        "release": "cc-main-2025-apr-may-jun",
+        "release_nodes_declared": 371605733,
+        "vertex_lines": 371605733,
+        "invalid_or_skipped": 0,
+        "unique_valid_hostnames": 371605733,
+        "new_vs_prior": 36662975,
+        "phase8_new_hostnames": 36662975,
+        "running_total_unique_hostnames": 1486032571,
+        "candidate_in_scope": 226793,
+        "candidate_in_registry": 593970,
+        "candidate_high_signal": 149838,
+        "candidate_in_scope_and_registry": 226550,
+        "candidate_high_signal_and_registry": 4028,
+        "candidate_high_signal_and_in_scope": 172,
+        "normalized_artifacts": 6,
+        "probes": 6
+      }
+    },
+    {
+      "id": "deep-webgraph4",
+      "title": "Phase-9 deep web graphs: Common Crawl 2025 host-level web graph cc-main-2025-mar-apr-may — 326.8M host vertices, 38.66M new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2025-mar-apr-may/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2025-mar-apr-may); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph4.md",
+      "raw_dir": "raw/deep-webgraph4",
+      "normalized_dir": "normalized/deep-webgraph4",
+      "counts": {
+        "prior_union_hostnames": 1486032571,
+        "release": "cc-main-2025-mar-apr-may",
+        "release_nodes_declared": 326803320,
+        "vertex_lines": 326803320,
+        "invalid_or_skipped": 1,
+        "unique_valid_hostnames": 326803319,
+        "new_vs_prior": 38657289,
+        "phase9_new_hostnames": 38657289,
+        "running_total_unique_hostnames": 1524689860,
+        "candidate_in_scope": 209342,
+        "candidate_in_registry": 525498,
+        "candidate_high_signal": 286216,
+        "candidate_in_scope_and_registry": 208990,
+        "candidate_high_signal_and_registry": 2552,
+        "candidate_high_signal_and_in_scope": 90,
+        "normalized_artifacts": 6,
+        "probes": 6
+      }
+    },
+    {
       "id": "bugbounty",
       "title": "Bug-bounty subdomains — consolidated in-scope candidates (10,446,603), registry candidates (44,394,248) and high-signal shortlists from hostname phases 1,3,4,5,6",
       "category": "bugbounty-subdomains",
@@ -1125,6 +1193,8 @@
       "reports/deep-hostnames.md",
       "reports/deep-webgraph.md",
       "reports/deep-webgraph2.md",
+      "reports/deep-webgraph3.md",
+      "reports/deep-webgraph4.md",
       "reports/bugbounty-subdomains.md",
       "reports/bugbounty-probe.md",
       "reports/targets-paypal-epicgames.md",

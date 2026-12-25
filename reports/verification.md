@@ -1,4 +1,4 @@
-# Pack verification — 2026-12-25 07:57 UTC
+# Pack verification — 2026-12-25 09:20 UTC
 
 Command:
 
@@ -6,7 +6,7 @@ Command:
 python3 scripts/verify_pack.py
 ```
 
-Result: **ALL CHECKS PASSED (17,944 assertions, exit 0)**. Full assertion log: [`reports/verification.log`](verification.log).
+Result: **ALL CHECKS PASSED (18,072 assertions, exit 0)**. Full assertion log: [`reports/verification.log`](verification.log).
 
 ## What was verified
 
@@ -56,6 +56,10 @@ Deep-hostnames (phase 5) verified: `raw/deep-hostnames/provenance.jsonl` has 903
 Deep-webgraph (phase 6) verified: `raw/deep-webgraph/provenance.jsonl` has 18 records (release index + paths list + 16 host-vertex files) totalling 4,957,156,510 B, all re-hashed; the normalized manifest has 6 artifacts with matching hashes; 15 probes are recorded. Extraction: prior union 781,033,034; release `cc-main-2025-jun-jul-aug` 691,059,743 vertices → 1 invalid skipped → 691,059,742 unique valid → 563,595,777 new; running total 1,344,628,811. `phase6_new_hostnames.txt.gz` has 563,595,777 rows. Candidate tables reconcile: 563,595,777 scanned; in-scope 1,896,535, registry 4,296,206, high-signal 1,208,727; intersections 1,893,644 / 22,461 / 1,069; all three CSV row counts match (183.8 s scan).
 
 Deep-webgraph2 (phase 7) verified: `raw/deep-webgraph2/provenance.jsonl` has 46 records (3 releases × index + paths + 40 host-vertex files) totalling 11,639,349,002 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 7 probes recorded. Releases: `cc-main-2025-jul-aug-sep` 628,657,326 vertices → 1 invalid → 628,657,325 unique valid, 37,726,424 new vs prior; `cc-main-2025-aug-sep-oct` 468,402,348 → 1 invalid → 468,402,347 unique, 60,634,667 new; `cc-main-2025-may-jun-jul` 481,648,822 → 1 invalid → 481,648,821 unique, 47,983,552 new. All-release unique 807,368,645; phase-7 new union 104,740,785; running total 1,449,369,596. `phase7_new_hostnames.txt.gz` has 104,740,785 rows. Candidate tables reconcile: 104,740,785 scanned; in-scope 779,970, registry 1,911,540, high-signal 571,511; intersections 778,425 / 11,613 / 601; all three CSV row counts match (28.7 s scan).
+
+Deep-webgraph3 (phase 8) verified: `raw/deep-webgraph3/provenance.jsonl` has 14 records (index + paths + 12 host-vertex files) totalling 2,954,761,807 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 6 probes recorded. Release `cc-main-2025-apr-may-jun`: 371,605,733 vertices → 0 invalid → 371,605,733 unique valid → 36,662,975 new vs prior 1,449,369,596; running total 1,486,032,571; `phase8_new_hostnames.txt.gz` has 36,662,975 rows. Candidates: 36,662,975 scanned; in-scope 226,793, registry 593,970, high-signal 149,838; intersections 226,550 / 4,028 / 172; all three CSV row counts match (6.6 s scan).
+
+Deep-webgraph4 (phase 9) verified: `raw/deep-webgraph4/provenance.jsonl` has 14 records (index + paths + 12 host-vertex files) totalling 2,593,242,745 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 6 probes recorded. Release `cc-main-2025-mar-apr-may`: 326,803,320 vertices → 1 invalid → 326,803,319 unique valid → 38,657,289 new vs prior 1,486,032,571; running total 1,524,689,860; `phase9_new_hostnames.txt.gz` has 38,657,289 rows. Candidates: 38,657,289 scanned; in-scope 209,342, registry 525,498, high-signal 286,216; intersections 208,990 / 2,552 / 90; all three CSV row counts match (6.6 s scan).
 
 Bug-bounty subdomain lane (derived) verified: normalized manifest has 10 artifacts with matching SHA-256/bytes. In-scope: 10,446,603 unique rows (0 duplicates across phases 1/3/4/5/6), 10,423,097 valid non-wildcard, 10,415,401 subdomains, 87,828 high-signal, 62,107 DNS resolved/cname, 9,714 roots; by phase 2,793,398 / 149,731 / 17,895 / 5,589,044 / 1,896,535. Registry: 44,394,248 unique hostnames, 29,760,339 valid non-wildcard, 531,909 high-signal, 111,790 roots. All 10 CSV/txt row counts match (in_scope_candidates 10,446,603; in_scope_hostnames 10,446,603; valid non-wildcard 10,423,097; subdomains 10,415,401; high-signal in-scope 87,828; high-signal registry 531,909; registry_hostnames 44,394,248; by_root 9,714; registry_by_root 111,790).
 

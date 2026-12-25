@@ -26,6 +26,16 @@ Curated, verified reconnaissance dataset pack (snapshot **2026-12-24 UTC**). Thi
 
 Headline numbers: **1,344,628,811 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **17,765 verification assertions**, 7,170 tracked files.
 
+## Phase-7 deep web graphs — release `v1.0-phase7`
+
+Three additional Common Crawl 2025 host-level web graph releases (`cc-main-2025-jul-aug-sep`, `cc-main-2025-aug-sep-oct`, `cc-main-2025-may-jun-jul`): **1,578,708,496 host vertices**, **104,740,785 new hostnames → 1,449,369,596 total**.
+
+- **Release assets:** https://github.com/bugdxtexe/recon-dataset/releases/tag/v1.0-phase7
+  - `phase7-new-hostnames.txt.gz.part-aa` + `.part-ab` (797 MB gzip, 104,740,785 sorted hostnames; `cat parts > phase7_new_hostnames.txt.gz`)
+  - `phase7-candidates-and-stats.tar.gz` (in-scope 779,970; registry 1,911,540; high-signal 571,511 + stats/manifest)
+  - `SHA256SUMS-phase7.txt`
+- **In this repo:** `normalized/deep-webgraph2/` small candidate tables + stats; report `reports/deep-webgraph2.md`; raw CC vertex files (11.64 GB) remain in the local full pack only (Common Crawl Terms of Use).
+
 ## Queryable datasets (Parquet) — release `v1.0-queryable`
 
 Typed Parquet tables for DuckDB / pandas / Polars — extract and query directly instead of parsing gzip CSVs or unzipping 910 programme zips. **10 tables, 35,864,651 rows, 470 MB.**

@@ -1,4 +1,4 @@
-# Pack verification — 2026-12-25 09:20 UTC
+# Pack verification — 2026-12-25 10:56 UTC
 
 Command:
 
@@ -6,7 +6,7 @@ Command:
 python3 scripts/verify_pack.py
 ```
 
-Result: **ALL CHECKS PASSED (18,072 assertions, exit 0)**. Full assertion log: [`reports/verification.log`](verification.log).
+Result: **ALL CHECKS PASSED (18,290 assertions, exit 0)**. Full assertion log: [`reports/verification.log`](verification.log).
 
 ## What was verified
 
@@ -60,6 +60,10 @@ Deep-webgraph2 (phase 7) verified: `raw/deep-webgraph2/provenance.jsonl` has 46 
 Deep-webgraph3 (phase 8) verified: `raw/deep-webgraph3/provenance.jsonl` has 14 records (index + paths + 12 host-vertex files) totalling 2,954,761,807 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 6 probes recorded. Release `cc-main-2025-apr-may-jun`: 371,605,733 vertices → 0 invalid → 371,605,733 unique valid → 36,662,975 new vs prior 1,449,369,596; running total 1,486,032,571; `phase8_new_hostnames.txt.gz` has 36,662,975 rows. Candidates: 36,662,975 scanned; in-scope 226,793, registry 593,970, high-signal 149,838; intersections 226,550 / 4,028 / 172; all three CSV row counts match (6.6 s scan).
 
 Deep-webgraph4 (phase 9) verified: `raw/deep-webgraph4/provenance.jsonl` has 14 records (index + paths + 12 host-vertex files) totalling 2,593,242,745 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 6 probes recorded. Release `cc-main-2025-mar-apr-may`: 326,803,320 vertices → 1 invalid → 326,803,319 unique valid → 38,657,289 new vs prior 1,486,032,571; running total 1,524,689,860; `phase9_new_hostnames.txt.gz` has 38,657,289 rows. Candidates: 38,657,289 scanned; in-scope 209,342, registry 525,498, high-signal 286,216; intersections 208,990 / 2,552 / 90; all three CSV row counts match (6.6 s scan).
+
+Deep-webgraph5 (phase 10) verified: `raw/deep-webgraph5/provenance.jsonl` has 8 records (index + paths + 6 host-vertex files) totalling 2,176,925,547 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 6 probes recorded. Release `cc-main-2024-oct-nov-dec`: 283,704,061 vertices → 1 invalid → 283,704,060 unique valid → 124,094,462 new vs prior 1,524,689,860; running total 1,648,784,322; `phase10_new_hostnames.txt.gz` has 124,094,462 rows. Candidates: 124,094,462 scanned; in-scope 537,164, registry 1,377,525, high-signal 614,219; intersections 536,548 / 7,005 / 309; all three CSV row counts match (16.1 s scan).
+
+Deep-webgraph6 (phase 11) verified: `raw/deep-webgraph6/provenance.jsonl` has 50 records (index + paths + 48 host-vertex files) totalling 1,910,447,179 B, all re-hashed; normalized manifest has 6 artifacts with matching hashes; 6 probes recorded. Release `cc-main-2026-sep-oct-nov`: 250,557,393 vertex lines → 1 invalid → 250,557,392 unique valid → 25,450,644 new vs prior 1,648,784,322; running total 1,674,234,966; `phase11_new_hostnames.txt.gz` has 25,450,644 rows. Candidates: 25,450,644 scanned; in-scope 120,834, registry 493,294, high-signal 93,937; intersections 120,321 / 1,633 / 163; all three CSV row counts match (4.4 s scan).
 
 Bug-bounty subdomain lane (derived) verified: normalized manifest has 10 artifacts with matching SHA-256/bytes. In-scope: 10,446,603 unique rows (0 duplicates across phases 1/3/4/5/6), 10,423,097 valid non-wildcard, 10,415,401 subdomains, 87,828 high-signal, 62,107 DNS resolved/cname, 9,714 roots; by phase 2,793,398 / 149,731 / 17,895 / 5,589,044 / 1,896,535. Registry: 44,394,248 unique hostnames, 29,760,339 valid non-wildcard, 531,909 high-signal, 111,790 roots. All 10 CSV/txt row counts match (in_scope_candidates 10,446,603; in_scope_hostnames 10,446,603; valid non-wildcard 10,423,097; subdomains 10,415,401; high-signal in-scope 87,828; high-signal registry 531,909; registry_hostnames 44,394,248; by_root 9,714; registry_by_root 111,790).
 

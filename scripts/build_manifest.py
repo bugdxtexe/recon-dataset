@@ -55,6 +55,10 @@ def main() -> int:
     dw3m = j("normalized/deep-webgraph3/manifest.json")
     dw4 = j("normalized/deep-webgraph4/summary.json")
     dw4m = j("normalized/deep-webgraph4/manifest.json")
+    dw5 = j("normalized/deep-webgraph5/summary.json")
+    dw5m = j("normalized/deep-webgraph5/manifest.json")
+    dw6 = j("normalized/deep-webgraph6/summary.json")
+    dw6m = j("normalized/deep-webgraph6/manifest.json")
     bb = j("normalized/bugbounty/summary.json")
     bbm = j("normalized/bugbounty/manifest.json")
     bp = j("normalized/bugbounty-probe/summary.json")
@@ -712,6 +716,74 @@ def main() -> int:
             },
         },
         {
+            "id": "deep-webgraph5",
+            "title": "Phase-10 deep web graphs: Common Crawl 2024 host-level web graph cc-main-2024-oct-nov-dec — 283.7M host vertices, 124.09M new hostnames and candidate tables",
+            "category": "hostnames-webgraph-candidates",
+            "source_urls": [
+                "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2024-oct-nov-dec/index.html",
+                "https://commoncrawl.org/web-graphs",
+                "https://commoncrawl.org/terms-of-use",
+            ],
+            "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2024-oct-nov-dec); no accounts or API keys",
+            "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+            "report": "reports/deep-webgraph5.md",
+            "raw_dir": "raw/deep-webgraph5",
+            "normalized_dir": "normalized/deep-webgraph5",
+            "counts": {
+                "prior_union_hostnames": dw5["extract"]["prior_union_hostnames"],
+                "release": dw5["extract"]["releases"][0]["id"],
+                "release_nodes_declared": dw5["extract"]["releases"][0]["nodes_declared"],
+                "vertex_lines": dw5["extract"]["releases"][0]["vertex_lines"],
+                "invalid_or_skipped": dw5["extract"]["releases"][0]["invalid_or_skipped"],
+                "unique_valid_hostnames": dw5["extract"]["releases"][0]["unique_valid_hostnames"],
+                "new_vs_prior": dw5["extract"]["releases"][0]["new_vs_prior"],
+                "phase10_new_hostnames": dw5["extract"]["phase10_new_hostnames"],
+                "running_total_unique_hostnames": dw5["extract"]["running_total"],
+                "candidate_in_scope": dw5["candidates"]["counts"]["in_scope"],
+                "candidate_in_registry": dw5["candidates"]["counts"]["in_registry"],
+                "candidate_high_signal": dw5["candidates"]["counts"]["high_signal"],
+                "candidate_in_scope_and_registry": dw5["candidates"]["counts"]["in_scope_and_registry"],
+                "candidate_high_signal_and_registry": dw5["candidates"]["counts"]["high_signal_and_registry"],
+                "candidate_high_signal_and_in_scope": dw5["candidates"]["counts"]["high_signal_and_in_scope"],
+                "normalized_artifacts": len(dw5m["normalized_files"]),
+                "probes": dw5["probes"]["records"],
+            },
+        },
+        {
+            "id": "deep-webgraph6",
+            "title": "Phase-11 deep web graphs: Common Crawl 2026 host-level web graph cc-main-2026-sep-oct-nov — 250.6M host vertices, 25.45M new hostnames and candidate tables",
+            "category": "hostnames-webgraph-candidates",
+            "source_urls": [
+                "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2026-sep-oct-nov/index.html",
+                "https://commoncrawl.org/web-graphs",
+                "https://commoncrawl.org/terms-of-use",
+            ],
+            "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2026-sep-oct-nov); no accounts or API keys",
+            "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+            "report": "reports/deep-webgraph6.md",
+            "raw_dir": "raw/deep-webgraph6",
+            "normalized_dir": "normalized/deep-webgraph6",
+            "counts": {
+                "prior_union_hostnames": dw6["extract"]["prior_union_hostnames"],
+                "release": dw6["extract"]["releases"][0]["id"],
+                "release_nodes_declared": dw6["extract"]["releases"][0]["nodes_declared"],
+                "vertex_lines": dw6["extract"]["releases"][0]["vertex_lines"],
+                "invalid_or_skipped": dw6["extract"]["releases"][0]["invalid_or_skipped"],
+                "unique_valid_hostnames": dw6["extract"]["releases"][0]["unique_valid_hostnames"],
+                "new_vs_prior": dw6["extract"]["releases"][0]["new_vs_prior"],
+                "phase11_new_hostnames": dw6["extract"]["phase11_new_hostnames"],
+                "running_total_unique_hostnames": dw6["extract"]["running_total"],
+                "candidate_in_scope": dw6["candidates"]["counts"]["in_scope"],
+                "candidate_in_registry": dw6["candidates"]["counts"]["in_registry"],
+                "candidate_high_signal": dw6["candidates"]["counts"]["high_signal"],
+                "candidate_in_scope_and_registry": dw6["candidates"]["counts"]["in_scope_and_registry"],
+                "candidate_high_signal_and_registry": dw6["candidates"]["counts"]["high_signal_and_registry"],
+                "candidate_high_signal_and_in_scope": dw6["candidates"]["counts"]["high_signal_and_in_scope"],
+                "normalized_artifacts": len(dw6m["normalized_files"]),
+                "probes": dw6["probes"]["records"],
+            },
+        },
+        {
             "id": "bugbounty",
             "title": "Bug-bounty subdomains — consolidated in-scope candidates (10,446,603), registry candidates (44,394,248) and high-signal shortlists from hostname phases 1,3,4,5,6",
             "category": "bugbounty-subdomains",
@@ -921,7 +993,7 @@ def main() -> int:
         "collection_window_utc": {
             "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
             "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
-            "last_dataset_build_utc": "2026-12-25T09:20:00+00:00",
+            "last_dataset_build_utc": "2026-12-25T10:56:00+00:00",
         },
         "totals": {
             "tracked_files_excluding_sha256sums": len(tracked),
@@ -932,7 +1004,7 @@ def main() -> int:
         "verification": {
             "script": "scripts/verify_pack.py",
             "command": "python3 scripts/verify_pack.py",
-            "assertions": 18072,
+            "assertions": 18290,
             "result": "PASS",
             "log": "reports/verification.log",
         },
@@ -958,6 +1030,8 @@ def main() -> int:
                 "reports/deep-webgraph2.md",
                 "reports/deep-webgraph3.md",
                 "reports/deep-webgraph4.md",
+                "reports/deep-webgraph5.md",
+                "reports/deep-webgraph6.md",
                 "reports/bugbounty-subdomains.md",
                 "reports/bugbounty-probe.md",
                 "reports/targets-paypal-epicgames.md",

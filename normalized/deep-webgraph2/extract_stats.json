@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-12-25T07:48:37+00:00",
+  "prior_union_hostnames": 1344628811,
+  "prior_union_expected": 1344628811,
+  "prior_union_matches": true,
+  "prior_union_sources": [
+    "normalized/hostname_universe.tsv.gz",
+    "normalized/deep-hidden/ct_archive_new_hostnames.txt.gz",
+    "normalized/deep-cloudcerts/trickest_new_hostnames.txt.gz",
+    "normalized/deep-hostnames/phase5_new_hostnames.txt.gz",
+    "normalized/deep-webgraph/phase6_new_hostnames.txt.gz"
+  ],
+  "releases": [
+    {
+      "id": "cc-main-2025-jul-aug-sep",
+      "nodes_declared": 628657326,
+      "crawls": [
+        "CC-MAIN-2025-30",
+        "CC-MAIN-2025-33",
+        "CC-MAIN-2025-38"
+      ],
+      "vertices_files": 12,
+      "vertex_lines": 628657326,
+      "invalid_or_skipped": 1,
+      "unique_valid_hostnames": 628657325,
+      "new_vs_prior": 37726424,
+      "seconds": 468.4
+    },
+    {
+      "id": "cc-main-2025-aug-sep-oct",
+      "nodes_declared": 468402348,
+      "crawls": [
+        "CC-MAIN-2025-33",
+        "CC-MAIN-2025-38",
+        "CC-MAIN-2025-43"
+      ],
+      "vertices_files": 16,
+      "vertex_lines": 468402348,
+      "invalid_or_skipped": 1,
+      "unique_valid_hostnames": 468402347,
+      "new_vs_prior": 60634667,
+      "seconds": 325.4
+    },
+    {
+      "id": "cc-main-2025-may-jun-jul",
+      "nodes_declared": 481648822,
+      "crawls": [
+        "CC-MAIN-2025-21",
+        "CC-MAIN-2025-26",
+        "CC-MAIN-2025-30"
+      ],
+      "vertices_files": 12,
+      "vertex_lines": 481648822,
+      "invalid_or_skipped": 1,
+      "unique_valid_hostnames": 481648821,
+      "new_vs_prior": 47983552,
+      "seconds": 328.0
+    }
+  ],
+  "all_release_unique_hostnames": 807368645,
+  "phase7_new_hostnames": 104740785,
+  "running_total": 1449369596,
+  "note": "new = lowercased hostname not present in the phase-1..6 union. Releases are unioned first, then compared; per-release new_vs_prior counts may overlap across releases."
+}

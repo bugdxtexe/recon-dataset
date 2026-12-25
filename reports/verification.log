@@ -17649,6 +17649,166 @@ PASS  phase-6 in-scope candidate rows 1,896,535
 PASS  phase-6 registry candidate rows 4,296,206
 PASS  phase-6 high-signal candidate rows 1,208,727
 PASS  deep-webgraph probes.jsonl (15 records)
+PASS  deep-webgraph2 raw provenance (46 records: 3 releases × index + paths + 40 host vertex files)
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/index.html
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/index.html
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/index.html
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/cc-main-2025-jul-aug-sep-host-vertices.paths.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/cc-main-2025-jul-aug-sep-host-vertices.paths.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/cc-main-2025-jul-aug-sep-host-vertices.paths.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00000-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00000-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00000-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00001-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00001-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00001-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00002-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00002-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00002-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00003-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00003-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00003-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00004-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00004-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00004-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00005-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00005-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00005-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00006-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00006-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00006-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00007-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00007-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00007-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00008-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00008-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00008-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00009-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00009-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00009-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00010-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00010-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00010-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00011-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00011-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-jul-aug-sep/host/vertices/part-00011-3aa4e104-1f0c-40c6-a21d-c164aeac46a0-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/index.html
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/index.html
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/index.html
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/cc-main-2025-aug-sep-oct-host-vertices.paths.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/cc-main-2025-aug-sep-oct-host-vertices.paths.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/cc-main-2025-aug-sep-oct-host-vertices.paths.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00000-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00000-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00000-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00001-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00001-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00001-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00002-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00002-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00002-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00003-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00003-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00003-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00004-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00004-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00004-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00005-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00005-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00005-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00006-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00006-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00006-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00007-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00007-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00007-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00008-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00008-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00008-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00009-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00009-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00009-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00010-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00010-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00010-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00011-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00011-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00011-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00012-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00012-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00012-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00013-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00013-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00013-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00014-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00014-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00014-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00015-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00015-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-aug-sep-oct/host/vertices/part-00015-13a4f798-f552-4c50-98b3-b88be127958f-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/index.html
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/index.html
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/index.html
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/cc-main-2025-may-jun-jul-host-vertices.paths.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/cc-main-2025-may-jun-jul-host-vertices.paths.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/cc-main-2025-may-jun-jul-host-vertices.paths.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00000-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00000-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00000-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00001-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00001-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00001-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00002-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00002-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00002-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00003-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00003-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00003-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00004-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00004-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00004-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00005-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00005-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00005-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00006-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00006-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00006-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00007-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00007-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00007-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00008-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00008-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00008-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00009-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00009-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00009-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00010-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00010-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00010-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw exists: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00011-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw bytes: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00011-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw sha256: cc-webgraph/cc-main-2025-may-jun-jul/host/vertices/part-00011-5ab18cae-ea16-4c60-99f9-d972845a6cff-c000.txt.gz
+PASS  deep-webgraph2 raw provenance bytes total 11,639,349,002
+PASS  deep-webgraph2 releases: jul-aug-sep 628,657,326/12 · aug-sep-oct 468,402,348/16 · may-jun-jul 481,648,822/12
+PASS  deep-webgraph2 normalized manifest (6 artifacts)
+PASS  deep-webgraph2 normalized hash: candidate_stats.json
+PASS  deep-webgraph2 normalized hash: extract_stats.json
+PASS  deep-webgraph2 normalized hash: high_signal_candidates.csv.gz
+PASS  deep-webgraph2 normalized hash: in_scope_candidates.csv.gz
+PASS  deep-webgraph2 normalized hash: phase7_new_hostnames.txt.gz
+PASS  deep-webgraph2 normalized hash: registry_candidates.csv.gz
+PASS  deep-webgraph2 prior union 1,344,628,811
+PASS  deep-webgraph2 per-release vertices/new: 628,657,326→37,726,424 · 468,402,348→60,634,667 · 481,648,822→47,983,552
+PASS  deep-webgraph2 all-release unique hostnames 807,368,645
+PASS  phase-7 new 104,740,785; running total 1,449,369,596
+PASS  phase7_new_hostnames.txt.gz rows 104,740,785
+PASS  phase-7 candidate scan 104,740,785
+PASS  phase-7 candidates: in-scope 779,970 / registry 1,911,540 / high-signal 571,511
+PASS  phase-7 candidate intersections (778,425 / 11,613 / 601)
+PASS  phase-7 in-scope candidate rows 779,970
+PASS  phase-7 registry candidate rows 1,911,540
+PASS  phase-7 high-signal candidate rows 571,511
+PASS  deep-webgraph2 probes.jsonl (7 records)
 PASS  bugbounty normalized manifest (10 artifacts)
 PASS  bugbounty normalized hash: by_root.csv.gz
 PASS  bugbounty normalized hash: high_signal_in_scope.csv.gz
@@ -17783,4 +17943,4 @@ PASS  queryable table row counts match expected (in_scope_hosts 10,446,603 / pro
 PASS  queryable tables have valid Parquet magic bytes (PAR1)
 PASS  queryable docs/helpers present (README, DATA_DICTIONARY, examples.sql, query.py)
 
-ALL CHECKS PASSED (17784 assertions)
+ALL CHECKS PASSED (17944 assertions)

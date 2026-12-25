@@ -512,6 +512,45 @@ def main() -> int:
     ok(len(dwg_probes) == 15, "deep-webgraph probes.jsonl (15 records)")
 
 
+    # ---- phase-7 deep web graphs: additional Common Crawl 2025 host-level web graph releases
+    dw2_raw = ROOT / "raw/deep-webgraph2"
+    dw2_prov = [json.loads(x) for x in (dw2_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw2_prov) == 46, "deep-webgraph2 raw provenance (46 records: 3 releases × index + paths + 40 host vertex files)")
+    dw2_bytes = 0
+    for r in dw2_prov:
+        p = dw2_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph2 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph2 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph2 raw sha256: {r['path']}")
+        dw2_bytes += len(d)
+    ok(dw2_bytes == 11639349002, "deep-webgraph2 raw provenance bytes total 11,639,349,002")
+    dw2_meta = json.loads((dw2_raw / "source_meta.json").read_text())
+    ok([(r["id"], r["nodes"], r["vertices_files"]) for r in dw2_meta["releases"]] == [("cc-main-2025-jul-aug-sep", 628657326, 12), ("cc-main-2025-aug-sep-oct", 468402348, 16), ("cc-main-2025-may-jun-jul", 481648822, 12)], "deep-webgraph2 releases: jul-aug-sep 628,657,326/12 · aug-sep-oct 468,402,348/16 · may-jun-jul 481,648,822/12")
+    dw2m = json.loads((ROOT / "normalized/deep-webgraph2/manifest.json").read_text())
+    ok(len(dw2m["normalized_files"]) == 6, "deep-webgraph2 normalized manifest (6 artifacts)")
+    for f in dw2m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph2 normalized hash: {p.name}")
+    dw2_ex = json.loads((ROOT / "normalized/deep-webgraph2/extract_stats.json").read_text())
+    ok(dw2_ex["prior_union_hostnames"] == 1344628811 and dw2_ex["prior_union_matches"], "deep-webgraph2 prior union 1,344,628,811")
+    ok([(r["id"], r["vertex_lines"], r["invalid_or_skipped"], r["unique_valid_hostnames"], r["new_vs_prior"]) for r in dw2_ex["releases"]] == [("cc-main-2025-jul-aug-sep", 628657326, 1, 628657325, 37726424), ("cc-main-2025-aug-sep-oct", 468402348, 1, 468402347, 60634667), ("cc-main-2025-may-jun-jul", 481648822, 1, 481648821, 47983552)], "deep-webgraph2 per-release vertices/new: 628,657,326→37,726,424 · 468,402,348→60,634,667 · 481,648,822→47,983,552")
+    ok(dw2_ex["all_release_unique_hostnames"] == 807368645, "deep-webgraph2 all-release unique hostnames 807,368,645")
+    ok(dw2_ex["phase7_new_hostnames"] == 104740785 and dw2_ex["running_total"] == 1449369596, "phase-7 new 104,740,785; running total 1,449,369,596")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph2/phase7_new_hostnames.txt.gz") == 104740785, "phase7_new_hostnames.txt.gz rows 104,740,785")
+    dw2_cs = json.loads((ROOT / "normalized/deep-webgraph2/candidate_stats.json").read_text())
+    dw2_c = dw2_cs["counts"]
+    ok(dw2_c["scanned_new_hostnames"] == 104740785, "phase-7 candidate scan 104,740,785")
+    ok(dw2_c["in_scope"] == 779970 and dw2_c["in_registry"] == 1911540 and dw2_c["high_signal"] == 571511, "phase-7 candidates: in-scope 779,970 / registry 1,911,540 / high-signal 571,511")
+    ok(dw2_c["in_scope_and_registry"] == 778425 and dw2_c["high_signal_and_registry"] == 11613 and dw2_c["high_signal_and_in_scope"] == 601, "phase-7 candidate intersections (778,425 / 11,613 / 601)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph2/in_scope_candidates.csv.gz") - 1 == 779970, "phase-7 in-scope candidate rows 779,970")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph2/registry_candidates.csv.gz") - 1 == 1911540, "phase-7 registry candidate rows 1,911,540")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph2/high_signal_candidates.csv.gz") - 1 == 571511, "phase-7 high-signal candidate rows 571,511")
+    dw2_probes = [json.loads(x) for x in (dw2_raw / "probes.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw2_probes) == 7, "deep-webgraph2 probes.jsonl (7 records)")
+
+
     # ---- bugbounty consolidated subdomain lane
     bb = ROOT / "normalized/bugbounty"
     bbm = json.loads((bb / "manifest.json").read_text())

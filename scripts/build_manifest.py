@@ -49,6 +49,8 @@ def main() -> int:
     dhsm = j("normalized/deep-hostnames/manifest.json")
     dwg = j("normalized/deep-webgraph/summary.json")
     dwgm = j("normalized/deep-webgraph/manifest.json")
+    dw2 = j("normalized/deep-webgraph2/summary.json")
+    dw2m = j("normalized/deep-webgraph2/manifest.json")
     bb = j("normalized/bugbounty/summary.json")
     bbm = j("normalized/bugbounty/manifest.json")
     bp = j("normalized/bugbounty-probe/summary.json")
@@ -602,6 +604,42 @@ def main() -> int:
             },
         },
         {
+            "id": "deep-webgraph2",
+            "title": "Phase-7 deep web graphs: additional Common Crawl 2025 host-level web graph releases (cc-main-2025-jul-aug-sep, cc-main-2025-aug-sep-oct, cc-main-2025-may-jun-jul) — 1.58B host vertices, 104.7M new hostnames and candidate tables",
+            "category": "hostnames-webgraph-candidates",
+            "source_urls": [
+                "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2025-jul-aug-sep/index.html",
+                "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2025-aug-sep-oct/index.html",
+                "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2025-may-jun-jul/index.html",
+                "https://commoncrawl.org/web-graphs",
+                "https://commoncrawl.org/terms-of-use",
+            ],
+            "access": "anonymous HTTP download from data.commoncrawl.org (3 pinned releases); no accounts or API keys",
+            "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+            "report": "reports/deep-webgraph2.md",
+            "raw_dir": "raw/deep-webgraph2",
+            "normalized_dir": "normalized/deep-webgraph2",
+            "counts": {
+                "prior_union_hostnames": dw2["extract"]["prior_union_hostnames"],
+                "releases": [r["id"] for r in dw2["extract"]["releases"]],
+                "release_nodes_declared": sum(r["nodes_declared"] for r in dw2["extract"]["releases"]),
+                "vertex_lines": sum(r["vertex_lines"] for r in dw2["extract"]["releases"]),
+                "invalid_or_skipped": sum(r["invalid_or_skipped"] for r in dw2["extract"]["releases"]),
+                "unique_valid_hostnames": sum(r["unique_valid_hostnames"] for r in dw2["extract"]["releases"]),
+                "all_release_unique_hostnames": dw2["extract"]["all_release_unique_hostnames"],
+                "phase7_new_hostnames": dw2["extract"]["phase7_new_hostnames"],
+                "running_total_unique_hostnames": dw2["extract"]["running_total"],
+                "candidate_in_scope": dw2["candidates"]["counts"]["in_scope"],
+                "candidate_in_registry": dw2["candidates"]["counts"]["in_registry"],
+                "candidate_high_signal": dw2["candidates"]["counts"]["high_signal"],
+                "candidate_in_scope_and_registry": dw2["candidates"]["counts"]["in_scope_and_registry"],
+                "candidate_high_signal_and_registry": dw2["candidates"]["counts"]["high_signal_and_registry"],
+                "candidate_high_signal_and_in_scope": dw2["candidates"]["counts"]["high_signal_and_in_scope"],
+                "normalized_artifacts": len(dw2m["normalized_files"]),
+                "probes": dw2["probes"]["records"],
+            },
+        },
+        {
             "id": "bugbounty",
             "title": "Bug-bounty subdomains — consolidated in-scope candidates (10,446,603), registry candidates (44,394,248) and high-signal shortlists from hostname phases 1,3,4,5,6",
             "category": "bugbounty-subdomains",
@@ -811,7 +849,7 @@ def main() -> int:
         "collection_window_utc": {
             "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
             "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
-            "last_dataset_build_utc": "2026-12-25T00:56:00+00:00",
+            "last_dataset_build_utc": "2026-12-25T07:57:00+00:00",
         },
         "totals": {
             "tracked_files_excluding_sha256sums": len(tracked),
@@ -822,7 +860,7 @@ def main() -> int:
         "verification": {
             "script": "scripts/verify_pack.py",
             "command": "python3 scripts/verify_pack.py",
-            "assertions": 17784,
+            "assertions": 17944,
             "result": "PASS",
             "log": "reports/verification.log",
         },
@@ -845,6 +883,7 @@ def main() -> int:
                 "reports/deep-cloudcerts.md",
                 "reports/deep-hostnames.md",
                 "reports/deep-webgraph.md",
+                "reports/deep-webgraph2.md",
                 "reports/bugbounty-subdomains.md",
                 "reports/bugbounty-probe.md",
                 "reports/targets-paypal-epicgames.md",

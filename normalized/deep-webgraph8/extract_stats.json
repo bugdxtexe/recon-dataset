@@ -1,0 +1,40 @@
+{
+  "generated_at_utc": "2026-12-25T17:52:59+00:00",
+  "prior_union_hostnames": 1837508738,
+  "prior_union_expected": 1837508738,
+  "prior_union_matches": true,
+  "prior_union_sources": [
+    "normalized/hostname_universe.tsv.gz",
+    "normalized/deep-hidden/ct_archive_new_hostnames.txt.gz",
+    "normalized/deep-cloudcerts/trickest_new_hostnames.txt.gz",
+    "normalized/deep-hostnames/phase5_new_hostnames.txt.gz",
+    "normalized/deep-webgraph/phase6_new_hostnames.txt.gz",
+    "normalized/deep-webgraph2/phase7_new_hostnames.txt.gz",
+    "normalized/deep-webgraph3/phase8_new_hostnames.txt.gz",
+    "normalized/deep-webgraph4/phase9_new_hostnames.txt.gz",
+    "normalized/deep-webgraph5/phase10_new_hostnames.txt.gz",
+    "normalized/deep-webgraph6/phase11_new_hostnames.txt.gz",
+    "normalized/deep-webgraph7/phase12_new_hostnames.txt.gz"
+  ],
+  "releases": [
+    {
+      "id": "cc-main-2024-aug-sep-oct",
+      "nodes_declared": 299918956,
+      "crawls": [
+        "CC-MAIN-2024-33",
+        "CC-MAIN-2024-38",
+        "CC-MAIN-2024-42"
+      ],
+      "vertices_files": 16,
+      "vertex_lines": 299918956,
+      "invalid_or_skipped": 0,
+      "unique_valid_hostnames": 299918956,
+      "new_vs_prior": 67799008,
+      "seconds": 160.7
+    }
+  ],
+  "all_release_unique_hostnames": 299918956,
+  "phase13_new_hostnames": 67799008,
+  "running_total": 1905307746,
+  "note": "new = lowercased hostname not present in the phase-1..12 union. Releases are unioned first, then compared; per-release new_vs_prior counts may overlap across releases."
+}

@@ -22,6 +22,8 @@ Curated, verified reconnaissance dataset pack (snapshot **2026-12-24 UTC**). Thi
 | `normalized/deep-webgraph4/` | Phase-9 Common Crawl `cc-main-2025-mar-apr-may` (326.8M vertices, **38,657,289 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (209,342), `registry_candidates.csv.gz` (525,498), `high_signal_candidates.csv.gz` (286,216) + stats. Full `phase9_new_hostnames.txt.gz` (249 MB) in the full pack. |
 | `normalized/deep-webgraph5/` | Phase-10 Common Crawl `cc-main-2024-oct-nov-dec` (283.7M vertices, **124,094,462 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (537,164), `registry_candidates.csv.gz` (1,377,525), `high_signal_candidates.csv.gz` (614,219) + stats. Full `phase10_new_hostnames.txt.gz` (855 MB) in the full pack. |
 | `normalized/deep-webgraph6/` | Phase-11 Common Crawl `cc-main-2026-sep-oct-nov` (250.6M vertices, **25,450,644 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (120,834), `registry_candidates.csv.gz` (493,294), `high_signal_candidates.csv.gz` (93,937) + stats. Full `phase11_new_hostnames.txt.gz` (146 MB) in the full pack. |
+| `normalized/deep-webgraph7/` | Phase-12 Common Crawl `cc-main-2024-may-jun-jul` (362.2M vertices, **163,273,772 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (715,160), `registry_candidates.csv.gz` (1,685,279), `high_signal_candidates.csv.gz` (599,944) + stats. Full `phase12_new_hostnames.txt.gz` (1.15 GB) in the full pack. |
+| `normalized/deep-webgraph8/` | Phase-13 Common Crawl `cc-main-2024-aug-sep-oct` (299.9M vertices, **67,799,008 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (190,886), `registry_candidates.csv.gz` (468,484), `high_signal_candidates.csv.gz` (230,383) + stats. Full `phase13_new_hostnames.txt.gz` (473 MB) in the full pack. |
 | `normalized/deep-webgraph2/` | Phase-7 Common Crawl 2025 host-level web graph releases (3 releases, 1.58B vertices, **104,740,785 new hostnames** → running total 1,449,369,596): candidate tables `in_scope_candidates.csv.gz` (779,970), `registry_candidates.csv.gz` (1,911,540), `high_signal_candidates.csv.gz` (571,511), `extract_stats.json`, `candidate_stats.json`. Full `phase7_new_hostnames.txt.gz` (797 MB, 104,740,785 rows) is in the full pack. |
 | `normalized/queryable/` | **Typed Parquet tables** (small tables in git: `programs`, `program_wildcards`, `program_domains`, `hidden_gems`, `deep_high_signal_http`, `wildcard_roots`, `http_results`) + `README.md`, `DATA_DICTIONARY.md`, `examples.sql`, `query.py`. The 3 large tables (`in_scope_hosts` 10.4M rows, `program_subdomains` 14.87M rows, `dns_results` 10.4M rows) are in the [`v1.0-queryable` release asset](https://github.com/bugdxtexe/recon-dataset/releases/download/v1.0-queryable/recon-dataset-queryable.tar.zst) (446 MB, all 10 tables). |
 | `scripts/` | All collector/prober/builder/verifier scripts (Python 3) |
@@ -46,6 +48,12 @@ Three additional Common Crawl 2025 host-level web graph releases (`cc-main-2025-
 - **Phase 8:** `cc-main-2025-apr-may-jun` 371.6M vertices → 36,662,975 new → 1,486,032,571; **Phase 9:** `cc-main-2025-mar-apr-may` 326.8M vertices → 38,657,289 new → 1,524,689,860.
 - **Phase 10:** `cc-main-2024-oct-nov-dec` 283.7M vertices → **124,094,462 new** → 1,648,784,322 (candidate tables in repo; full hostnames in pack).
 - **Phase 11:** `cc-main-2026-sep-oct-nov` 250.6M vertices → **25,450,644 new** → **1,674,234,966** (candidate tables in repo; full hostnames in pack).
+
+## Phase-10/11 deep web graphs — release `v1.0-phase10-11`
+
+- **Release assets:** https://github.com/bugdxtexe/recon-dataset/releases/tag/v1.0-phase10-11 — `phase10_new_hostnames.txt.gz` (855 MB, 124,094,462 rows), `phase11_new_hostnames.txt.gz` (146 MB, 25,450,644 rows), `phase10-11-candidates-and-stats.tar.gz` (34 MB), `SHA256SUMS-phase10-11.txt`
+- **Phase 12:** `cc-main-2024-may-jun-jul` 362.2M vertices → **163,273,772 new** → 1,837,508,738 (candidate tables in repo; full hostnames in pack).
+- **Phase 13:** `cc-main-2024-aug-sep-oct` 299.9M vertices → **67,799,008 new** → **1,905,307,746** (candidate tables in repo; full hostnames in pack).
 
 ## Queryable datasets (Parquet) — release `v1.0-queryable`
 

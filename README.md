@@ -145,6 +145,15 @@ SELECT * FROM 'parquet/hidden_gems_ranked.parquet' ORDER BY rank LIMIT 50;
 
 Top programmes: Automattic 3,784,333 · Alibaba VDP 1,420,921 · Slack 292,632 · Netflix 277,883 · OpenAI (Bugcrowd) 233,509 · MTN Group 232,266 · Etsy 228,291 · Seek 190,828 · Pixiv 188,880 · Deribit 161,850. See `normalized/chaos-like/index.json` for all 910.
 
+## Go-loop digging (`scripts/dig_webgraphs.py`)
+
+Background loop that downloads, validates, extracts and diffs additional Common Crawl host web-graph releases against the persistent phase-1..13 union (`/tmp/cc-dig/prior_union.txt`). Positive releases (new hostnames > 0) are staged under `/tmp/cc-dig/results/<release>/` with raw vertices under `/tmp/cc-dig/positive/<release>/`; zero-yield releases are deleted automatically. Current queue: `cc-main-2024-feb-apr-may`, `cc-main-2024-apr-may-jun`, `cc-main-2024-nov-feb-apr`, `cc-main-2023-24-sep-nov-feb`, `cc-main-2023-mar-may-oct`, `cc-main-2023-may-sep-nov`, `cc-main-2022-23-sep-nov-jan`, `cc-main-2022-may-jun-aug`.
+
+```bash
+python3 scripts/dig_webgraphs.py --work /tmp/cc-dig --workers 8
+# log: /tmp/cc-dig/cycle.log · summary: /tmp/cc-dig/summary.json
+```
+
 ## Publishing from the full pack
 
 Run from the full pack directory (`/Users/bugdotexe/Desktop/recon-dataset`):

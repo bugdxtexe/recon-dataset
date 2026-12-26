@@ -41,8 +41,10 @@ PRIOR_FILES = [
     ('normalized/deep-webgraph6/phase11_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph7/phase12_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph8/phase13_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph9/phase14_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph10/phase15_new_hostnames.txt.gz', False),
 ]
-PRIOR_COUNT = 1905307746
+PRIOR_COUNT = 2055199410
 
 # Queue ordered by expected new-hostname yield: non-adjacent crawls first, then older years.
 QUEUE = [
@@ -81,9 +83,10 @@ def build_prior() -> int:
     prior = WORK / 'prior_union.txt'
     if prior.exists():
         n = wc(prior)
-        if n == PRIOR_COUNT:
+        if n >= PRIOR_COUNT:
+            log(f"prior union exists: {n:,} (>= expected {PRIOR_COUNT:,}); resuming")
             return n
-        log(f"prior exists with {n} != {PRIOR_COUNT}; rebuilding")
+        log(f"prior exists with {n} < {PRIOR_COUNT}; rebuilding")
         prior.unlink()
     parts = []
     for rel, first in PRIOR_FILES:
@@ -212,14 +215,22 @@ def main() -> int:
     queue = QUEUE
     if a.releases:
         want = set(a.releases.split(',')); queue = [r for r in QUEUE if r['id'] in want]
-    build_prior()
-    results = []
+    done = {}
+    if (WORK / 'summary.json').exists():
+        for r in json.loads((WORK / 'summary.json').read_text()):
+            if 'error' not in r and r.get('new_vs_prior') is not None:
+                done[r['id']] = r
+    if done and not a.releases:
+        queue = [r for r in queue if r['id'] not in done]
+        log(f"resume: skipping {len(done)} completed release(s); remaining={len(queue)}")
+    global PRIOR_COUNT
+    n0 = build_prior(); PRIOR_COUNT = n0
+    results = json.loads((WORK / 'summary.json').read_text()) if (WORK / 'summary.json').exists() else []
     for rel in queue:
         try:
             st = process(rel, WORK / 'prior_union.txt')
             results.append(st)
             (WORK / 'summary.json').write_text(json.dumps(results, indent=2) + '\n')
-            global PRIOR_COUNT
             if st['new_vs_prior'] > 0:
                 PRIOR_COUNT += st['new_vs_prior']
         except Exception as e:

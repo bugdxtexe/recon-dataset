@@ -55,6 +55,11 @@ Three additional Common Crawl 2025 host-level web graph releases (`cc-main-2025-
 - **Phase 12:** `cc-main-2024-may-jun-jul` 362.2M vertices → **163,273,772 new** → 1,837,508,738 (candidate tables in repo; full hostnames in pack).
 - **Phase 13:** `cc-main-2024-aug-sep-oct` 299.9M vertices → **67,799,008 new** → **1,905,307,746** (candidate tables in repo; full hostnames in pack).
 
+## Phase-12/13 deep web graphs — release `v1.0-phase12-13`
+
+- **Release assets:** https://github.com/bugdxtexe/recon-dataset/releases/tag/v1.0-phase12-13 — `phase12_new_hostnames.txt.gz` (1.15 GB, 163,273,772 rows), `phase13_new_hostnames.txt.gz` (473 MB, 67,799,008 rows), `phase12-13-candidates-and-stats.tar.gz` (41 MB), `SHA256SUMS-phase12-13.txt`
+- **Next tested releases:** `cc-main-2024-jun-jul-aug` (361,648,446 vertices) and `cc-main-2024-jul-aug-sep` (306,548,416 vertices) were downloaded, verified and compared: **0 new hostnames** — every hostname was already covered by the adjacent 2024 releases (phases 12/13). Raw copies removed after the check.
+
 ## Queryable datasets (Parquet) — release `v1.0-queryable`
 
 Typed Parquet tables for DuckDB / pandas / Polars — extract and query directly instead of parsing gzip CSVs or unzipping 910 programme zips. **10 tables, 35,864,651 rows, 470 MB.**

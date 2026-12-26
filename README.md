@@ -25,13 +25,14 @@ Curated, verified reconnaissance dataset pack (snapshot **2026-12-24 UTC**). Thi
 | `normalized/deep-webgraph7/` | Phase-12 Common Crawl `cc-main-2024-may-jun-jul` (362.2M vertices, **163,273,772 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (715,160), `registry_candidates.csv.gz` (1,685,279), `high_signal_candidates.csv.gz` (599,944) + stats. Full `phase12_new_hostnames.txt.gz` (1.15 GB) in the full pack. |
 | `normalized/deep-webgraph8/` | Phase-13 Common Crawl `cc-main-2024-aug-sep-oct` (299.9M vertices, **67,799,008 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (190,886), `registry_candidates.csv.gz` (468,484), `high_signal_candidates.csv.gz` (230,383) + stats. Full `phase13_new_hostnames.txt.gz` (473 MB) in the full pack. |
 | `normalized/deep-webgraph9/` | Phase-14 Common Crawl `cc-main-2024-feb-apr-may` (336.6M vertices, **102,448,614 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (340,398), `registry_candidates.csv.gz` (1,294,832), `high_signal_candidates.csv.gz` (317,728) + stats. Full `phase14_new_hostnames.txt.gz` (728 MB) in the full pack. |
+| `normalized/deep-webgraph10/` | Phase-15 Common Crawl `cc-main-2024-nov-feb-apr` (335.3M vertices, **47,443,050 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (406,057), `registry_candidates.csv.gz` (830,587), `high_signal_candidates.csv.gz` (231,482) + stats. Full `phase15_new_hostnames.txt.gz` (332 MB) in the full pack. |
 | `normalized/deep-webgraph2/` | Phase-7 Common Crawl 2025 host-level web graph releases (3 releases, 1.58B vertices, **104,740,785 new hostnames** → running total 1,449,369,596): candidate tables `in_scope_candidates.csv.gz` (779,970), `registry_candidates.csv.gz` (1,911,540), `high_signal_candidates.csv.gz` (571,511), `extract_stats.json`, `candidate_stats.json`. Full `phase7_new_hostnames.txt.gz` (797 MB, 104,740,785 rows) is in the full pack. |
 | `normalized/queryable/` | **Typed Parquet tables** (small tables in git: `programs`, `program_wildcards`, `program_domains`, `hidden_gems`, `deep_high_signal_http`, `wildcard_roots`, `http_results`) + `README.md`, `DATA_DICTIONARY.md`, `examples.sql`, `query.py`. The 3 large tables (`in_scope_hosts` 10.4M rows, `program_subdomains` 14.87M rows, `dns_results` 10.4M rows) are in the [`v1.0-queryable` release asset](https://github.com/bugdxtexe/recon-dataset/releases/download/v1.0-queryable/recon-dataset-queryable.tar.zst) (446 MB, all 10 tables). |
 | `scripts/` | All collector/prober/builder/verifier scripts (Python 3) |
-| `reports/` | All reports, including `verification.md` + `verification.log` (18,517 assertions passed) |
+| `reports/` | All reports, including `verification.md` + `verification.log` (18,616 assertions passed) |
 | `manifest.full.json`, `SHA256SUMS.full` | Full-pack manifest and checksums for the 36.74 GB dataset on Hugging Face |
 
-Headline numbers: **2,007,756,360 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **18,517 verification assertions**, 7,486 tracked files.
+Headline numbers: **2,055,199,410 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **18,616 verification assertions**, 7,525 tracked files.
 
 ## Phase-7 deep web graphs — release `v1.0-phase7`
 
@@ -61,6 +62,11 @@ Three additional Common Crawl 2025 host-level web graph releases (`cc-main-2025-
 - **Release assets:** https://github.com/bugdxtexe/recon-dataset/releases/tag/v1.0-phase14 — `phase14_new_hostnames.txt.gz` (728 MB, 102,448,614 rows), `phase14-candidates-and-stats.tar.gz` (22 MB), `SHA256SUMS-phase14.txt`
 - **Go-loop cycle:** `scripts/dig_webgraphs.py` queue; adjacent releases `cc-main-2024-jun-jul-aug` and `cc-main-2024-apr-may-jun` tested → **0 new** (already covered by phases 12/13).
 - **Phase 14:** `cc-main-2024-feb-apr-may` 336.6M vertices → **102,448,614 new** → **2,007,756,360** (candidate tables in repo; full hostnames in pack).
+
+## Phase-15 deep web graphs — release `v1.0-phase15`
+
+- **Release assets:** https://github.com/bugdxtexe/recon-dataset/releases/tag/v1.0-phase15 — `phase15_new_hostnames.txt.gz` (332 MB, 47,443,050 rows), `phase15-candidates-and-stats.tar.gz` (16 MB), `SHA256SUMS-phase15.txt`
+- **Phase 15:** `cc-main-2024-nov-feb-apr` 335.3M vertices → **47,443,050 new** → **2,055,199,410** (candidate tables in repo; full hostnames in pack).
 
 ## Phase-12/13 deep web graphs — release `v1.0-phase12-13`
 

@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-26T23:32:25+00:00",
+  "lane": "deep-webgraph10",
+  "raw_dir": "raw/deep-webgraph10",
+  "normalized_dir": "normalized/deep-webgraph10",
+  "raw_provenance": "raw/deep-webgraph10/provenance.jsonl",
+  "raw_probes": "raw/deep-webgraph10/probes.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-webgraph10/candidate_stats.json",
+      "bytes": 5346,
+      "sha256": "68b56497a20a12710276946eef8a11107b90d0ff0a51425b82d6da495db6adbe"
+    },
+    {
+      "path": "normalized/deep-webgraph10/extract_stats.json",
+      "bytes": 1675,
+      "sha256": "8a20ce168a3738be6d2adbe144c6f801b67db55432fc38fb1a6c03f94166b31c"
+    },
+    {
+      "path": "normalized/deep-webgraph10/high_signal_candidates.csv.gz",
+      "bytes": 1740401,
+      "sha256": "35297e37d0682b51429f30b4331cc61cb4e122166b8a0f550bc4129603c9b21f",
+      "rows": 231482
+    },
+    {
+      "path": "normalized/deep-webgraph10/in_scope_candidates.csv.gz",
+      "bytes": 4359723,
+      "sha256": "cb6e36ddf5a8e7ea10129d30db33c740592f7aedf50f81d69195777697fdbe9e",
+      "rows": 406057
+    },
+    {
+      "path": "normalized/deep-webgraph10/phase15_new_hostnames.txt.gz",
+      "bytes": 348486542,
+      "sha256": "1e22e75971ecd6a688ceeed02292d152db20aac59dbd01fc9a52322a33e5f925",
+      "rows": 47443050
+    },
+    {
+      "path": "normalized/deep-webgraph10/registry_candidates.csv.gz",
+      "bytes": 10597737,
+      "sha256": "9059c98560507b90e5262631e93a57c08a9c5de8e2cd4986971091ee1001049c",
+      "rows": 830587
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/deep-webgraph10/summary.json",
+    "bytes": 10180,
+    "sha256": "060cb19b1101bdd3d6ed56a69f8d0b579a995f7a59f5cff5c3049bf7f11a585a"
+  },
+  "report": "reports/deep-webgraph4.md",
+  "license": "Common Crawl host-level web graph under Common Crawl Terms of Use (limited licence); snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html. Candidate tables inherit registry upstream licences where matched."
+}

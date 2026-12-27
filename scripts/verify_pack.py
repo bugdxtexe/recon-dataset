@@ -1006,6 +1006,473 @@ def main() -> int:
     ok(gz_newline_count(ROOT / "normalized/deep-webgraph14/registry_candidates.csv.gz") - 1 == 2811121, "phase-19 registry candidate rows 2,811,121")
     ok(gz_newline_count(ROOT / "normalized/deep-webgraph14/high_signal_candidates.csv.gz") - 1 == 606465, "phase-19 high-signal candidate rows 606,465")
 
+    dw15_raw = ROOT / "raw/deep-webgraph15"
+    dw15_prov = [json.loads(x) for x in (dw15_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw15_prov) == 50, "deep-webgraph15 raw provenance (50 records)")
+    dw15_bytes = 0
+    for r in dw15_prov:
+        p = dw15_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph15 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph15 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph15 raw sha256: {r['path']}")
+        dw15_bytes += len(d)
+    ok(dw15_bytes == 1868300137, "deep-webgraph15 raw provenance bytes total 1868300137")
+    dw15_meta = json.loads((dw15_raw / "source_meta.json").read_text())
+    ok(dw15_meta["releases"][0]["id"] == "cc-main-2026-aug-sep-oct" and dw15_meta["releases"][0]["nodes"] == 242809947 and dw15_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph15 release cc-main-2026-aug-sep-oct: 242809947 nodes / 48 vertex files")
+    dw15m = json.loads((ROOT / "normalized/deep-webgraph15/manifest.json").read_text())
+    ok(len(dw15m["normalized_files"]) == 6, "deep-webgraph15 normalized manifest (6 artifacts)")
+    for f in dw15m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph15 normalized hash: {p.name}")
+    dw15_ex = json.loads((ROOT / "normalized/deep-webgraph15/extract_stats.json").read_text())
+    dw15_r = dw15_ex["releases"][0]
+    ok(dw15_ex["prior_union_hostnames"] == 2723695592 and dw15_ex["prior_union_matches"], "deep-webgraph15 prior union 2723695592")
+    ok(dw15_r["vertex_lines"] == 242809947 and dw15_r["invalid_or_skipped"] == 1 and dw15_r["unique_valid_hostnames"] == 242809946, "deep-webgraph15 vertices 242809947 (invalid 1) / unique valid 242809946")
+    ok(dw15_r["new_vs_prior"] == 12489848 and dw15_ex["all_release_unique_hostnames"] == 242809946, "deep-webgraph15 new vs prior 12489848; all-release unique 242809946")
+    ok(dw15_ex["phase20_new_hostnames"] == 12489848 and dw15_ex["running_total"] == 2736185440, "phase-20 new 12489848; running total 2736185440")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph15/phase20_new_hostnames.txt.gz") == 12489848, "phase20_new_hostnames.txt.gz rows 12489848")
+    dw15_cs = json.loads((ROOT / "normalized/deep-webgraph15/candidate_stats.json").read_text())
+    dw15_c = dw15_cs["counts"]
+    ok(dw15_c["scanned_new_hostnames"] == 12489848, "phase-20 candidate scan 12489848")
+    ok(dw15_c["in_scope"] == 57955 and dw15_c["in_registry"] == 258125 and dw15_c["high_signal"] == 85128, "phase-20 candidates: in-scope 57955 / registry 258125 / high-signal 85128")
+    ok(dw15_c["in_scope_and_registry"] == 57726 and dw15_c["high_signal_and_registry"] == 1111 and dw15_c["high_signal_and_in_scope"] == 61, "phase-20 candidate intersections (57726 / 1111 / 61)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph15/in_scope_candidates.csv.gz") - 1 == 57955, "phase-20 in-scope candidate rows 57955")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph15/registry_candidates.csv.gz") - 1 == 258125, "phase-20 registry candidate rows 258125")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph15/high_signal_candidates.csv.gz") - 1 == 85128, "phase-20 high-signal candidate rows 85128")
+
+    dw16_raw = ROOT / "raw/deep-webgraph16"
+    dw16_prov = [json.loads(x) for x in (dw16_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw16_prov) == 50, "deep-webgraph16 raw provenance (50 records)")
+    dw16_bytes = 0
+    for r in dw16_prov:
+        p = dw16_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph16 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph16 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph16 raw sha256: {r['path']}")
+        dw16_bytes += len(d)
+    ok(dw16_bytes == 1899577749, "deep-webgraph16 raw provenance bytes total 1899577749")
+    dw16_meta = json.loads((dw16_raw / "source_meta.json").read_text())
+    ok(dw16_meta["releases"][0]["id"] == "cc-main-2026-jul-aug-sep" and dw16_meta["releases"][0]["nodes"] == 245776589 and dw16_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph16 release cc-main-2026-jul-aug-sep: 245776589 nodes / 48 vertex files")
+    dw16m = json.loads((ROOT / "normalized/deep-webgraph16/manifest.json").read_text())
+    ok(len(dw16m["normalized_files"]) == 6, "deep-webgraph16 normalized manifest (6 artifacts)")
+    for f in dw16m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph16 normalized hash: {p.name}")
+    dw16_ex = json.loads((ROOT / "normalized/deep-webgraph16/extract_stats.json").read_text())
+    dw16_r = dw16_ex["releases"][0]
+    ok(dw16_ex["prior_union_hostnames"] == 2736185440 and dw16_ex["prior_union_matches"], "deep-webgraph16 prior union 2736185440")
+    ok(dw16_r["vertex_lines"] == 245776589 and dw16_r["invalid_or_skipped"] == 1 and dw16_r["unique_valid_hostnames"] == 245776588, "deep-webgraph16 vertices 245776589 (invalid 1) / unique valid 245776588")
+    ok(dw16_r["new_vs_prior"] == 10696257 and dw16_ex["all_release_unique_hostnames"] == 245776588, "deep-webgraph16 new vs prior 10696257; all-release unique 245776588")
+    ok(dw16_ex["phase21_new_hostnames"] == 10696257 and dw16_ex["running_total"] == 2746881697, "phase-21 new 10696257; running total 2746881697")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph16/phase21_new_hostnames.txt.gz") == 10696257, "phase21_new_hostnames.txt.gz rows 10696257")
+    dw16_cs = json.loads((ROOT / "normalized/deep-webgraph16/candidate_stats.json").read_text())
+    dw16_c = dw16_cs["counts"]
+    ok(dw16_c["scanned_new_hostnames"] == 10696257, "phase-21 candidate scan 10696257")
+    ok(dw16_c["in_scope"] == 52551 and dw16_c["in_registry"] == 214902 and dw16_c["high_signal"] == 77970, "phase-21 candidates: in-scope 52551 / registry 214902 / high-signal 77970")
+    ok(dw16_c["in_scope_and_registry"] == 52385 and dw16_c["high_signal_and_registry"] == 765 and dw16_c["high_signal_and_in_scope"] == 58, "phase-21 candidate intersections (52385 / 765 / 58)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph16/in_scope_candidates.csv.gz") - 1 == 52551, "phase-21 in-scope candidate rows 52551")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph16/registry_candidates.csv.gz") - 1 == 214902, "phase-21 registry candidate rows 214902")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph16/high_signal_candidates.csv.gz") - 1 == 77970, "phase-21 high-signal candidate rows 77970")
+
+    dw17_raw = ROOT / "raw/deep-webgraph17"
+    dw17_prov = [json.loads(x) for x in (dw17_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw17_prov) == 50, "deep-webgraph17 raw provenance (50 records)")
+    dw17_bytes = 0
+    for r in dw17_prov:
+        p = dw17_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph17 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph17 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph17 raw sha256: {r['path']}")
+        dw17_bytes += len(d)
+    ok(dw17_bytes == 1846838508, "deep-webgraph17 raw provenance bytes total 1846838508")
+    dw17_meta = json.loads((dw17_raw / "source_meta.json").read_text())
+    ok(dw17_meta["releases"][0]["id"] == "cc-main-2026-jun-jul-aug" and dw17_meta["releases"][0]["nodes"] == 235013701 and dw17_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph17 release cc-main-2026-jun-jul-aug: 235013701 nodes / 48 vertex files")
+    dw17m = json.loads((ROOT / "normalized/deep-webgraph17/manifest.json").read_text())
+    ok(len(dw17m["normalized_files"]) == 6, "deep-webgraph17 normalized manifest (6 artifacts)")
+    for f in dw17m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph17 normalized hash: {p.name}")
+    dw17_ex = json.loads((ROOT / "normalized/deep-webgraph17/extract_stats.json").read_text())
+    dw17_r = dw17_ex["releases"][0]
+    ok(dw17_ex["prior_union_hostnames"] == 2746881697 and dw17_ex["prior_union_matches"], "deep-webgraph17 prior union 2746881697")
+    ok(dw17_r["vertex_lines"] == 235013701 and dw17_r["invalid_or_skipped"] == 1 and dw17_r["unique_valid_hostnames"] == 235013700, "deep-webgraph17 vertices 235013701 (invalid 1) / unique valid 235013700")
+    ok(dw17_r["new_vs_prior"] == 11216913 and dw17_ex["all_release_unique_hostnames"] == 235013700, "deep-webgraph17 new vs prior 11216913; all-release unique 235013700")
+    ok(dw17_ex["phase22_new_hostnames"] == 11216913 and dw17_ex["running_total"] == 2758098610, "phase-22 new 11216913; running total 2758098610")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph17/phase22_new_hostnames.txt.gz") == 11216913, "phase22_new_hostnames.txt.gz rows 11216913")
+    dw17_cs = json.loads((ROOT / "normalized/deep-webgraph17/candidate_stats.json").read_text())
+    dw17_c = dw17_cs["counts"]
+    ok(dw17_c["scanned_new_hostnames"] == 11216913, "phase-22 candidate scan 11216913")
+    ok(dw17_c["in_scope"] == 41478 and dw17_c["in_registry"] == 191748 and dw17_c["high_signal"] == 80221, "phase-22 candidates: in-scope 41478 / registry 191748 / high-signal 80221")
+    ok(dw17_c["in_scope_and_registry"] == 41366 and dw17_c["high_signal_and_registry"] == 686 and dw17_c["high_signal_and_in_scope"] == 96, "phase-22 candidate intersections (41366 / 686 / 96)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph17/in_scope_candidates.csv.gz") - 1 == 41478, "phase-22 in-scope candidate rows 41478")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph17/registry_candidates.csv.gz") - 1 == 191748, "phase-22 registry candidate rows 191748")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph17/high_signal_candidates.csv.gz") - 1 == 80221, "phase-22 high-signal candidate rows 80221")
+
+    dw18_raw = ROOT / "raw/deep-webgraph18"
+    dw18_prov = [json.loads(x) for x in (dw18_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw18_prov) == 50, "deep-webgraph18 raw provenance (50 records)")
+    dw18_bytes = 0
+    for r in dw18_prov:
+        p = dw18_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph18 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph18 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph18 raw sha256: {r['path']}")
+        dw18_bytes += len(d)
+    ok(dw18_bytes == 1873593091, "deep-webgraph18 raw provenance bytes total 1873593091")
+    dw18_meta = json.loads((dw18_raw / "source_meta.json").read_text())
+    ok(dw18_meta["releases"][0]["id"] == "cc-main-2026-may-jun-jul" and dw18_meta["releases"][0]["nodes"] == 240380987 and dw18_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph18 release cc-main-2026-may-jun-jul: 240380987 nodes / 48 vertex files")
+    dw18m = json.loads((ROOT / "normalized/deep-webgraph18/manifest.json").read_text())
+    ok(len(dw18m["normalized_files"]) == 6, "deep-webgraph18 normalized manifest (6 artifacts)")
+    for f in dw18m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph18 normalized hash: {p.name}")
+    dw18_ex = json.loads((ROOT / "normalized/deep-webgraph18/extract_stats.json").read_text())
+    dw18_r = dw18_ex["releases"][0]
+    ok(dw18_ex["prior_union_hostnames"] == 2758098610 and dw18_ex["prior_union_matches"], "deep-webgraph18 prior union 2758098610")
+    ok(dw18_r["vertex_lines"] == 240380987 and dw18_r["invalid_or_skipped"] == 1 and dw18_r["unique_valid_hostnames"] == 240380986, "deep-webgraph18 vertices 240380987 (invalid 1) / unique valid 240380986")
+    ok(dw18_r["new_vs_prior"] == 13974316 and dw18_ex["all_release_unique_hostnames"] == 240380986, "deep-webgraph18 new vs prior 13974316; all-release unique 240380986")
+    ok(dw18_ex["phase23_new_hostnames"] == 13974316 and dw18_ex["running_total"] == 2772072926, "phase-23 new 13974316; running total 2772072926")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph18/phase23_new_hostnames.txt.gz") == 13974316, "phase23_new_hostnames.txt.gz rows 13974316")
+    dw18_cs = json.loads((ROOT / "normalized/deep-webgraph18/candidate_stats.json").read_text())
+    dw18_c = dw18_cs["counts"]
+    ok(dw18_c["scanned_new_hostnames"] == 13974316, "phase-23 candidate scan 13974316")
+    ok(dw18_c["in_scope"] == 41470 and dw18_c["in_registry"] == 224544 and dw18_c["high_signal"] == 64973, "phase-23 candidates: in-scope 41470 / registry 224544 / high-signal 64973")
+    ok(dw18_c["in_scope_and_registry"] == 41361 and dw18_c["high_signal_and_registry"] == 589 and dw18_c["high_signal_and_in_scope"] == 51, "phase-23 candidate intersections (41361 / 589 / 51)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph18/in_scope_candidates.csv.gz") - 1 == 41470, "phase-23 in-scope candidate rows 41470")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph18/registry_candidates.csv.gz") - 1 == 224544, "phase-23 registry candidate rows 224544")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph18/high_signal_candidates.csv.gz") - 1 == 64973, "phase-23 high-signal candidate rows 64973")
+
+    dw19_raw = ROOT / "raw/deep-webgraph19"
+    dw19_prov = [json.loads(x) for x in (dw19_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw19_prov) == 50, "deep-webgraph19 raw provenance (50 records)")
+    dw19_bytes = 0
+    for r in dw19_prov:
+        p = dw19_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph19 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph19 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph19 raw sha256: {r['path']}")
+        dw19_bytes += len(d)
+    ok(dw19_bytes == 1923018491, "deep-webgraph19 raw provenance bytes total 1923018491")
+    dw19_meta = json.loads((dw19_raw / "source_meta.json").read_text())
+    ok(dw19_meta["releases"][0]["id"] == "cc-main-2026-apr-may-jun" and dw19_meta["releases"][0]["nodes"] == 247316865 and dw19_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph19 release cc-main-2026-apr-may-jun: 247316865 nodes / 48 vertex files")
+    dw19m = json.loads((ROOT / "normalized/deep-webgraph19/manifest.json").read_text())
+    ok(len(dw19m["normalized_files"]) == 6, "deep-webgraph19 normalized manifest (6 artifacts)")
+    for f in dw19m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph19 normalized hash: {p.name}")
+    dw19_ex = json.loads((ROOT / "normalized/deep-webgraph19/extract_stats.json").read_text())
+    dw19_r = dw19_ex["releases"][0]
+    ok(dw19_ex["prior_union_hostnames"] == 2772072926 and dw19_ex["prior_union_matches"], "deep-webgraph19 prior union 2772072926")
+    ok(dw19_r["vertex_lines"] == 247316865 and dw19_r["invalid_or_skipped"] == 1 and dw19_r["unique_valid_hostnames"] == 247316864, "deep-webgraph19 vertices 247316865 (invalid 1) / unique valid 247316864")
+    ok(dw19_r["new_vs_prior"] == 12583353 and dw19_ex["all_release_unique_hostnames"] == 247316864, "deep-webgraph19 new vs prior 12583353; all-release unique 247316864")
+    ok(dw19_ex["phase24_new_hostnames"] == 12583353 and dw19_ex["running_total"] == 2784656279, "phase-24 new 12583353; running total 2784656279")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph19/phase24_new_hostnames.txt.gz") == 12583353, "phase24_new_hostnames.txt.gz rows 12583353")
+    dw19_cs = json.loads((ROOT / "normalized/deep-webgraph19/candidate_stats.json").read_text())
+    dw19_c = dw19_cs["counts"]
+    ok(dw19_c["scanned_new_hostnames"] == 12583353, "phase-24 candidate scan 12583353")
+    ok(dw19_c["in_scope"] == 44234 and dw19_c["in_registry"] == 166479 and dw19_c["high_signal"] == 93480, "phase-24 candidates: in-scope 44234 / registry 166479 / high-signal 93480")
+    ok(dw19_c["in_scope_and_registry"] == 44124 and dw19_c["high_signal_and_registry"] == 897 and dw19_c["high_signal_and_in_scope"] == 32, "phase-24 candidate intersections (44124 / 897 / 32)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph19/in_scope_candidates.csv.gz") - 1 == 44234, "phase-24 in-scope candidate rows 44234")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph19/registry_candidates.csv.gz") - 1 == 166479, "phase-24 registry candidate rows 166479")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph19/high_signal_candidates.csv.gz") - 1 == 93480, "phase-24 high-signal candidate rows 93480")
+
+    dw20_raw = ROOT / "raw/deep-webgraph20"
+    dw20_prov = [json.loads(x) for x in (dw20_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw20_prov) == 50, "deep-webgraph20 raw provenance (50 records)")
+    dw20_bytes = 0
+    for r in dw20_prov:
+        p = dw20_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph20 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph20 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph20 raw sha256: {r['path']}")
+        dw20_bytes += len(d)
+    ok(dw20_bytes == 2024114709, "deep-webgraph20 raw provenance bytes total 2024114709")
+    dw20_meta = json.loads((dw20_raw / "source_meta.json").read_text())
+    ok(dw20_meta["releases"][0]["id"] == "cc-main-2026-mar-apr-may" and dw20_meta["releases"][0]["nodes"] == 262351908 and dw20_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph20 release cc-main-2026-mar-apr-may: 262351908 nodes / 48 vertex files")
+    dw20m = json.loads((ROOT / "normalized/deep-webgraph20/manifest.json").read_text())
+    ok(len(dw20m["normalized_files"]) == 6, "deep-webgraph20 normalized manifest (6 artifacts)")
+    for f in dw20m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph20 normalized hash: {p.name}")
+    dw20_ex = json.loads((ROOT / "normalized/deep-webgraph20/extract_stats.json").read_text())
+    dw20_r = dw20_ex["releases"][0]
+    ok(dw20_ex["prior_union_hostnames"] == 2784656279 and dw20_ex["prior_union_matches"], "deep-webgraph20 prior union 2784656279")
+    ok(dw20_r["vertex_lines"] == 262351908 and dw20_r["invalid_or_skipped"] == 1 and dw20_r["unique_valid_hostnames"] == 262351907, "deep-webgraph20 vertices 262351908 (invalid 1) / unique valid 262351907")
+    ok(dw20_r["new_vs_prior"] == 25609216 and dw20_ex["all_release_unique_hostnames"] == 262351907, "deep-webgraph20 new vs prior 25609216; all-release unique 262351907")
+    ok(dw20_ex["phase25_new_hostnames"] == 25609216 and dw20_ex["running_total"] == 2810265495, "phase-25 new 25609216; running total 2810265495")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph20/phase25_new_hostnames.txt.gz") == 25609216, "phase25_new_hostnames.txt.gz rows 25609216")
+    dw20_cs = json.loads((ROOT / "normalized/deep-webgraph20/candidate_stats.json").read_text())
+    dw20_c = dw20_cs["counts"]
+    ok(dw20_c["scanned_new_hostnames"] == 25609216, "phase-25 candidate scan 25609216")
+    ok(dw20_c["in_scope"] == 29246 and dw20_c["in_registry"] == 153599 and dw20_c["high_signal"] == 62502, "phase-25 candidates: in-scope 29246 / registry 153599 / high-signal 62502")
+    ok(dw20_c["in_scope_and_registry"] == 29142 and dw20_c["high_signal_and_registry"] == 443 and dw20_c["high_signal_and_in_scope"] == 43, "phase-25 candidate intersections (29142 / 443 / 43)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph20/in_scope_candidates.csv.gz") - 1 == 29246, "phase-25 in-scope candidate rows 29246")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph20/registry_candidates.csv.gz") - 1 == 153599, "phase-25 registry candidate rows 153599")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph20/high_signal_candidates.csv.gz") - 1 == 62502, "phase-25 high-signal candidate rows 62502")
+
+    dw21_raw = ROOT / "raw/deep-webgraph21"
+    dw21_prov = [json.loads(x) for x in (dw21_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw21_prov) == 62, "deep-webgraph21 raw provenance (62 records)")
+    dw21_bytes = 0
+    for r in dw21_prov:
+        p = dw21_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph21 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph21 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph21 raw sha256: {r['path']}")
+        dw21_bytes += len(d)
+    ok(dw21_bytes == 2088604440, "deep-webgraph21 raw provenance bytes total 2088604440")
+    dw21_meta = json.loads((dw21_raw / "source_meta.json").read_text())
+    ok(dw21_meta["releases"][0]["id"] == "cc-main-2026-feb-mar-apr" and dw21_meta["releases"][0]["nodes"] == 268996919 and dw21_meta["releases"][0]["vertices_files"] == 60, "deep-webgraph21 release cc-main-2026-feb-mar-apr: 268996919 nodes / 60 vertex files")
+    dw21m = json.loads((ROOT / "normalized/deep-webgraph21/manifest.json").read_text())
+    ok(len(dw21m["normalized_files"]) == 6, "deep-webgraph21 normalized manifest (6 artifacts)")
+    for f in dw21m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph21 normalized hash: {p.name}")
+    dw21_ex = json.loads((ROOT / "normalized/deep-webgraph21/extract_stats.json").read_text())
+    dw21_r = dw21_ex["releases"][0]
+    ok(dw21_ex["prior_union_hostnames"] == 2810265495 and dw21_ex["prior_union_matches"], "deep-webgraph21 prior union 2810265495")
+    ok(dw21_r["vertex_lines"] == 268996919 and dw21_r["invalid_or_skipped"] == 1 and dw21_r["unique_valid_hostnames"] == 268996918, "deep-webgraph21 vertices 268996919 (invalid 1) / unique valid 268996918")
+    ok(dw21_r["new_vs_prior"] == 12229735 and dw21_ex["all_release_unique_hostnames"] == 268996918, "deep-webgraph21 new vs prior 12229735; all-release unique 268996918")
+    ok(dw21_ex["phase26_new_hostnames"] == 12229735 and dw21_ex["running_total"] == 2822495230, "phase-26 new 12229735; running total 2822495230")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph21/phase26_new_hostnames.txt.gz") == 12229735, "phase26_new_hostnames.txt.gz rows 12229735")
+    dw21_cs = json.loads((ROOT / "normalized/deep-webgraph21/candidate_stats.json").read_text())
+    dw21_c = dw21_cs["counts"]
+    ok(dw21_c["scanned_new_hostnames"] == 12229735, "phase-26 candidate scan 12229735")
+    ok(dw21_c["in_scope"] == 39205 and dw21_c["in_registry"] == 136813 and dw21_c["high_signal"] == 51229, "phase-26 candidates: in-scope 39205 / registry 136813 / high-signal 51229")
+    ok(dw21_c["in_scope_and_registry"] == 39146 and dw21_c["high_signal_and_registry"] == 355 and dw21_c["high_signal_and_in_scope"] == 23, "phase-26 candidate intersections (39146 / 355 / 23)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph21/in_scope_candidates.csv.gz") - 1 == 39205, "phase-26 in-scope candidate rows 39205")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph21/registry_candidates.csv.gz") - 1 == 136813, "phase-26 registry candidate rows 136813")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph21/high_signal_candidates.csv.gz") - 1 == 51229, "phase-26 high-signal candidate rows 51229")
+
+    dw22_raw = ROOT / "raw/deep-webgraph22"
+    dw22_prov = [json.loads(x) for x in (dw22_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw22_prov) == 50, "deep-webgraph22 raw provenance (50 records)")
+    dw22_bytes = 0
+    for r in dw22_prov:
+        p = dw22_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph22 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph22 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph22 raw sha256: {r['path']}")
+        dw22_bytes += len(d)
+    ok(dw22_bytes == 2110994707, "deep-webgraph22 raw provenance bytes total 2110994707")
+    dw22_meta = json.loads((dw22_raw / "source_meta.json").read_text())
+    ok(dw22_meta["releases"][0]["id"] == "cc-main-2026-jan-feb-mar" and dw22_meta["releases"][0]["nodes"] == 270241065 and dw22_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph22 release cc-main-2026-jan-feb-mar: 270241065 nodes / 48 vertex files")
+    dw22m = json.loads((ROOT / "normalized/deep-webgraph22/manifest.json").read_text())
+    ok(len(dw22m["normalized_files"]) == 6, "deep-webgraph22 normalized manifest (6 artifacts)")
+    for f in dw22m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph22 normalized hash: {p.name}")
+    dw22_ex = json.loads((ROOT / "normalized/deep-webgraph22/extract_stats.json").read_text())
+    dw22_r = dw22_ex["releases"][0]
+    ok(dw22_ex["prior_union_hostnames"] == 2822495230 and dw22_ex["prior_union_matches"], "deep-webgraph22 prior union 2822495230")
+    ok(dw22_r["vertex_lines"] == 270241065 and dw22_r["invalid_or_skipped"] == 1 and dw22_r["unique_valid_hostnames"] == 270241064, "deep-webgraph22 vertices 270241065 (invalid 1) / unique valid 270241064")
+    ok(dw22_r["new_vs_prior"] == 14171260 and dw22_ex["all_release_unique_hostnames"] == 270241064, "deep-webgraph22 new vs prior 14171260; all-release unique 270241064")
+    ok(dw22_ex["phase27_new_hostnames"] == 14171260 and dw22_ex["running_total"] == 2836666490, "phase-27 new 14171260; running total 2836666490")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph22/phase27_new_hostnames.txt.gz") == 14171260, "phase27_new_hostnames.txt.gz rows 14171260")
+    dw22_cs = json.loads((ROOT / "normalized/deep-webgraph22/candidate_stats.json").read_text())
+    dw22_c = dw22_cs["counts"]
+    ok(dw22_c["scanned_new_hostnames"] == 14171260, "phase-27 candidate scan 14171260")
+    ok(dw22_c["in_scope"] == 47560 and dw22_c["in_registry"] == 107991 and dw22_c["high_signal"] == 43090, "phase-27 candidates: in-scope 47560 / registry 107991 / high-signal 43090")
+    ok(dw22_c["in_scope_and_registry"] == 47525 and dw22_c["high_signal_and_registry"] == 320 and dw22_c["high_signal_and_in_scope"] == 21, "phase-27 candidate intersections (47525 / 320 / 21)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph22/in_scope_candidates.csv.gz") - 1 == 47560, "phase-27 in-scope candidate rows 47560")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph22/registry_candidates.csv.gz") - 1 == 107991, "phase-27 registry candidate rows 107991")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph22/high_signal_candidates.csv.gz") - 1 == 43090, "phase-27 high-signal candidate rows 43090")
+
+    dw23_raw = ROOT / "raw/deep-webgraph23"
+    dw23_prov = [json.loads(x) for x in (dw23_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw23_prov) == 50, "deep-webgraph23 raw provenance (50 records)")
+    dw23_bytes = 0
+    for r in dw23_prov:
+        p = dw23_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph23 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph23 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph23 raw sha256: {r['path']}")
+        dw23_bytes += len(d)
+    ok(dw23_bytes == 2287137992, "deep-webgraph23 raw provenance bytes total 2287137992")
+    dw23_meta = json.loads((dw23_raw / "source_meta.json").read_text())
+    ok(dw23_meta["releases"][0]["id"] == "cc-main-2025-26-dec-jan-feb" and dw23_meta["releases"][0]["nodes"] == 288604261 and dw23_meta["releases"][0]["vertices_files"] == 48, "deep-webgraph23 release cc-main-2025-26-dec-jan-feb: 288604261 nodes / 48 vertex files")
+    dw23m = json.loads((ROOT / "normalized/deep-webgraph23/manifest.json").read_text())
+    ok(len(dw23m["normalized_files"]) == 6, "deep-webgraph23 normalized manifest (6 artifacts)")
+    for f in dw23m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph23 normalized hash: {p.name}")
+    dw23_ex = json.loads((ROOT / "normalized/deep-webgraph23/extract_stats.json").read_text())
+    dw23_r = dw23_ex["releases"][0]
+    ok(dw23_ex["prior_union_hostnames"] == 2836666490 and dw23_ex["prior_union_matches"], "deep-webgraph23 prior union 2836666490")
+    ok(dw23_r["vertex_lines"] == 288604261 and dw23_r["invalid_or_skipped"] == 1 and dw23_r["unique_valid_hostnames"] == 288604260, "deep-webgraph23 vertices 288604261 (invalid 1) / unique valid 288604260")
+    ok(dw23_r["new_vs_prior"] == 32827743 and dw23_ex["all_release_unique_hostnames"] == 288604260, "deep-webgraph23 new vs prior 32827743; all-release unique 288604260")
+    ok(dw23_ex["phase28_new_hostnames"] == 32827743 and dw23_ex["running_total"] == 2869494233, "phase-28 new 32827743; running total 2869494233")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph23/phase28_new_hostnames.txt.gz") == 32827743, "phase28_new_hostnames.txt.gz rows 32827743")
+    dw23_cs = json.loads((ROOT / "normalized/deep-webgraph23/candidate_stats.json").read_text())
+    dw23_c = dw23_cs["counts"]
+    ok(dw23_c["scanned_new_hostnames"] == 32827743, "phase-28 candidate scan 32827743")
+    ok(dw23_c["in_scope"] == 30539 and dw23_c["in_registry"] == 84504 and dw23_c["high_signal"] == 51600, "phase-28 candidates: in-scope 30539 / registry 84504 / high-signal 51600")
+    ok(dw23_c["in_scope_and_registry"] == 30444 and dw23_c["high_signal_and_registry"] == 377 and dw23_c["high_signal_and_in_scope"] == 21, "phase-28 candidate intersections (30444 / 377 / 21)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph23/in_scope_candidates.csv.gz") - 1 == 30539, "phase-28 in-scope candidate rows 30539")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph23/registry_candidates.csv.gz") - 1 == 84504, "phase-28 registry candidate rows 84504")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph23/high_signal_candidates.csv.gz") - 1 == 51600, "phase-28 high-signal candidate rows 51600")
+
+    dw24_raw = ROOT / "raw/deep-webgraph24"
+    dw24_prov = [json.loads(x) for x in (dw24_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw24_prov) == 26, "deep-webgraph24 raw provenance (26 records)")
+    dw24_bytes = 0
+    for r in dw24_prov:
+        p = dw24_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph24 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph24 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph24 raw sha256: {r['path']}")
+        dw24_bytes += len(d)
+    ok(dw24_bytes == 2226062010, "deep-webgraph24 raw provenance bytes total 2226062010")
+    dw24_meta = json.loads((dw24_raw / "source_meta.json").read_text())
+    ok(dw24_meta["releases"][0]["id"] == "cc-main-2025-26-nov-dec-jan" and dw24_meta["releases"][0]["nodes"] == 279356058 and dw24_meta["releases"][0]["vertices_files"] == 24, "deep-webgraph24 release cc-main-2025-26-nov-dec-jan: 279356058 nodes / 24 vertex files")
+    dw24m = json.loads((ROOT / "normalized/deep-webgraph24/manifest.json").read_text())
+    ok(len(dw24m["normalized_files"]) == 6, "deep-webgraph24 normalized manifest (6 artifacts)")
+    for f in dw24m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph24 normalized hash: {p.name}")
+    dw24_ex = json.loads((ROOT / "normalized/deep-webgraph24/extract_stats.json").read_text())
+    dw24_r = dw24_ex["releases"][0]
+    ok(dw24_ex["prior_union_hostnames"] == 2869494233 and dw24_ex["prior_union_matches"], "deep-webgraph24 prior union 2869494233")
+    ok(dw24_r["vertex_lines"] == 279356058 and dw24_r["invalid_or_skipped"] == 1 and dw24_r["unique_valid_hostnames"] == 279356057, "deep-webgraph24 vertices 279356058 (invalid 1) / unique valid 279356057")
+    ok(dw24_r["new_vs_prior"] == 12940560 and dw24_ex["all_release_unique_hostnames"] == 279356057, "deep-webgraph24 new vs prior 12940560; all-release unique 279356057")
+    ok(dw24_ex["phase29_new_hostnames"] == 12940560 and dw24_ex["running_total"] == 2882434793, "phase-29 new 12940560; running total 2882434793")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph24/phase29_new_hostnames.txt.gz") == 12940560, "phase29_new_hostnames.txt.gz rows 12940560")
+    dw24_cs = json.loads((ROOT / "normalized/deep-webgraph24/candidate_stats.json").read_text())
+    dw24_c = dw24_cs["counts"]
+    ok(dw24_c["scanned_new_hostnames"] == 12940560, "phase-29 candidate scan 12940560")
+    ok(dw24_c["in_scope"] == 32282 and dw24_c["in_registry"] == 88533 and dw24_c["high_signal"] == 76851, "phase-29 candidates: in-scope 32282 / registry 88533 / high-signal 76851")
+    ok(dw24_c["in_scope_and_registry"] == 32244 and dw24_c["high_signal_and_registry"] == 1876 and dw24_c["high_signal_and_in_scope"] == 949, "phase-29 candidate intersections (32244 / 1876 / 949)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph24/in_scope_candidates.csv.gz") - 1 == 32282, "phase-29 in-scope candidate rows 32282")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph24/registry_candidates.csv.gz") - 1 == 88533, "phase-29 registry candidate rows 88533")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph24/high_signal_candidates.csv.gz") - 1 == 76851, "phase-29 high-signal candidate rows 76851")
+
+    dw25_raw = ROOT / "raw/deep-webgraph25"
+    dw25_prov = [json.loads(x) for x in (dw25_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw25_prov) == 20, "deep-webgraph25 raw provenance (20 records)")
+    dw25_bytes = 0
+    for r in dw25_prov:
+        p = dw25_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph25 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph25 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph25 raw sha256: {r['path']}")
+        dw25_bytes += len(d)
+    ok(dw25_bytes == 2069107144, "deep-webgraph25 raw provenance bytes total 2069107144")
+    dw25_meta = json.loads((dw25_raw / "source_meta.json").read_text())
+    ok(dw25_meta["releases"][0]["id"] == "cc-main-2025-oct-nov-dec" and dw25_meta["releases"][0]["nodes"] == 250753325 and dw25_meta["releases"][0]["vertices_files"] == 18, "deep-webgraph25 release cc-main-2025-oct-nov-dec: 250753325 nodes / 18 vertex files")
+    dw25m = json.loads((ROOT / "normalized/deep-webgraph25/manifest.json").read_text())
+    ok(len(dw25m["normalized_files"]) == 6, "deep-webgraph25 normalized manifest (6 artifacts)")
+    for f in dw25m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph25 normalized hash: {p.name}")
+    dw25_ex = json.loads((ROOT / "normalized/deep-webgraph25/extract_stats.json").read_text())
+    dw25_r = dw25_ex["releases"][0]
+    ok(dw25_ex["prior_union_hostnames"] == 2882434793 and dw25_ex["prior_union_matches"], "deep-webgraph25 prior union 2882434793")
+    ok(dw25_r["vertex_lines"] == 250753325 and dw25_r["invalid_or_skipped"] == 0 and dw25_r["unique_valid_hostnames"] == 250753325, "deep-webgraph25 vertices 250753325 (invalid 0) / unique valid 250753325")
+    ok(dw25_r["new_vs_prior"] == 838147 and dw25_ex["all_release_unique_hostnames"] == 250753325, "deep-webgraph25 new vs prior 838147; all-release unique 250753325")
+    ok(dw25_ex["phase30_new_hostnames"] == 838147 and dw25_ex["running_total"] == 2883272940, "phase-30 new 838147; running total 2883272940")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph25/phase30_new_hostnames.txt.gz") == 838147, "phase30_new_hostnames.txt.gz rows 838147")
+    dw25_cs = json.loads((ROOT / "normalized/deep-webgraph25/candidate_stats.json").read_text())
+    dw25_c = dw25_cs["counts"]
+    ok(dw25_c["scanned_new_hostnames"] == 838147, "phase-30 candidate scan 838147")
+    ok(dw25_c["in_scope"] == 1356 and dw25_c["in_registry"] == 5303 and dw25_c["high_signal"] == 2389, "phase-30 candidates: in-scope 1356 / registry 5303 / high-signal 2389")
+    ok(dw25_c["in_scope_and_registry"] == 1351 and dw25_c["high_signal_and_registry"] == 31 and dw25_c["high_signal_and_in_scope"] == 6, "phase-30 candidate intersections (1351 / 31 / 6)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph25/in_scope_candidates.csv.gz") - 1 == 1356, "phase-30 in-scope candidate rows 1356")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph25/registry_candidates.csv.gz") - 1 == 5303, "phase-30 registry candidate rows 5303")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph25/high_signal_candidates.csv.gz") - 1 == 2389, "phase-30 high-signal candidate rows 2389")
+
+    dw26_raw = ROOT / "raw/deep-webgraph26"
+    dw26_prov = [json.loads(x) for x in (dw26_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw26_prov) == 14, "deep-webgraph26 raw provenance (14 records)")
+    dw26_bytes = 0
+    for r in dw26_prov:
+        p = dw26_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph26 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph26 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph26 raw sha256: {r['path']}")
+        dw26_bytes += len(d)
+    ok(dw26_bytes == 2478967462, "deep-webgraph26 raw provenance bytes total 2478967462")
+    dw26_meta = json.loads((dw26_raw / "source_meta.json").read_text())
+    ok(dw26_meta["releases"][0]["id"] == "cc-main-2025-feb-mar-apr" and dw26_meta["releases"][0]["nodes"] == 309173088 and dw26_meta["releases"][0]["vertices_files"] == 12, "deep-webgraph26 release cc-main-2025-feb-mar-apr: 309173088 nodes / 12 vertex files")
+    dw26m = json.loads((ROOT / "normalized/deep-webgraph26/manifest.json").read_text())
+    ok(len(dw26m["normalized_files"]) == 6, "deep-webgraph26 normalized manifest (6 artifacts)")
+    for f in dw26m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph26 normalized hash: {p.name}")
+    dw26_ex = json.loads((ROOT / "normalized/deep-webgraph26/extract_stats.json").read_text())
+    dw26_r = dw26_ex["releases"][0]
+    ok(dw26_ex["prior_union_hostnames"] == 2883272940 and dw26_ex["prior_union_matches"], "deep-webgraph26 prior union 2883272940")
+    ok(dw26_r["vertex_lines"] == 309173088 and dw26_r["invalid_or_skipped"] == 1 and dw26_r["unique_valid_hostnames"] == 309173087, "deep-webgraph26 vertices 309173088 (invalid 1) / unique valid 309173087")
+    ok(dw26_r["new_vs_prior"] == 26207676 and dw26_ex["all_release_unique_hostnames"] == 309173087, "deep-webgraph26 new vs prior 26207676; all-release unique 309173087")
+    ok(dw26_ex["phase31_new_hostnames"] == 26207676 and dw26_ex["running_total"] == 2909480616, "phase-31 new 26207676; running total 2909480616")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph26/phase31_new_hostnames.txt.gz") == 26207676, "phase31_new_hostnames.txt.gz rows 26207676")
+    dw26_cs = json.loads((ROOT / "normalized/deep-webgraph26/candidate_stats.json").read_text())
+    dw26_c = dw26_cs["counts"]
+    ok(dw26_c["scanned_new_hostnames"] == 26207676, "phase-31 candidate scan 26207676")
+    ok(dw26_c["in_scope"] == 33148 and dw26_c["in_registry"] == 103289 and dw26_c["high_signal"] == 228951, "phase-31 candidates: in-scope 33148 / registry 103289 / high-signal 228951")
+    ok(dw26_c["in_scope_and_registry"] == 33065 and dw26_c["high_signal_and_registry"] == 871 and dw26_c["high_signal_and_in_scope"] == 158, "phase-31 candidate intersections (33065 / 871 / 158)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph26/in_scope_candidates.csv.gz") - 1 == 33148, "phase-31 in-scope candidate rows 33148")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph26/registry_candidates.csv.gz") - 1 == 103289, "phase-31 registry candidate rows 103289")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph26/high_signal_candidates.csv.gz") - 1 == 228951, "phase-31 high-signal candidate rows 228951")
+
+    dw27_raw = ROOT / "raw/deep-webgraph27"
+    dw27_prov = [json.loads(x) for x in (dw27_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dw27_prov) == 14, "deep-webgraph27 raw provenance (14 records)")
+    dw27_bytes = 0
+    for r in dw27_prov:
+        p = dw27_raw / r["path"]
+        ok(p.exists(), f"deep-webgraph27 raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-webgraph27 raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-webgraph27 raw sha256: {r['path']}")
+        dw27_bytes += len(d)
+    ok(dw27_bytes == 2358513441, "deep-webgraph27 raw provenance bytes total 2358513441")
+    dw27_meta = json.loads((dw27_raw / "source_meta.json").read_text())
+    ok(dw27_meta["releases"][0]["id"] == "cc-main-2025-jan-feb-mar" and dw27_meta["releases"][0]["nodes"] == 293276643 and dw27_meta["releases"][0]["vertices_files"] == 12, "deep-webgraph27 release cc-main-2025-jan-feb-mar: 293276643 nodes / 12 vertex files")
+    dw27m = json.loads((ROOT / "normalized/deep-webgraph27/manifest.json").read_text())
+    ok(len(dw27m["normalized_files"]) == 6, "deep-webgraph27 normalized manifest (6 artifacts)")
+    for f in dw27m["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-webgraph27 normalized hash: {p.name}")
+    dw27_ex = json.loads((ROOT / "normalized/deep-webgraph27/extract_stats.json").read_text())
+    dw27_r = dw27_ex["releases"][0]
+    ok(dw27_ex["prior_union_hostnames"] == 2909480616 and dw27_ex["prior_union_matches"], "deep-webgraph27 prior union 2909480616")
+    ok(dw27_r["vertex_lines"] == 293276643 and dw27_r["invalid_or_skipped"] == 1 and dw27_r["unique_valid_hostnames"] == 293276642, "deep-webgraph27 vertices 293276643 (invalid 1) / unique valid 293276642")
+    ok(dw27_r["new_vs_prior"] == 26115367 and dw27_ex["all_release_unique_hostnames"] == 293276642, "deep-webgraph27 new vs prior 26115367; all-release unique 293276642")
+    ok(dw27_ex["phase32_new_hostnames"] == 26115367 and dw27_ex["running_total"] == 2935595983, "phase-32 new 26115367; running total 2935595983")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph27/phase32_new_hostnames.txt.gz") == 26115367, "phase32_new_hostnames.txt.gz rows 26115367")
+    dw27_cs = json.loads((ROOT / "normalized/deep-webgraph27/candidate_stats.json").read_text())
+    dw27_c = dw27_cs["counts"]
+    ok(dw27_c["scanned_new_hostnames"] == 26115367, "phase-32 candidate scan 26115367")
+    ok(dw27_c["in_scope"] == 36021 and dw27_c["in_registry"] == 124981 and dw27_c["high_signal"] == 456913, "phase-32 candidates: in-scope 36021 / registry 124981 / high-signal 456913")
+    ok(dw27_c["in_scope_and_registry"] == 35879 and dw27_c["high_signal_and_registry"] == 540 and dw27_c["high_signal_and_in_scope"] == 44, "phase-32 candidate intersections (35879 / 540 / 44)")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph27/in_scope_candidates.csv.gz") - 1 == 36021, "phase-32 in-scope candidate rows 36021")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph27/registry_candidates.csv.gz") - 1 == 124981, "phase-32 registry candidate rows 124981")
+    ok(gz_newline_count(ROOT / "normalized/deep-webgraph27/high_signal_candidates.csv.gz") - 1 == 456913, "phase-32 high-signal candidate rows 456913")
 
     # ---- bugbounty consolidated subdomain lane
     bb = ROOT / "normalized/bugbounty"

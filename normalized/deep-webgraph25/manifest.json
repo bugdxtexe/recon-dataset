@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-27T23:21:56+00:00",
+  "lane": "deep-webgraph25",
+  "raw_dir": "raw/deep-webgraph25",
+  "normalized_dir": "normalized/deep-webgraph25",
+  "raw_provenance": "raw/deep-webgraph25/provenance.jsonl",
+  "raw_probes": "raw/deep-webgraph25/probes.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-webgraph25/candidate_stats.json",
+      "bytes": 5097,
+      "sha256": "171506ed061193cb50913456006ea2cc697867694a20380e913944dfdfb3f56e"
+    },
+    {
+      "path": "normalized/deep-webgraph25/extract_stats.json",
+      "bytes": 2495,
+      "sha256": "08aed9c5ad641505eea6ac5a33d155f81c94e9b36722a1be8cdb4ad5291b877b"
+    },
+    {
+      "path": "normalized/deep-webgraph25/high_signal_candidates.csv.gz",
+      "bytes": 22266,
+      "sha256": "deec2f3d36c3d60b456e223080a58a08c6e6f641548f3b25c3a1fca56a7afd7b",
+      "rows": 2389
+    },
+    {
+      "path": "normalized/deep-webgraph25/in_scope_candidates.csv.gz",
+      "bytes": 17174,
+      "sha256": "84ca7d023b27c5e969daf3b545ec21d38f94854d5eb09d7a9a5999068ae47508",
+      "rows": 1356
+    },
+    {
+      "path": "normalized/deep-webgraph25/phase30_new_hostnames.txt.gz",
+      "bytes": 6430798,
+      "sha256": "e4db43517787d23d04e4145e3bc97a3f56e8551bbadd8889a85f902b905afa09",
+      "rows": 838147
+    },
+    {
+      "path": "normalized/deep-webgraph25/registry_candidates.csv.gz",
+      "bytes": 77329,
+      "sha256": "98da96ada46f273a89a0a9534ed8aee4598bac65aaafc40f5bb03a545f515c20",
+      "rows": 5303
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/deep-webgraph25/summary.json",
+    "bytes": 10756,
+    "sha256": "28c4a0d533dc13baec437ceef77d0fff5ca8231ddd54b058fa1436387e2f8103"
+  },
+  "report": "reports/deep-webgraph4.md",
+  "license": "Common Crawl host-level web graph under Common Crawl Terms of Use (limited licence); snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html. Candidate tables inherit registry upstream licences where matched."
+}

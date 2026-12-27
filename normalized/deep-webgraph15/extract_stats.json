@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-27T23:19:32.340606+00:00",
+  "prior_union_hostnames": 2723695592,
+  "prior_union_expected": 2723695592,
+  "prior_union_matches": true,
+  "prior_union_sources": [
+    "normalized/hostname_universe.tsv.gz",
+    "normalized/deep-hidden/ct_archive_new_hostnames.txt.gz",
+    "normalized/deep-cloudcerts/trickest_new_hostnames.txt.gz",
+    "normalized/deep-hostnames/phase5_new_hostnames.txt.gz",
+    "normalized/deep-webgraph/phase6_new_hostnames.txt.gz",
+    "normalized/deep-webgraph2/phase7_new_hostnames.txt.gz",
+    "normalized/deep-webgraph3/phase8_new_hostnames.txt.gz",
+    "normalized/deep-webgraph4/phase9_new_hostnames.txt.gz",
+    "normalized/deep-webgraph5/phase10_new_hostnames.txt.gz",
+    "normalized/deep-webgraph6/phase11_new_hostnames.txt.gz",
+    "normalized/deep-webgraph7/phase12_new_hostnames.txt.gz",
+    "normalized/deep-webgraph8/phase13_new_hostnames.txt.gz",
+    "normalized/deep-webgraph9/phase14_new_hostnames.txt.gz",
+    "normalized/deep-webgraph11/phase16_new_hostnames.txt.gz",
+    "normalized/deep-webgraph12/phase17_new_hostnames.txt.gz",
+    "normalized/deep-webgraph13/phase18_new_hostnames.txt.gz",
+    "normalized/deep-webgraph14/phase19_new_hostnames.txt.gz"
+  ],
+  "releases": [
+    {
+      "id": "cc-main-2026-aug-sep-oct",
+      "nodes_declared": 242809947,
+      "crawls": [],
+      "vertices_files": 0,
+      "vertex_lines": 242809947,
+      "invalid_or_skipped": 1,
+      "unique_valid_hostnames": 242809946,
+      "new_vs_prior": 12489848,
+      "seconds": 0
+    }
+  ],
+  "all_release_unique_hostnames": 242809946,
+  "phase15_new_hostnames": 47443050,
+  "running_total": 2736185440,
+  "note": "new = lowercased hostname not present in the phase-1..19 union. Values taken from go-loop diff (scripts/dig_webgraphs.py) and reconciled with raw provenance.",
+  "phase20_new_hostnames": 12489848
+}

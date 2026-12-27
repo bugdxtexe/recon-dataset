@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-27T23:19:32.631812+00:00",
+  "prior_union_hostnames": 2784656279,
+  "prior_union_expected": 2784656279,
+  "prior_union_matches": true,
+  "prior_union_sources": [
+    "normalized/hostname_universe.tsv.gz",
+    "normalized/deep-hidden/ct_archive_new_hostnames.txt.gz",
+    "normalized/deep-cloudcerts/trickest_new_hostnames.txt.gz",
+    "normalized/deep-hostnames/phase5_new_hostnames.txt.gz",
+    "normalized/deep-webgraph/phase6_new_hostnames.txt.gz",
+    "normalized/deep-webgraph2/phase7_new_hostnames.txt.gz",
+    "normalized/deep-webgraph3/phase8_new_hostnames.txt.gz",
+    "normalized/deep-webgraph4/phase9_new_hostnames.txt.gz",
+    "normalized/deep-webgraph5/phase10_new_hostnames.txt.gz",
+    "normalized/deep-webgraph6/phase11_new_hostnames.txt.gz",
+    "normalized/deep-webgraph7/phase12_new_hostnames.txt.gz",
+    "normalized/deep-webgraph8/phase13_new_hostnames.txt.gz",
+    "normalized/deep-webgraph9/phase14_new_hostnames.txt.gz",
+    "normalized/deep-webgraph11/phase16_new_hostnames.txt.gz",
+    "normalized/deep-webgraph12/phase17_new_hostnames.txt.gz",
+    "normalized/deep-webgraph13/phase18_new_hostnames.txt.gz",
+    "normalized/deep-webgraph14/phase19_new_hostnames.txt.gz",
+    "normalized/deep-webgraph15/phase20_new_hostnames.txt.gz",
+    "normalized/deep-webgraph16/phase21_new_hostnames.txt.gz",
+    "normalized/deep-webgraph17/phase22_new_hostnames.txt.gz",
+    "normalized/deep-webgraph18/phase23_new_hostnames.txt.gz",
+    "normalized/deep-webgraph19/phase24_new_hostnames.txt.gz"
+  ],
+  "releases": [
+    {
+      "id": "cc-main-2026-mar-apr-may",
+      "nodes_declared": 262351908,
+      "crawls": [],
+      "vertices_files": 0,
+      "vertex_lines": 262351908,
+      "invalid_or_skipped": 1,
+      "unique_valid_hostnames": 262351907,
+      "new_vs_prior": 25609216,
+      "seconds": 0
+    }
+  ],
+  "all_release_unique_hostnames": 262351907,
+  "phase15_new_hostnames": 47443050,
+  "running_total": 2810265495,
+  "note": "new = lowercased hostname not present in the phase-1..24 union. Values taken from go-loop diff (scripts/dig_webgraphs.py) and reconciled with raw provenance.",
+  "phase25_new_hostnames": 25609216
+}

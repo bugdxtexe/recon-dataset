@@ -1,0 +1,516 @@
+{
+  "generated_at_utc": "2026-12-27T23:21:59+00:00",
+  "lane": "deep-webgraph22",
+  "title": "Phase-27 deep web graphs: additional Common Crawl 2025 host-level web graph releases (host vertices)",
+  "source": {
+    "generated_at_utc": "2026-12-27T23:19:38+00:00",
+    "lane": "deep-webgraph22",
+    "releases": [
+      {
+        "id": "cc-main-2026-jan-feb-mar",
+        "nodes": 270241065,
+        "crawls": [
+          "CC-MAIN-2026-06",
+          "CC-MAIN-2026-10",
+          "CC-MAIN-2026-14"
+        ],
+        "vertices_files": 48
+      }
+    ],
+    "release_documentation": "https://data.commoncrawl.org/projects/hyperlinkgraph/<release>/index.html",
+    "license": "Common Crawl Terms of Use, last updated 2024-03-07 (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html)",
+    "note": "Older Common Crawl host-level web graph releases (2025), host vertices only (no edges/graph files).",
+    "raw_records": 50
+  },
+  "extract": {
+    "generated_at_utc": "2026-12-27T23:19:32.866349+00:00",
+    "prior_union_hostnames": 2822495230,
+    "prior_union_expected": 2822495230,
+    "prior_union_matches": true,
+    "prior_union_sources": [
+      "normalized/hostname_universe.tsv.gz",
+      "normalized/deep-hidden/ct_archive_new_hostnames.txt.gz",
+      "normalized/deep-cloudcerts/trickest_new_hostnames.txt.gz",
+      "normalized/deep-hostnames/phase5_new_hostnames.txt.gz",
+      "normalized/deep-webgraph/phase6_new_hostnames.txt.gz",
+      "normalized/deep-webgraph2/phase7_new_hostnames.txt.gz",
+      "normalized/deep-webgraph3/phase8_new_hostnames.txt.gz",
+      "normalized/deep-webgraph4/phase9_new_hostnames.txt.gz",
+      "normalized/deep-webgraph5/phase10_new_hostnames.txt.gz",
+      "normalized/deep-webgraph6/phase11_new_hostnames.txt.gz",
+      "normalized/deep-webgraph7/phase12_new_hostnames.txt.gz",
+      "normalized/deep-webgraph8/phase13_new_hostnames.txt.gz",
+      "normalized/deep-webgraph9/phase14_new_hostnames.txt.gz",
+      "normalized/deep-webgraph11/phase16_new_hostnames.txt.gz",
+      "normalized/deep-webgraph12/phase17_new_hostnames.txt.gz",
+      "normalized/deep-webgraph13/phase18_new_hostnames.txt.gz",
+      "normalized/deep-webgraph14/phase19_new_hostnames.txt.gz",
+      "normalized/deep-webgraph15/phase20_new_hostnames.txt.gz",
+      "normalized/deep-webgraph16/phase21_new_hostnames.txt.gz",
+      "normalized/deep-webgraph17/phase22_new_hostnames.txt.gz",
+      "normalized/deep-webgraph18/phase23_new_hostnames.txt.gz",
+      "normalized/deep-webgraph19/phase24_new_hostnames.txt.gz",
+      "normalized/deep-webgraph20/phase25_new_hostnames.txt.gz",
+      "normalized/deep-webgraph21/phase26_new_hostnames.txt.gz"
+    ],
+    "releases": [
+      {
+        "id": "cc-main-2026-jan-feb-mar",
+        "nodes_declared": 270241065,
+        "crawls": [],
+        "vertices_files": 0,
+        "vertex_lines": 270241065,
+        "invalid_or_skipped": 1,
+        "unique_valid_hostnames": 270241064,
+        "new_vs_prior": 14171260,
+        "seconds": 0
+      }
+    ],
+    "all_release_unique_hostnames": 270241064,
+    "phase15_new_hostnames": 47443050,
+    "running_total": 2836666490,
+    "note": "new = lowercased hostname not present in the phase-1..26 union. Values taken from go-loop diff (scripts/dig_webgraphs.py) and reconciled with raw provenance.",
+    "phase27_new_hostnames": 14171260
+  },
+  "candidates": {
+    "generated_at_utc": "2026-12-27T23:20:04+00:00",
+    "scanned_new_hostnames": 14171260,
+    "seconds": 2.5,
+    "counts": {
+      "in_scope": 47560,
+      "in_registry": 107991,
+      "in_scope_and_registry": 47525,
+      "high_signal": 43090,
+      "high_signal_and_registry": 320,
+      "high_signal_and_in_scope": 21,
+      "scanned_new_hostnames": 14171260
+    },
+    "registry_domains": 133062,
+    "top_scope_rules": [
+      [
+        "tumblr.com",
+        21873
+      ],
+      [
+        "wordpress.com",
+        11738
+      ],
+      [
+        "1688.com",
+        7804
+      ],
+      [
+        "booth.pm",
+        1602
+      ],
+      [
+        "etsy.com",
+        842
+      ],
+      [
+        "taobao.com",
+        746
+      ],
+      [
+        "alibaba.com",
+        726
+      ],
+      [
+        "fanbox.cc",
+        578
+      ],
+      [
+        "aliexpress.com",
+        209
+      ],
+      [
+        "wpengine.com",
+        187
+      ],
+      [
+        "quora.com",
+        177
+      ],
+      [
+        "slack.com",
+        154
+      ],
+      [
+        "artstation.com",
+        106
+      ],
+      [
+        "shutterfly.com",
+        89
+      ],
+      [
+        "tmall.com",
+        69
+      ],
+      [
+        "statuspage.io",
+        60
+      ],
+      [
+        "personio.de",
+        31
+      ],
+      [
+        "lemonsqueezy.com",
+        30
+      ],
+      [
+        "app.box.com",
+        22
+      ],
+      [
+        "t.me",
+        20
+      ],
+      [
+        "c21.com",
+        18
+      ],
+      [
+        "hotels.com",
+        18
+      ],
+      [
+        "larksuite.com",
+        16
+      ],
+      [
+        "hubspotemail.net",
+        15
+      ],
+      [
+        "backblazeb2.com",
+        14
+      ],
+      [
+        "amazon.com",
+        13
+      ],
+      [
+        "shopify.com",
+        13
+      ],
+      [
+        "app.personio.com",
+        10
+      ],
+      [
+        "github.com",
+        9
+      ],
+      [
+        "twitter.com",
+        9
+      ],
+      [
+        "wordpress.org",
+        9
+      ],
+      [
+        "cloveronline.com",
+        8
+      ],
+      [
+        "cloudflare.com",
+        7
+      ],
+      [
+        "state.gov",
+        7
+      ],
+      [
+        "yelp.com",
+        6
+      ],
+      [
+        "hubspotpagebuilder.com",
+        6
+      ],
+      [
+        "docsend.com",
+        5
+      ],
+      [
+        "unibas.ch",
+        5
+      ],
+      [
+        "dingtalk.com",
+        5
+      ],
+      [
+        "shop.com",
+        5
+      ]
+    ],
+    "top_in_scope_roots": [
+      [
+        "tumblr.com",
+        21873
+      ],
+      [
+        "wordpress.com",
+        11738
+      ],
+      [
+        "1688.com",
+        7804
+      ],
+      [
+        "booth.pm",
+        1602
+      ],
+      [
+        "etsy.com",
+        842
+      ],
+      [
+        "taobao.com",
+        746
+      ],
+      [
+        "alibaba.com",
+        726
+      ],
+      [
+        "fanbox.cc",
+        578
+      ],
+      [
+        "aliexpress.com",
+        209
+      ],
+      [
+        "wpengine.com",
+        187
+      ],
+      [
+        "quora.com",
+        177
+      ],
+      [
+        "slack.com",
+        154
+      ],
+      [
+        "artstation.com",
+        106
+      ],
+      [
+        "shutterfly.com",
+        89
+      ],
+      [
+        "tmall.com",
+        69
+      ],
+      [
+        "statuspage.io",
+        60
+      ],
+      [
+        "personio.de",
+        31
+      ],
+      [
+        "lemonsqueezy.com",
+        30
+      ],
+      [
+        "box.com",
+        23
+      ],
+      [
+        "t.me",
+        20
+      ],
+      [
+        "c21.com",
+        18
+      ],
+      [
+        "hotels.com",
+        18
+      ],
+      [
+        "larksuite.com",
+        16
+      ],
+      [
+        "hubspotemail.net",
+        15
+      ],
+      [
+        "backblazeb2.com",
+        14
+      ],
+      [
+        "amazon.com",
+        13
+      ],
+      [
+        "shopify.com",
+        13
+      ],
+      [
+        "personio.com",
+        10
+      ],
+      [
+        "github.com",
+        9
+      ],
+      [
+        "twitter.com",
+        9
+      ],
+      [
+        "wordpress.org",
+        9
+      ],
+      [
+        "cloveronline.com",
+        8
+      ],
+      [
+        "cloudflare.com",
+        7
+      ],
+      [
+        "state.gov",
+        7
+      ],
+      [
+        "yelp.com",
+        6
+      ],
+      [
+        "hubspotpagebuilder.com",
+        6
+      ],
+      [
+        "docsend.com",
+        5
+      ],
+      [
+        "unibas.ch",
+        5
+      ],
+      [
+        "dingtalk.com",
+        5
+      ],
+      [
+        "shop.com",
+        5
+      ],
+      [
+        "nflxso.net",
+        5
+      ],
+      [
+        "cardpointe.com",
+        4
+      ],
+      [
+        "hilton.com",
+        4
+      ],
+      [
+        "x.com",
+        4
+      ],
+      [
+        "spotify.com",
+        4
+      ],
+      [
+        "myklpages.com",
+        4
+      ],
+      [
+        "booking.com",
+        4
+      ],
+      [
+        "hubspotpagebuilder.eu",
+        3
+      ],
+      [
+        "vhx.tv",
+        3
+      ],
+      [
+        "prowly.com",
+        3
+      ]
+    ],
+    "files": {
+      "in_scope": {
+        "path": "normalized/deep-webgraph22/in_scope_candidates.csv.gz",
+        "bytes": 535216,
+        "rows": 47560
+      },
+      "registry": {
+        "path": "normalized/deep-webgraph22/registry_candidates.csv.gz",
+        "bytes": 1472997,
+        "rows": 107991
+      },
+      "high_signal": {
+        "path": "normalized/deep-webgraph22/high_signal_candidates.csv.gz",
+        "bytes": 313211,
+        "rows": 43090
+      }
+    },
+    "definitions": {
+      "in_scope": "same 2026-12-21 scope snapshot rules via collect_deep_hidden.load_scope(); exact string suffix/wildcard matching; candidates only, not authorization.",
+      "in_registry": "registrable domain (PSL) in normalized/deep-web/program_registry_domain_union.csv.gz.",
+      "high_signal": "non-wildcard valid hostname whose first label is an INTERESTING_LABEL and not a default cpanel/mail label."
+    }
+  },
+  "probes": {
+    "records": 0,
+    "by_verdict": {}
+  },
+  "files": [
+    {
+      "path": "normalized/deep-webgraph22/candidate_stats.json",
+      "bytes": 5204,
+      "sha256": "7917778c0e591ab8158a82e2997971fbcb89451bc4ef8086b30da2ce34439537"
+    },
+    {
+      "path": "normalized/deep-webgraph22/extract_stats.json",
+      "bytes": 2310,
+      "sha256": "fa533e0acc9b19b352096b864dc714c04327e122746e80a7909eae80a8f679d1"
+    },
+    {
+      "path": "normalized/deep-webgraph22/high_signal_candidates.csv.gz",
+      "bytes": 313211,
+      "sha256": "387d1b4d979b6f5a324ebd92358035b606bf761f3aa871ef55bc748420096f1b",
+      "rows": 43090
+    },
+    {
+      "path": "normalized/deep-webgraph22/in_scope_candidates.csv.gz",
+      "bytes": 535216,
+      "sha256": "d07357f3ff0b9d634e95419d4878910c69db248e4bf8fa5702377ce35918e606",
+      "rows": 47560
+    },
+    {
+      "path": "normalized/deep-webgraph22/phase27_new_hostnames.txt.gz",
+      "bytes": 108414517,
+      "sha256": "9de05262efc9481239b06fe8913a040f21541dc901d4dc2e38e3ded9049f47a8",
+      "rows": 14171260
+    },
+    {
+      "path": "normalized/deep-webgraph22/registry_candidates.csv.gz",
+      "bytes": 1472997,
+      "sha256": "99097f825b9b4550c36240bf6fec685f08aa32e84ee1d8bf250b7c261439bbab",
+      "rows": 107991
+    }
+  ]
+}

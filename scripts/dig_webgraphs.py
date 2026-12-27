@@ -43,20 +43,36 @@ PRIOR_FILES = [
     ('normalized/deep-webgraph8/phase13_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph9/phase14_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph10/phase15_new_hostnames.txt.gz', False),
-    ('/Users/bugdotexe/Desktop/phase16-cc-main-2023-mar-may-oct/cc-main-2023-mar-may-oct_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph11/phase16_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph12/phase17_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph13/phase18_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph14/phase19_new_hostnames.txt.gz', False),
 ]
-PRIOR_COUNT = 2202802517
+PRIOR_COUNT = 2723695592
 
 # Queue ordered by expected new-hostname yield: non-adjacent crawls first, then older years.
 QUEUE = [
-    {'id': 'cc-main-2024-feb-apr-may', 'nodes': 336594926, 'crawls': ['CC-MAIN-2024-10', 'CC-MAIN-2024-18', 'CC-MAIN-2024-22']},
-    {'id': 'cc-main-2024-apr-may-jun', 'nodes': 371683498, 'crawls': ['CC-MAIN-2024-18', 'CC-MAIN-2024-22', 'CC-MAIN-2024-26']},
-    {'id': 'cc-main-2024-nov-feb-apr', 'nodes': 335267082, 'crawls': ['CC-MAIN-2023-50', 'CC-MAIN-2024-10', 'CC-MAIN-2024-18']},
-    {'id': 'cc-main-2023-24-sep-nov-feb', 'nodes': 348360632, 'crawls': ['CC-MAIN-2023-40', 'CC-MAIN-2023-50', 'CC-MAIN-2024-10']},
-    {'id': 'cc-main-2023-mar-may-oct', 'nodes': 378733557, 'crawls': ['CC-MAIN-2023-14', 'CC-MAIN-2023-23', 'CC-MAIN-2023-40']},
-    {'id': 'cc-main-2023-may-sep-nov', 'nodes': 319124148, 'crawls': ['CC-MAIN-2023-23', 'CC-MAIN-2023-40', 'CC-MAIN-2023-50']},
-    {'id': 'cc-main-2022-23-sep-nov-jan', 'nodes': 324703686, 'crawls': ['CC-MAIN-2023-06', 'CC-MAIN-2022-49', 'CC-MAIN-2022-40']},
-    {'id': 'cc-main-2022-may-jun-aug', 'nodes': 449151318, 'crawls': ['CC-MAIN-2022-33', 'CC-MAIN-2022-27', 'CC-MAIN-2022-21']},
+    # 2026 releases (most recent, likely highest yield)
+    {'id': 'cc-main-2026-oct-nov-dec', 'nodes': 0, 'crawls': ['CC-MAIN-2026-43', 'CC-MAIN-2026-47', 'CC-MAIN-2026-51']},
+    {'id': 'cc-main-2026-aug-sep-oct', 'nodes': 0, 'crawls': ['CC-MAIN-2026-35', 'CC-MAIN-2026-39', 'CC-MAIN-2026-43']},
+    {'id': 'cc-main-2026-jul-aug-sep', 'nodes': 0, 'crawls': ['CC-MAIN-2026-31', 'CC-MAIN-2026-35', 'CC-MAIN-2026-39']},
+    {'id': 'cc-main-2026-jun-jul-aug', 'nodes': 0, 'crawls': ['CC-MAIN-2026-27', 'CC-MAIN-2026-31', 'CC-MAIN-2026-35']},
+    {'id': 'cc-main-2026-may-jun-jul', 'nodes': 0, 'crawls': ['CC-MAIN-2026-21', 'CC-MAIN-2026-27', 'CC-MAIN-2026-31']},
+    {'id': 'cc-main-2026-apr-may-jun', 'nodes': 0, 'crawls': ['CC-MAIN-2026-18', 'CC-MAIN-2026-21', 'CC-MAIN-2026-27']},
+    {'id': 'cc-main-2026-mar-apr-may', 'nodes': 0, 'crawls': ['CC-MAIN-2026-14', 'CC-MAIN-2026-18', 'CC-MAIN-2026-21']},
+    {'id': 'cc-main-2026-feb-mar-apr', 'nodes': 0, 'crawls': ['CC-MAIN-2026-10', 'CC-MAIN-2026-14', 'CC-MAIN-2026-18']},
+    {'id': 'cc-main-2026-jan-feb-mar', 'nodes': 0, 'crawls': ['CC-MAIN-2026-06', 'CC-MAIN-2026-10', 'CC-MAIN-2026-14']},
+    # 2025-26 crossover
+    {'id': 'cc-main-2025-26-dec-jan-feb', 'nodes': 0, 'crawls': ['CC-MAIN-2025-51', 'CC-MAIN-2026-06', 'CC-MAIN-2026-10']},
+    {'id': 'cc-main-2025-26-nov-dec-jan', 'nodes': 0, 'crawls': ['CC-MAIN-2025-47', 'CC-MAIN-2025-51', 'CC-MAIN-2026-06']},
+    # 2025 remaining
+    {'id': 'cc-main-2025-oct-nov-dec', 'nodes': 0, 'crawls': ['CC-MAIN-2025-43', 'CC-MAIN-2025-47', 'CC-MAIN-2025-51']},
+    {'id': 'cc-main-2025-sep-oct-nov', 'nodes': 0, 'crawls': ['CC-MAIN-2025-39', 'CC-MAIN-2025-43', 'CC-MAIN-2025-47']},
+    {'id': 'cc-main-2025-feb-mar-apr', 'nodes': 0, 'crawls': ['CC-MAIN-2025-10', 'CC-MAIN-2025-14', 'CC-MAIN-2025-18']},
+    {'id': 'cc-main-2025-jan-feb-mar', 'nodes': 0, 'crawls': ['CC-MAIN-2025-06', 'CC-MAIN-2025-10', 'CC-MAIN-2025-14']},
+    # 2024 remaining
+    {'id': 'cc-main-2024-sep-oct-nov', 'nodes': 0, 'crawls': ['CC-MAIN-2024-38', 'CC-MAIN-2024-42', 'CC-MAIN-2024-46']},
+    {'id': 'cc-main-2024-jul-aug-sep', 'nodes': 0, 'crawls': ['CC-MAIN-2024-30', 'CC-MAIN-2024-33', 'CC-MAIN-2024-38']},
 ]
 
 

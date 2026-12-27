@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-27T11:00:05+00:00",
+  "lane": "deep-webgraph12",
+  "raw_dir": "raw/deep-webgraph12",
+  "normalized_dir": "normalized/deep-webgraph12",
+  "raw_provenance": "raw/deep-webgraph12/provenance.jsonl",
+  "raw_probes": "raw/deep-webgraph12/probes.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-webgraph12/candidate_stats.json",
+      "bytes": 5335,
+      "sha256": "bd53f031618f124059cd42c64508f6f9da30198a8caf3a011d4ee68eaff34f8f"
+    },
+    {
+      "path": "normalized/deep-webgraph12/extract_stats.json",
+      "bytes": 1771,
+      "sha256": "efe4a4b64aca3eebdd9e6bd8ca61f008e1441d72dff4a29383b1c7a007ee0562"
+    },
+    {
+      "path": "normalized/deep-webgraph12/high_signal_candidates.csv.gz",
+      "bytes": 1357128,
+      "sha256": "dde35ffd553b293361729fe904763368b1fedc618c99d4dd4b97596cf9502349",
+      "rows": 172100
+    },
+    {
+      "path": "normalized/deep-webgraph12/in_scope_candidates.csv.gz",
+      "bytes": 3613331,
+      "sha256": "f8baf674bf163ed685b98b497e14a6780491e2e34285efc906b2f8bf7b3ee191",
+      "rows": 330453
+    },
+    {
+      "path": "normalized/deep-webgraph12/phase17_new_hostnames.txt.gz",
+      "bytes": 488065190,
+      "sha256": "714019780c2bacdbf046175aadc8a07a1f63c4fd53f9f730f8a2496cb2814a3b",
+      "rows": 69457208
+    },
+    {
+      "path": "normalized/deep-webgraph12/registry_candidates.csv.gz",
+      "bytes": 9596971,
+      "sha256": "a3217da6b4f95691fdf7c808eeca34d58afd3625202f59f9d5dd3c88f6adc622",
+      "rows": 749747
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/deep-webgraph12/summary.json",
+    "bytes": 10271,
+    "sha256": "546409e64e63e8a6eb4babb94d2275e3ed44ee24b02bb8cf4a963b98ce5ead53"
+  },
+  "report": "reports/deep-webgraph4.md",
+  "license": "Common Crawl host-level web graph under Common Crawl Terms of Use (limited licence); snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html. Candidate tables inherit registry upstream licences where matched."
+}

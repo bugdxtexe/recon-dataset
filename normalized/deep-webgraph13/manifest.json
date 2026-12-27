@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-27T11:00:49+00:00",
+  "lane": "deep-webgraph13",
+  "raw_dir": "raw/deep-webgraph13",
+  "normalized_dir": "normalized/deep-webgraph13",
+  "raw_provenance": "raw/deep-webgraph13/provenance.jsonl",
+  "raw_probes": "raw/deep-webgraph13/probes.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-webgraph13/candidate_stats.json",
+      "bytes": 5324,
+      "sha256": "4798ba8e97f14a6ef0bf138e515a38fb374fed748ab9553b8e926d9d07513e06"
+    },
+    {
+      "path": "normalized/deep-webgraph13/extract_stats.json",
+      "bytes": 1835,
+      "sha256": "32704b030b1c03f91d23ddf5d8cbad8876bcafe5636fa54924ed846e6385784f"
+    },
+    {
+      "path": "normalized/deep-webgraph13/high_signal_candidates.csv.gz",
+      "bytes": 4226313,
+      "sha256": "7bde28d64cce1944fa2719feeaad45492a47e7f9140ce87cc8ebe9b8d74fa550",
+      "rows": 582918
+    },
+    {
+      "path": "normalized/deep-webgraph13/in_scope_candidates.csv.gz",
+      "bytes": 11789872,
+      "sha256": "5ba6fd7714d7d07109861273417435d30804f82d8ec16bca76b77c9fc6a6b826",
+      "rows": 1152362
+    },
+    {
+      "path": "normalized/deep-webgraph13/phase18_new_hostnames.txt.gz",
+      "bytes": 1264700871,
+      "sha256": "3322b4f98be755d0aa1e1749477e8505ac7b5c5d62954eb1997deb19c79f292e",
+      "rows": 166879710
+    },
+    {
+      "path": "normalized/deep-webgraph13/registry_candidates.csv.gz",
+      "bytes": 30785561,
+      "sha256": "5c85e672cdf71d9036e224aa4cb9d0ddecd247107c595ca9041f0eb3bcc27e26",
+      "rows": 2662996
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/deep-webgraph13/summary.json",
+    "bytes": 10330,
+    "sha256": "4af69c0ce89056a31036998ff4037d5bba9f9d22e07d8374d6fe92db340a26c2"
+  },
+  "report": "reports/deep-webgraph4.md",
+  "license": "Common Crawl host-level web graph under Common Crawl Terms of Use (limited licence); snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html. Candidate tables inherit registry upstream licences where matched."
+}

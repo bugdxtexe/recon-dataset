@@ -4,17 +4,17 @@
   "description": "Verified target-agnostic collection of free/public reconnaissance datasets",
   "workspace": "/Users/bugdotexe/Desktop/recon-dataset",
   "phase": 2,
-  "generated_at_utc": "2026-12-26T23:32:37+00:00",
+  "generated_at_utc": "2026-12-27T11:31:15+00:00",
   "collection_window_utc": {
     "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
     "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
     "last_dataset_build_utc": "2026-12-25T17:56:00+00:00"
   },
   "totals": {
-    "tracked_files_excluding_sha256sums": 7525,
-    "raw_bytes": 52415313800,
-    "normalized_bytes": 21690151892,
-    "total_bytes": 74109629276
+    "tracked_files_excluding_sha256sums": 7624,
+    "raw_bytes": 64130598382,
+    "normalized_bytes": 26942806671,
+    "total_bytes": 91077736533
   },
   "verification": {
     "script": "scripts/verify_pack.py",
@@ -1168,6 +1168,142 @@
       }
     },
     {
+      "id": "deep-webgraph11",
+      "title": "Phase-16 deep web graphs: Common Crawl 2023 host-level web graph cc-main-2023-mar-may-oct — 378.7M host vertices, 147.60M new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2023-mar-may-oct/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2023-mar-may-oct); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph11.md",
+      "raw_dir": "raw/deep-webgraph11",
+      "normalized_dir": "normalized/deep-webgraph11",
+      "counts": {
+        "prior_union_hostnames": 2055199410,
+        "release": "cc-main-2023-mar-may-oct",
+        "release_nodes_declared": 378733557,
+        "vertex_lines": 378733557,
+        "invalid_or_skipped": 1,
+        "unique_valid_hostnames": 378733556,
+        "new_vs_prior": 147603107,
+        "phase16_new_hostnames": 147603107,
+        "running_total_unique_hostnames": 2202802517,
+        "candidate_in_scope": 2211353,
+        "candidate_in_registry": 3306879,
+        "candidate_high_signal": 782476,
+        "candidate_in_scope_and_registry": 2210908,
+        "candidate_high_signal_and_registry": 4783,
+        "candidate_high_signal_and_in_scope": 371,
+        "normalized_artifacts": 6,
+        "probes": 0
+      }
+    },
+    {
+      "id": "deep-webgraph12",
+      "title": "Phase-17 deep web graphs: Common Crawl 2023 host-level web graph cc-main-2023-24-sep-nov-feb — 348.4M host vertices, 69.46M new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2023-24-sep-nov-feb/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2023-24-sep-nov-feb); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph12.md",
+      "raw_dir": "raw/deep-webgraph12",
+      "normalized_dir": "normalized/deep-webgraph12",
+      "counts": {
+        "prior_union_hostnames": 2202802517,
+        "release": "cc-main-2023-24-sep-nov-feb",
+        "release_nodes_declared": 348360632,
+        "vertex_lines": 348360632,
+        "invalid_or_skipped": 1,
+        "unique_valid_hostnames": 348360631,
+        "new_vs_prior": 69457208,
+        "phase17_new_hostnames": 69457208,
+        "running_total_unique_hostnames": 2272259725,
+        "candidate_in_scope": 330453,
+        "candidate_in_registry": 749747,
+        "candidate_high_signal": 172100,
+        "candidate_in_scope_and_registry": 329240,
+        "candidate_high_signal_and_registry": 2327,
+        "candidate_high_signal_and_in_scope": 156,
+        "normalized_artifacts": 6,
+        "probes": 0
+      }
+    },
+    {
+      "id": "deep-webgraph13",
+      "title": "Phase-18 deep web graphs: Common Crawl 2022 host-level web graph cc-main-2022-23-sep-nov-jan — 324.7M host vertices, 166.88M new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2022-23-sep-nov-jan/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2022-23-sep-nov-jan); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph13.md",
+      "raw_dir": "raw/deep-webgraph13",
+      "normalized_dir": "normalized/deep-webgraph13",
+      "counts": {
+        "prior_union_hostnames": 2272259725,
+        "release": "cc-main-2022-23-sep-nov-jan",
+        "release_nodes_declared": 324703686,
+        "vertex_lines": 324703686,
+        "invalid_or_skipped": 2,
+        "unique_valid_hostnames": 324703684,
+        "new_vs_prior": 166879710,
+        "phase18_new_hostnames": 166879710,
+        "running_total_unique_hostnames": 2439139435,
+        "candidate_in_scope": 1152362,
+        "candidate_in_registry": 2662996,
+        "candidate_high_signal": 582918,
+        "candidate_in_scope_and_registry": 1151769,
+        "candidate_high_signal_and_registry": 8429,
+        "candidate_high_signal_and_in_scope": 543,
+        "normalized_artifacts": 6,
+        "probes": 0
+      }
+    },
+    {
+      "id": "deep-webgraph14",
+      "title": "Phase-19 deep web graphs: Common Crawl 2022 host-level web graph cc-main-2022-may-jun-aug — 449.2M host vertices, 284.56M new hostnames and candidate tables",
+      "category": "hostnames-webgraph-candidates",
+      "source_urls": [
+        "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2022-may-jun-aug/index.html",
+        "https://commoncrawl.org/web-graphs",
+        "https://commoncrawl.org/terms-of-use"
+      ],
+      "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2022-may-jun-aug); no accounts or API keys",
+      "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+      "report": "reports/deep-webgraph14.md",
+      "raw_dir": "raw/deep-webgraph14",
+      "normalized_dir": "normalized/deep-webgraph14",
+      "counts": {
+        "prior_union_hostnames": 2439139435,
+        "release": "cc-main-2022-may-jun-aug",
+        "release_nodes_declared": 449151318,
+        "vertex_lines": 449151318,
+        "invalid_or_skipped": 1,
+        "unique_valid_hostnames": 449151317,
+        "new_vs_prior": 284556157,
+        "phase19_new_hostnames": 284556157,
+        "running_total_unique_hostnames": 2723695592,
+        "candidate_in_scope": 900465,
+        "candidate_in_registry": 2811121,
+        "candidate_high_signal": 606465,
+        "candidate_in_scope_and_registry": 899879,
+        "candidate_high_signal_and_registry": 17395,
+        "candidate_high_signal_and_in_scope": 1129,
+        "normalized_artifacts": 6,
+        "probes": 0
+      }
+    },
+    {
       "id": "bugbounty",
       "title": "Bug-bounty subdomains — consolidated in-scope candidates (10,446,603), registry candidates (44,394,248) and high-signal shortlists from hostname phases 1,3,4,5,6",
       "category": "bugbounty-subdomains",
@@ -1405,6 +1541,10 @@
       "reports/deep-webgraph8.md",
       "reports/deep-webgraph9.md",
       "reports/deep-webgraph10.md",
+      "reports/deep-webgraph11.md",
+      "reports/deep-webgraph12.md",
+      "reports/deep-webgraph13.md",
+      "reports/deep-webgraph14.md",
       "reports/bugbounty-subdomains.md",
       "reports/bugbounty-probe.md",
       "reports/targets-paypal-epicgames.md",

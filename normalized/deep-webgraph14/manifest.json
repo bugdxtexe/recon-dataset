@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-27T11:01:59+00:00",
+  "lane": "deep-webgraph14",
+  "raw_dir": "raw/deep-webgraph14",
+  "normalized_dir": "normalized/deep-webgraph14",
+  "raw_provenance": "raw/deep-webgraph14/provenance.jsonl",
+  "raw_probes": "raw/deep-webgraph14/probes.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-webgraph14/candidate_stats.json",
+      "bytes": 5325,
+      "sha256": "9ec9440f79ec99b2623f3c16a0f74f220aec28391cf947d19c71b8ddcb34b965"
+    },
+    {
+      "path": "normalized/deep-webgraph14/extract_stats.json",
+      "bytes": 1895,
+      "sha256": "2090b1e118697c57c865c59eeb075a8af2ab29bf6b49e16eae0a80fe05b4714a"
+    },
+    {
+      "path": "normalized/deep-webgraph14/high_signal_candidates.csv.gz",
+      "bytes": 4441919,
+      "sha256": "67a7abc6c94ed91c1f78ffc4e0fbbf7d7a8512f610dd55324239222d92c239b1",
+      "rows": 606465
+    },
+    {
+      "path": "normalized/deep-webgraph14/in_scope_candidates.csv.gz",
+      "bytes": 9146896,
+      "sha256": "09841e11f3972a275abf92b3dce6d53c2c1e777f32d7f7c2f5e0d22babcbdef3",
+      "rows": 900465
+    },
+    {
+      "path": "normalized/deep-webgraph14/phase19_new_hostnames.txt.gz",
+      "bytes": 2123571165,
+      "sha256": "86431979a2b7ebe92368b3ed8735529551232c54b65bf32642e1ac7b009835ed",
+      "rows": 284556157
+    },
+    {
+      "path": "normalized/deep-webgraph14/registry_candidates.csv.gz",
+      "bytes": 33451184,
+      "sha256": "c5aa77569de5b1a506b725fa6be8ef17eadb3c6504a45be75b8f18fd6202d4bd",
+      "rows": 2811121
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/deep-webgraph14/summary.json",
+    "bytes": 10388,
+    "sha256": "d94a57e22221a6a23165b16feb2fe6ad22228f66f0bb0cbd576dba4f48138888"
+  },
+  "report": "reports/deep-webgraph4.md",
+  "license": "Common Crawl host-level web graph under Common Crawl Terms of Use (limited licence); snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html. Candidate tables inherit registry upstream licences where matched."
+}

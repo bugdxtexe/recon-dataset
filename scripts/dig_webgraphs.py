@@ -43,8 +43,9 @@ PRIOR_FILES = [
     ('normalized/deep-webgraph8/phase13_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph9/phase14_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph10/phase15_new_hostnames.txt.gz', False),
+    ('/Users/bugdotexe/Desktop/phase16-cc-main-2023-mar-may-oct/cc-main-2023-mar-may-oct_new_hostnames.txt.gz', False),
 ]
-PRIOR_COUNT = 2055199410
+PRIOR_COUNT = 2202802517
 
 # Queue ordered by expected new-hostname yield: non-adjacent crawls first, then older years.
 QUEUE = [
@@ -90,7 +91,7 @@ def build_prior() -> int:
         prior.unlink()
     parts = []
     for rel, first in PRIOR_FILES:
-        p = PACK / rel
+        p = Path(rel) if rel.startswith('/') else PACK / rel
         if not p.exists():
             raise SystemExit(f'missing prior file {p}')
         parts.append(f"gzip -cd '{p}' | tail -n +2 | cut -f1" if first else f"gzip -cd '{p}'")

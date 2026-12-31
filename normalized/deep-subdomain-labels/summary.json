@@ -1,0 +1,105 @@
+{
+  "generated_at_utc": "2026-12-31T18:30:31+00:00",
+  "lane": "deep-subdomain-labels",
+  "title": "Subdomain label statistics from scanner.ducks.party (nyuuzyou/subdomains, 2024-09, CC0)",
+  "source_url": "https://huggingface.co/datasets/nyuuzyou/subdomains/resolve/main/subdomains_2024_09.csv",
+  "raw_records": 1,
+  "labels_total": 19191870,
+  "new_vs_pack": 18729755,
+  "total_count": 170792927,
+  "existing_pack_labels": 3322017,
+  "top_labels": [
+    [
+      "www",
+      53038490
+    ],
+    [
+      "mail",
+      4565596
+    ],
+    [
+      "webmail",
+      3547033
+    ],
+    [
+      "cpanel",
+      3498381
+    ],
+    [
+      "cpcalendars",
+      2918739
+    ],
+    [
+      "cpcontacts",
+      2886828
+    ],
+    [
+      "webdisk",
+      2862528
+    ],
+    [
+      "autodiscover",
+      2681396
+    ],
+    [
+      "ww38",
+      1057828
+    ],
+    [
+      "lawfilter",
+      988529
+    ],
+    [
+      "ww25",
+      950930
+    ],
+    [
+      "m",
+      642573
+    ],
+    [
+      "pay",
+      578934
+    ],
+    [
+      "smtp",
+      518884
+    ],
+    [
+      "api",
+      497327
+    ],
+    [
+      "ftp",
+      491131
+    ],
+    [
+      "ww12",
+      478295
+    ],
+    [
+      "app",
+      458559
+    ],
+    [
+      "pop",
+      452091
+    ],
+    [
+      "en",
+      447963
+    ]
+  ],
+  "files": [
+    {
+      "path": "normalized/deep-subdomain-labels/new_labels_vs_pack.txt.gz",
+      "bytes": 113743768,
+      "sha256": "e4dbae44bfea43e0d47e64ba2e9ab3bf0739eb23abb56c3b78cd626d5425b3e2"
+    },
+    {
+      "path": "normalized/deep-subdomain-labels/subdomain_labels_2024_09.csv.gz",
+      "bytes": 167705299,
+      "sha256": "7b28a207ba12c556753da96ce7ab1856b1c8829c5c1547f87946d65365a0f870"
+    }
+  ]
+}

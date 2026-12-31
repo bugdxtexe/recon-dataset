@@ -4,17 +4,17 @@
   "description": "Verified target-agnostic collection of free/public reconnaissance datasets",
   "workspace": "/Users/bugdotexe/Desktop/recon-dataset",
   "phase": 2,
-  "generated_at_utc": "2026-12-31T00:36:28+00:00",
+  "generated_at_utc": "2026-12-31T11:51:45+00:00",
   "collection_window_utc": {
     "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
     "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
     "last_dataset_build_utc": "2026-12-25T17:56:00+00:00"
   },
   "totals": {
-    "tracked_files_excluding_sha256sums": 8500,
-    "raw_bytes": 91363175705,
-    "normalized_bytes": 28621194153,
-    "total_bytes": 119989701143
+    "tracked_files_excluding_sha256sums": 8502,
+    "raw_bytes": 91363326273,
+    "normalized_bytes": 28621232097,
+    "total_bytes": 119989891915
   },
   "verification": {
     "script": "scripts/verify_pack.py",
@@ -625,7 +625,7 @@
       "raw_dir": "raw/deep-bounty",
       "normalized_dir": "normalized/deep-bounty",
       "counts": {
-        "raw_records": 11,
+        "raw_records": 12,
         "hackerone_reports_rows": 15316,
         "hackerone_reports_programs": 430,
         "hackerone_reports_new_vs_pack": 5520,
@@ -638,7 +638,9 @@
         "scope_wildcards_new_vs_pack": 36,
         "diodb_programs": 2433,
         "diodb_offers_bounty_yes": 437,
-        "normalized_artifacts": 4
+        "pd_programs": 805,
+        "pd_domains": 4113,
+        "normalized_artifacts": 5
       }
     },
     {

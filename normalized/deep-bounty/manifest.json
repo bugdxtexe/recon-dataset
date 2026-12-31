@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T00:12:31+00:00",
+  "generated_at_utc": "2026-12-31T11:42:26+00:00",
   "lane": "deep-bounty",
   "raw_dir": "raw/deep-bounty",
   "normalized_dir": "normalized/deep-bounty",
@@ -8,22 +8,27 @@
     {
       "path": "normalized/deep-bounty/bounty_targets_domains_new.txt.gz",
       "bytes": 4907,
-      "sha256": "911ff097fe398069f0c16d6d001a0f3fca1056c2fb1875e9e53e226845cd8df4"
+      "sha256": "85425fa220963326f7bdf9e62a363ebbd2e1ebfc21e65f5f2f7bb7dbd43bbc16"
     },
     {
       "path": "normalized/deep-bounty/bounty_targets_programs.csv.gz",
       "bytes": 22766,
-      "sha256": "d543a204e271fbaaa7c5646de92d1409092cb94a00b53777ed8617b886a0c9dd"
+      "sha256": "54ee9db7f48d24c683203631f4bc98ad379e251e76052a236bd7ffcba9fec669"
     },
     {
       "path": "normalized/deep-bounty/bounty_targets_wildcards_new.txt.gz",
       "bytes": 316,
-      "sha256": "39f571d3e912ff84f297db5bc97d330bc28fdb790be25277baaacabc45ecc469"
+      "sha256": "394c2fce061e0a06d42a0d80e1f4e768aa211df25f75a1aea93991b0767f6820"
     },
     {
       "path": "normalized/deep-bounty/hackerone_reports.csv.gz",
       "bytes": 598427,
-      "sha256": "242c3737eb33b3019aedc561447ea177a8feceeb9d30a6e877be8781f9ed2643"
+      "sha256": "9728f4baff1615cc16f1fe78bbeafd18df0ef4d17efeaa82cc0fac7fbec92240"
+    },
+    {
+      "path": "normalized/deep-bounty/pd_programs.csv.gz",
+      "bytes": 37497,
+      "sha256": "0cce4c9aebb4585ab762eebfdb1f91fc9b598657a1a4efa79d2980091ff7bcc3"
     }
   ]
 }

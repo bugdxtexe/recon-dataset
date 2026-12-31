@@ -508,6 +508,8 @@ def main() -> int:
                 "scope_wildcards_new_vs_pack": dbounty["scope_snapshot"]["wildcards_new_vs_pack"],
                 "diodb_programs": dbounty["diodb"]["programs"],
                 "diodb_offers_bounty_yes": dbounty["diodb"]["offers_bounty_yes"],
+                "pd_programs": dbounty["pd_programs"]["programs"],
+                "pd_domains": dbounty["pd_programs"]["domains"],
                 "normalized_artifacts": len(dbountym["normalized_files"]),
             },
         },

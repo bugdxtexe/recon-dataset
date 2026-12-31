@@ -22,6 +22,7 @@ SOURCES = {
     "bounty_targets_bugcrowd_data.json": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/bugcrowd_data.json",
     "bounty_targets_intigriti_data.json": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/intigriti_data.json",
     "bounty_targets_yeswehack_data.json": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/yeswehack_data.json",
+    "pd_public_bugbounty_programs.json": "https://raw.githubusercontent.com/projectdiscovery/public-bugbounty-programs/main/dist/data.json",
 }
 
 def utcnow() -> str:
@@ -124,7 +125,18 @@ def main() -> int:
         w.writeheader(); w.writerows(programs)
     print(f"scope programs: {len(programs)} rows, new vs pack: {new_programs}; domains new: {len(new_domains-old_domains)}, wildcards new: {len(new_wildcards-old_wildcards)}", flush=True)
 
-    # 3. diodb summary (already in extras, but keep stats in lane summary for convenience)
+    # 3. ProjectDiscovery public-bugbounty-programs metadata
+    pd = json.loads((RAW / "pd_public_bugbounty_programs.json").read_text())
+    pd_progs = pd.get("programs", []) if isinstance(pd, dict) else []
+    pd_rows = []
+    for p in pd_progs:
+        doms = p.get("domains") or []
+        pd_rows.append({"name": p.get("name", ""), "url": p.get("url", ""), "bounty": p.get("bounty", ""), "swag": p.get("swag", ""), "domains_count": len(doms), "domains": ";".join(str(x) for x in doms)})
+    with gzip.open(OUT / "pd_programs.csv.gz", "wt", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["name", "url", "bounty", "swag", "domains_count", "domains"], lineterminator="\n"); w.writeheader(); w.writerows(pd_rows)
+    print(f"pd programs: {len(pd_rows)}", flush=True)
+
+    # 4. diodb summary (already in extras, but keep stats in lane summary for convenience)
     diodb = json.loads((RAW / "diodb_program_list.json").read_text())
     # manifest
     files = []
@@ -146,6 +158,7 @@ def main() -> int:
         "hackerone_reports": {"rows": len(out_rows), "programs": len(set(r["program"] for r in out_rows)), "new_vs_pack": new_reports, "total_bounty_usd": round(sum(float(r["bounty"] or 0) for r in out_rows), 2)},
         "scope_snapshot": {"programs": len(programs), "new_programs_vs_pack": new_programs, "domains_total": len(new_domains), "domains_new_vs_pack": len(new_domains - old_domains), "wildcards_total": len(new_wildcards), "wildcards_new_vs_pack": len(new_wildcards - old_wildcards)},
         "diodb": {"programs": len(diodb), "offers_bounty_yes": sum(1 for x in diodb if x.get("offers_bounty") == "yes")},
+        "pd_programs": {"programs": len(pd_rows), "domains": sum(x["domains_count"] for x in pd_rows), "bounty_programs": sum(1 for x in pd_rows if x["bounty"] is True)},
         "files": files,
     }
     write_json(OUT / "summary.json", summary)

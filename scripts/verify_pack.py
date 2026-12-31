@@ -243,7 +243,7 @@ def main() -> int:
     db_raw = ROOT / "raw/deep-bounty"
     dbm = json.loads((ROOT / "normalized/deep-bounty/manifest.json").read_text())
     db_prov = [json.loads(x) for x in (db_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
-    ok(len(db_prov) == 11, "deep-bounty raw provenance (11)")
+    ok(len(db_prov) == 12, "deep-bounty raw provenance (12)")
     db_payload = 0
     for r in db_prov:
         p = db_raw / r["path"]
@@ -252,8 +252,8 @@ def main() -> int:
         ok(len(d) == r["bytes"], f"deep-bounty raw bytes: {r['path']}")
         ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-bounty raw sha256: {r['path']}")
         db_payload += len(d)
-    ok(db_payload == 25017041, "deep-bounty raw payload bytes 25,017,041")
-    ok(len(dbm["normalized_files"]) == 4, "deep-bounty normalized manifest (4 artifacts)")
+    ok(db_payload == 25167266, "deep-bounty raw payload bytes 25,167,266")
+    ok(len(dbm["normalized_files"]) == 5, "deep-bounty normalized manifest (5 artifacts)")
     for f in dbm["normalized_files"]:
         p = ROOT / f["path"]
         d = p.read_bytes()
@@ -264,6 +264,8 @@ def main() -> int:
     ok(dbs["scope_snapshot"]["programs"] == 889 and dbs["scope_snapshot"]["new_programs_vs_pack"] == 10, "deep-bounty scope snapshot 889 programmes (10 new)")
     ok(dbs["scope_snapshot"]["domains_new_vs_pack"] == 847 and dbs["scope_snapshot"]["wildcards_new_vs_pack"] == 36, "deep-bounty new scope domains 847 / wildcards 36")
     ok(dbs["diodb"]["programs"] == 2433 and dbs["diodb"]["offers_bounty_yes"] == 437, "deep-bounty diodb reference 2,433 programmes (437 bounty)")
+    ok(dbs["pd_programs"]["programs"] == 805 and dbs["pd_programs"]["domains"] == 4113, "deep-bounty ProjectDiscovery public programmes 805 / 4,113 domains")
+    ok(gz_csv_rows(ROOT / "normalized/deep-bounty/pd_programs.csv.gz") == 805, "deep-bounty pd_programs.csv.gz rows 805")
     ok(gz_csv_rows(ROOT / "normalized/deep-bounty/hackerone_reports.csv.gz") == 15316, "deep-bounty hackerone_reports.csv.gz rows 15,316")
     ok(gz_csv_rows(ROOT / "normalized/deep-bounty/bounty_targets_programs.csv.gz") == 889, "deep-bounty bounty_targets_programs.csv.gz rows 889")
     ok(gz_newline_count(ROOT / "normalized/deep-bounty/bounty_targets_domains_new.txt.gz") == 847, "deep-bounty new domains rows 847")

@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-31T15:20:06+00:00",
+  "lane": "deep-resolvers",
+  "raw_dir": "raw/deep-resolvers",
+  "normalized_dir": "normalized/deep-resolvers",
+  "raw_provenance": "raw/deep-resolvers/provenance.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-resolvers/resolvers_union.csv.gz",
+      "bytes": 183849,
+      "sha256": "158a7c3321f2c1806e210e4c3a48d6a640a7350fdf923adc615f61eb86153bf0"
+    }
+  ]
+}

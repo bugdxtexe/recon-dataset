@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-12-31T15:20:06+00:00",
+  "lane": "deep-resolvers",
+  "title": "DNS resolver lists refresh: Trickest resolvers + public-dns.info nameservers",
+  "sources": {
+    "resolvers.txt": "https://raw.githubusercontent.com/trickest/resolvers/main/resolvers.txt",
+    "resolvers-extended.txt": "https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-extended.txt",
+    "resolvers-trusted.txt": "https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt",
+    "resolvers-community.txt": "https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-community.txt",
+    "public_dns_nameservers.csv": "https://public-dns.info/nameservers.csv"
+  },
+  "raw_records": 5,
+  "resolvers_union": 14934,
+  "new_vs_pack": 10795,
+  "ipv4": 14809,
+  "ipv6": 125,
+  "sources_counts": {
+    "trickest": 13671,
+    "public-dns.info": 6160
+  },
+  "files": [
+    {
+      "path": "normalized/deep-resolvers/resolvers_union.csv.gz",
+      "bytes": 183849,
+      "sha256": "158a7c3321f2c1806e210e4c3a48d6a640a7350fdf923adc615f61eb86153bf0"
+    }
+  ]
+}

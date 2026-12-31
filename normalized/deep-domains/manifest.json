@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-31T00:22:34+00:00",
+  "lane": "deep-domains",
+  "raw_dir": "raw/deep-domains",
+  "normalized_dir": "normalized/deep-domains",
+  "raw_provenance": "raw/deep-domains/provenance.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-domains/majestic_million.csv.gz",
+      "bytes": 15415061,
+      "sha256": "2b374c34fe17ea2d5d211d0fe0580cd80af5cb9c1a71229b5e482af3e342d215"
+    },
+    {
+      "path": "normalized/deep-domains/scope_overlap_domains.txt.gz",
+      "bytes": 16946,
+      "sha256": "d95c1a69f139f6a2b4eda1167895017d6852c998372f7dd6bc46f46a0a287099"
+    },
+    {
+      "path": "normalized/deep-domains/tranco_top1m.csv.gz",
+      "bytes": 9608527,
+      "sha256": "f0ae3f8d504769497a8bf8cd90bcb7e955a21561d264d2b2b82ba28f36e77654"
+    },
+    {
+      "path": "normalized/deep-domains/umbrella_top_domains.txt.gz",
+      "bytes": 57368,
+      "sha256": "220cc64200b428d6cf1ec53ff8837f9cdd92639c02c89f75afaf5f39e894359b"
+    }
+  ]
+}

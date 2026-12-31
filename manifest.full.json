@@ -4,17 +4,17 @@
   "description": "Verified target-agnostic collection of free/public reconnaissance datasets",
   "workspace": "/Users/bugdotexe/Desktop/recon-dataset",
   "phase": 2,
-  "generated_at_utc": "2026-12-27T23:22:24+00:00",
+  "generated_at_utc": "2026-12-31T00:36:28+00:00",
   "collection_window_utc": {
     "first_raw_fetch_utc": "2026-12-20T19:43:17+00:00",
     "phase1_last_dataset_build_utc": "2026-12-20T21:57:09+00:00",
     "last_dataset_build_utc": "2026-12-25T17:56:00+00:00"
   },
   "totals": {
-    "tracked_files_excluding_sha256sums": 8329,
-    "raw_bytes": 91185834124,
-    "normalized_bytes": 28557755466,
-    "total_bytes": 119748486523
+    "tracked_files_excluding_sha256sums": 8500,
+    "raw_bytes": 91363175705,
+    "normalized_bytes": 28621194153,
+    "total_bytes": 119989701143
   },
   "verification": {
     "script": "scripts/verify_pack.py",
@@ -608,6 +608,116 @@
         "poc_links": 31112,
         "poc_repos": 30844,
         "poc_cves": 13133
+      }
+    },
+    {
+      "id": "deep-bounty",
+      "title": "Deep bounty lane — refreshed bug-bounty scope snapshot (2026-12-31) + disclosed HackerOne reports (15,316) + diodb reference",
+      "category": "bug-bounty-scope-and-disclosed-reports",
+      "source_urls": [
+        "https://github.com/reddelexc/hackerone-reports",
+        "https://github.com/arkadiyt/bounty-targets-data",
+        "https://github.com/disclose/diodb"
+      ],
+      "access": "anonymous public GitHub raw downloads; no accounts or API keys",
+      "license": "MIT (hackerone-reports, bounty-targets-data, diodb); disclosed report metadata is public; scope snapshots are point-in-time, re-check current programme scope before testing",
+      "report": "reports/deep-bounty.md",
+      "raw_dir": "raw/deep-bounty",
+      "normalized_dir": "normalized/deep-bounty",
+      "counts": {
+        "raw_records": 11,
+        "hackerone_reports_rows": 15316,
+        "hackerone_reports_programs": 430,
+        "hackerone_reports_new_vs_pack": 5520,
+        "hackerone_reports_total_bounty_usd": 4948114.52,
+        "scope_programs": 889,
+        "scope_programs_new_vs_pack": 10,
+        "scope_domains_total": 38065,
+        "scope_domains_new_vs_pack": 847,
+        "scope_wildcards_total": 2847,
+        "scope_wildcards_new_vs_pack": 36,
+        "diodb_programs": 2433,
+        "diodb_offers_bounty_yes": 437,
+        "normalized_artifacts": 4
+      }
+    },
+    {
+      "id": "deep-payloads",
+      "title": "Deep payloads lane — nuclei-templates index (14,985 templates, 4,912 CVEs) + PayloadsAllTheThings index (442 files)",
+      "category": "bug-bounty-payloads-and-templates",
+      "source_urls": [
+        "https://github.com/projectdiscovery/nuclei-templates",
+        "https://github.com/swisskyrepo/PayloadsAllTheThings"
+      ],
+      "access": "anonymous GitHub codeload tarball downloads; no accounts or API keys",
+      "license": "MIT (nuclei-templates, PayloadsAllTheThings); metadata index only",
+      "report": "reports/deep-payloads.md",
+      "raw_dir": "raw/deep-payloads",
+      "normalized_dir": "normalized/deep-payloads",
+      "counts": {
+        "raw_records": 2,
+        "nuclei_templates": 14985,
+        "nuclei_unique_ids": 14984,
+        "nuclei_unique_cves": 4912,
+        "nuclei_critical": 2269,
+        "nuclei_high": 3338,
+        "nuclei_medium": 3023,
+        "nuclei_low": 525,
+        "nuclei_info": 5520,
+        "payloads_files": 442,
+        "payloads_bytes": 12875956,
+        "normalized_artifacts": 2
+      }
+    },
+    {
+      "id": "deep-domains",
+      "title": "Deep domains lane — Tranco top 1M + Majestic Million + Cisco Umbrella top 10K + bug-bounty scope overlap (3,385 in scope)",
+      "category": "domain-rankings",
+      "source_urls": [
+        "https://tranco-list.eu/download/daily/top-1m.csv.zip",
+        "https://downloads.majestic.com/majestic_million.csv",
+        "https://github.com/opendns/public-domain-lists"
+      ],
+      "access": "anonymous HTTPS downloads; no accounts or API keys",
+      "license": "Tranco (research list, CC BY-NC 4.0 / see site), Majestic Million (CC BY 3.0), Cisco Umbrella top domains (public list); derived overlap inherits upstream terms",
+      "report": "reports/deep-domains.md",
+      "raw_dir": "raw/deep-domains",
+      "normalized_dir": "normalized/deep-domains",
+      "counts": {
+        "raw_records": 3,
+        "tranco_rows": 1000000,
+        "tranco_in_scope": 3167,
+        "majestic_rows": 1000000,
+        "majestic_in_scope": 2214,
+        "umbrella_rows": 10000,
+        "umbrella_in_scope": 296,
+        "union_unique_domains": 1594498,
+        "union_in_scope": 3385,
+        "union_new_vs_scope": 1591113,
+        "normalized_artifacts": 4
+      }
+    },
+    {
+      "id": "deep-chaos",
+      "title": "Deep Chaos refresh — ProjectDiscovery Chaos public bug-bounty subdomains, 114 new/changed programmes (5.25M rows, 1.05M new hostnames, 761,842 scope-matched)",
+      "category": "bug-bounty-subdomains",
+      "source_urls": [
+        "https://chaos-data.projectdiscovery.io/index.json"
+      ],
+      "access": "anonymous HTTPS downloads of public Chaos programme zips; no accounts or API keys",
+      "license": "ProjectDiscovery Chaos public dataset (see chaos.projectdiscovery.io terms); subdomain candidates only, re-check current programme scope",
+      "report": "reports/deep-chaos.md",
+      "raw_dir": "raw/deep-chaos",
+      "normalized_dir": "normalized/deep-chaos",
+      "counts": {
+        "raw_records": 114,
+        "index_total_programmes": 794,
+        "selected_programmes": 114,
+        "rows": 5248785,
+        "unique_hostnames": 5248785,
+        "new_hostnames_vs_pack": 1052876,
+        "scope_matched_new_hostnames": 761842,
+        "normalized_artifacts": 4
       }
     },
     {
@@ -1970,6 +2080,10 @@
       "reports/deep-wordlists.md",
       "reports/deep-web.md",
       "reports/deep-intel.md",
+      "reports/deep-bounty.md",
+      "reports/deep-payloads.md",
+      "reports/deep-domains.md",
+      "reports/deep-chaos.md",
       "reports/deep-hidden.md",
       "reports/deep-cloudcerts.md",
       "reports/deep-hostnames.md",

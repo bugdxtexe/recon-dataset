@@ -41,6 +41,14 @@ def main() -> int:
     dwebm = j("normalized/deep-web/manifest.json")
     dintel = j("normalized/deep-intel/summary.json")
     dintelm = j("normalized/deep-intel/manifest.json")
+    dbounty = j("normalized/deep-bounty/summary.json")
+    dbountym = j("normalized/deep-bounty/manifest.json")
+    dpayload = j("normalized/deep-payloads/summary.json")
+    dpayloadm = j("normalized/deep-payloads/manifest.json")
+    ddom = j("normalized/deep-domains/summary.json")
+    ddoms = j("normalized/deep-domains/manifest.json")
+    dchaos = j("normalized/deep-chaos/summary.json")
+    dchaosm = j("normalized/deep-chaos/manifest.json")
     dh = j("normalized/deep-hidden/summary.json")
     dhm = j("normalized/deep-hidden/manifest.json")
     dcc = j("normalized/deep-cloudcerts/summary.json")
@@ -470,6 +478,116 @@ def main() -> int:
                 "poc_links": dintel["poc"]["rows"],
                 "poc_repos": dintel["poc"]["unique_repos"],
                 "poc_cves": dintel["poc"]["cves_with_at_least_one_repo"],
+            },
+        },
+        {
+            "id": "deep-bounty",
+            "title": "Deep bounty lane — refreshed bug-bounty scope snapshot (2026-12-31) + disclosed HackerOne reports (15,316) + diodb reference",
+            "category": "bug-bounty-scope-and-disclosed-reports",
+            "source_urls": [
+                "https://github.com/reddelexc/hackerone-reports",
+                "https://github.com/arkadiyt/bounty-targets-data",
+                "https://github.com/disclose/diodb",
+            ],
+            "access": "anonymous public GitHub raw downloads; no accounts or API keys",
+            "license": "MIT (hackerone-reports, bounty-targets-data, diodb); disclosed report metadata is public; scope snapshots are point-in-time, re-check current programme scope before testing",
+            "report": "reports/deep-bounty.md",
+            "raw_dir": "raw/deep-bounty",
+            "normalized_dir": "normalized/deep-bounty",
+            "counts": {
+                "raw_records": dbounty["raw_records"],
+                "hackerone_reports_rows": dbounty["hackerone_reports"]["rows"],
+                "hackerone_reports_programs": dbounty["hackerone_reports"]["programs"],
+                "hackerone_reports_new_vs_pack": dbounty["hackerone_reports"]["new_vs_pack"],
+                "hackerone_reports_total_bounty_usd": dbounty["hackerone_reports"]["total_bounty_usd"],
+                "scope_programs": dbounty["scope_snapshot"]["programs"],
+                "scope_programs_new_vs_pack": dbounty["scope_snapshot"]["new_programs_vs_pack"],
+                "scope_domains_total": dbounty["scope_snapshot"]["domains_total"],
+                "scope_domains_new_vs_pack": dbounty["scope_snapshot"]["domains_new_vs_pack"],
+                "scope_wildcards_total": dbounty["scope_snapshot"]["wildcards_total"],
+                "scope_wildcards_new_vs_pack": dbounty["scope_snapshot"]["wildcards_new_vs_pack"],
+                "diodb_programs": dbounty["diodb"]["programs"],
+                "diodb_offers_bounty_yes": dbounty["diodb"]["offers_bounty_yes"],
+                "normalized_artifacts": len(dbountym["normalized_files"]),
+            },
+        },
+        {
+            "id": "deep-payloads",
+            "title": "Deep payloads lane — nuclei-templates index (14,985 templates, 4,912 CVEs) + PayloadsAllTheThings index (442 files)",
+            "category": "bug-bounty-payloads-and-templates",
+            "source_urls": [
+                "https://github.com/projectdiscovery/nuclei-templates",
+                "https://github.com/swisskyrepo/PayloadsAllTheThings",
+            ],
+            "access": "anonymous GitHub codeload tarball downloads; no accounts or API keys",
+            "license": "MIT (nuclei-templates, PayloadsAllTheThings); metadata index only",
+            "report": "reports/deep-payloads.md",
+            "raw_dir": "raw/deep-payloads",
+            "normalized_dir": "normalized/deep-payloads",
+            "counts": {
+                "raw_records": dpayload["raw_records"],
+                "nuclei_templates": dpayload["nuclei"]["templates"],
+                "nuclei_unique_ids": dpayload["nuclei"]["unique_ids"],
+                "nuclei_unique_cves": dpayload["nuclei"]["unique_cves"],
+                "nuclei_critical": dpayload["nuclei"]["severities"].get("critical", 0),
+                "nuclei_high": dpayload["nuclei"]["severities"].get("high", 0),
+                "nuclei_medium": dpayload["nuclei"]["severities"].get("medium", 0),
+                "nuclei_low": dpayload["nuclei"]["severities"].get("low", 0),
+                "nuclei_info": dpayload["nuclei"]["severities"].get("info", 0),
+                "payloads_files": dpayload["payloads"]["files"],
+                "payloads_bytes": dpayload["payloads"]["total_bytes"],
+                "normalized_artifacts": len(dpayloadm["normalized_files"]),
+            },
+        },
+        {
+            "id": "deep-domains",
+            "title": "Deep domains lane — Tranco top 1M + Majestic Million + Cisco Umbrella top 10K + bug-bounty scope overlap (3,385 in scope)",
+            "category": "domain-rankings",
+            "source_urls": [
+                "https://tranco-list.eu/download/daily/top-1m.csv.zip",
+                "https://downloads.majestic.com/majestic_million.csv",
+                "https://github.com/opendns/public-domain-lists",
+            ],
+            "access": "anonymous HTTPS downloads; no accounts or API keys",
+            "license": "Tranco (research list, CC BY-NC 4.0 / see site), Majestic Million (CC BY 3.0), Cisco Umbrella top domains (public list); derived overlap inherits upstream terms",
+            "report": "reports/deep-domains.md",
+            "raw_dir": "raw/deep-domains",
+            "normalized_dir": "normalized/deep-domains",
+            "counts": {
+                "raw_records": ddom["raw_records"],
+                "tranco_rows": ddom["tranco"]["rows"],
+                "tranco_in_scope": ddom["tranco"]["overlap"]["in_scope_exact_or_wildcard"],
+                "majestic_rows": ddom["majestic"]["rows"],
+                "majestic_in_scope": ddom["majestic"]["overlap"]["in_scope_exact_or_wildcard"],
+                "umbrella_rows": ddom["umbrella"]["rows"],
+                "umbrella_in_scope": ddom["umbrella"]["overlap"]["in_scope_exact_or_wildcard"],
+                "union_unique_domains": ddom["union_unique_domains"],
+                "union_in_scope": ddom["union_in_scope"],
+                "union_new_vs_scope": ddom["union_new_vs_scope"],
+                "normalized_artifacts": len(ddoms["normalized_files"]),
+            },
+        },
+        {
+            "id": "deep-chaos",
+            "title": "Deep Chaos refresh — ProjectDiscovery Chaos public bug-bounty subdomains, 114 new/changed programmes (5.25M rows, 1.05M new hostnames, 761,842 scope-matched)",
+            "category": "bug-bounty-subdomains",
+            "source_urls": [
+                "https://chaos-data.projectdiscovery.io/index.json",
+            ],
+            "access": "anonymous HTTPS downloads of public Chaos programme zips; no accounts or API keys",
+            "license": "ProjectDiscovery Chaos public dataset (see chaos.projectdiscovery.io terms); subdomain candidates only, re-check current programme scope",
+            "report": "reports/deep-chaos.md",
+            "raw_dir": "raw/deep-chaos",
+            "normalized_dir": "normalized/deep-chaos",
+            "counts": {
+                "raw_records": dchaos["raw_records"],
+                "index_total_programmes": dchaos["index_total_programmes"],
+                "selected_programmes": dchaos["selected_programmes"],
+                "rows": dchaos["rows"],
+                "unique_hostnames": dchaos["unique_hostnames"],
+                "new_hostnames_vs_pack": dchaos["new_hostnames_vs_pack"],
+                "scope_matched_new_hostnames": dchaos["scope_matched_new_hostnames"],
+                "normalized_artifacts": len(dchaosm["normalized_files"]),
             },
         },
         {
@@ -1779,6 +1897,10 @@ def main() -> int:
                 "reports/deep-wordlists.md",
                 "reports/deep-web.md",
                 "reports/deep-intel.md",
+                "reports/deep-bounty.md",
+                "reports/deep-payloads.md",
+                "reports/deep-domains.md",
+                "reports/deep-chaos.md",
                 "reports/deep-hidden.md",
                 "reports/deep-cloudcerts.md",
                 "reports/deep-hostnames.md",

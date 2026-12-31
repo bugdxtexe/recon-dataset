@@ -1,0 +1,36 @@
+{
+  "generated_at_utc": "2026-12-31T00:28:48+00:00",
+  "lane": "deep-chaos",
+  "title": "Chaos public bug-bounty subdomain dataset refresh (new/changed programmes, 2026-12-31)",
+  "source": "https://chaos-data.projectdiscovery.io/index.json",
+  "index_total_programmes": 794,
+  "selected_programmes": 114,
+  "rows": 5248785,
+  "unique_hostnames": 5248785,
+  "new_hostnames_vs_pack": 1052876,
+  "scope_matched_new_hostnames": 761842,
+  "programs_new_in_index": 21,
+  "raw_records": 114,
+  "files": [
+    {
+      "path": "normalized/deep-chaos/new_hostnames_vs_pack.txt.gz",
+      "bytes": 5267667,
+      "sha256": "88209205f96fa7ba2573653020ed0a8bddc8946940e3281e4d91d0c47311f74c"
+    },
+    {
+      "path": "normalized/deep-chaos/programs_refresh.csv.gz",
+      "bytes": 5040,
+      "sha256": "f9313bd8767b74d836ae3f38d8ba7d0bcdb4d579478d52fd556c2b04a7edda41"
+    },
+    {
+      "path": "normalized/deep-chaos/scope_matched_new_hostnames.txt.gz",
+      "bytes": 3922421,
+      "sha256": "f2e647a5565ee32494b6fd7521a84912d8ebae8e28c7483651dfc78d7e22aa13"
+    },
+    {
+      "path": "normalized/deep-chaos/subdomains_refresh.tsv.gz",
+      "bytes": 27936578,
+      "sha256": "018130045fb58820b9f912a3c76d2306175368181099c2b851870274eb1aafdd"
+    }
+  ]
+}

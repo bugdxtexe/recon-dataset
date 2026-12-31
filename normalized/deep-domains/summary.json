@@ -1,0 +1,123 @@
+{
+  "generated_at_utc": "2026-12-31T00:22:34+00:00",
+  "lane": "deep-domains",
+  "title": "Domain ranking lists: Tranco top 1M, Majestic Million, Cisco Umbrella top domains + scope overlap",
+  "sources": {
+    "tranco_top-1m.csv.zip": "https://tranco-list.eu/download/daily/top-1m.csv.zip",
+    "majestic_million.csv": "https://downloads.majestic.com/majestic_million.csv",
+    "umbrella_top_domains.txt": "https://raw.githubusercontent.com/opendns/public-domain-lists/master/opendns-top-domains.txt"
+  },
+  "raw_records": 3,
+  "tranco": {
+    "rows": 1000000,
+    "overlap": {
+      "total": 1000000,
+      "in_scope_exact_or_wildcard": 3167,
+      "sample": [
+        "google.com",
+        "cloudflare.com",
+        "amazonaws.com",
+        "apple.com",
+        "microsoft.com",
+        "linkedin.com",
+        "azure.com",
+        "twitter.com",
+        "triplinkintl.com",
+        "amazon.com",
+        "github.com",
+        "netflix.com",
+        "sharepoint.com",
+        "x.com",
+        "pinterest.com",
+        "tiktok.com",
+        "wordpress.org",
+        "tiktokcdn.com",
+        "opera.com",
+        "spotify.com"
+      ]
+    }
+  },
+  "majestic": {
+    "rows": 1000000,
+    "overlap": {
+      "total": 1000000,
+      "in_scope_exact_or_wildcard": 2214,
+      "sample": [
+        "google.com",
+        "linkedin.com",
+        "twitter.com",
+        "apple.com",
+        "microsoft.com",
+        "github.com",
+        "apps.apple.com",
+        "x.com",
+        "wordpress.org",
+        "pinterest.com",
+        "tiktok.com",
+        "vimeo.com",
+        "amazon.com",
+        "t.me",
+        "mozilla.org",
+        "wordpress.com",
+        "player.vimeo.com",
+        "spotify.com",
+        "open.spotify.com",
+        "tumblr.com"
+      ]
+    }
+  },
+  "umbrella": {
+    "rows": 10000,
+    "overlap": {
+      "total": 10000,
+      "in_scope_exact_or_wildcard": 296,
+      "sample": [
+        "google.com",
+        "twitter.com",
+        "microsoft.com",
+        "apple.com",
+        "verisign.com",
+        "amazonaws.com",
+        "linkedin.com",
+        "twimg.com",
+        "newrelic.com",
+        "amazon.com",
+        "adsrvr.org",
+        "optimizely.com",
+        "pinterest.com",
+        "t.co",
+        "avast.com",
+        "nr-data.net",
+        "cloudflare.com",
+        "dropbox.com",
+        "gravatar.com",
+        "flickr.com"
+      ]
+    }
+  },
+  "union_unique_domains": 1594498,
+  "union_in_scope": 3385,
+  "union_new_vs_scope": 1591113,
+  "files": [
+    {
+      "path": "normalized/deep-domains/majestic_million.csv.gz",
+      "bytes": 15415061,
+      "sha256": "2b374c34fe17ea2d5d211d0fe0580cd80af5cb9c1a71229b5e482af3e342d215"
+    },
+    {
+      "path": "normalized/deep-domains/scope_overlap_domains.txt.gz",
+      "bytes": 16946,
+      "sha256": "d95c1a69f139f6a2b4eda1167895017d6852c998372f7dd6bc46f46a0a287099"
+    },
+    {
+      "path": "normalized/deep-domains/tranco_top1m.csv.gz",
+      "bytes": 9608527,
+      "sha256": "f0ae3f8d504769497a8bf8cd90bcb7e955a21561d264d2b2b82ba28f36e77654"
+    },
+    {
+      "path": "normalized/deep-domains/umbrella_top_domains.txt.gz",
+      "bytes": 57368,
+      "sha256": "220cc64200b428d6cf1ec53ff8837f9cdd92639c02c89f75afaf5f39e894359b"
+    }
+  ]
+}

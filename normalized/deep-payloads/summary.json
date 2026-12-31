@@ -1,0 +1,81 @@
+{
+  "generated_at_utc": "2026-12-31T00:19:21+00:00",
+  "lane": "deep-payloads",
+  "title": "Nuclei templates index + PayloadsAllTheThings index",
+  "sources": {
+    "nuclei_templates.tar.gz": "https://codeload.github.com/projectdiscovery/nuclei-templates/tar.gz/refs/heads/main",
+    "payloads_all_the_things.tar.gz": "https://codeload.github.com/swisskyrepo/PayloadsAllTheThings/tar.gz/refs/heads/master"
+  },
+  "raw_records": 2,
+  "nuclei": {
+    "templates": 14985,
+    "unique_ids": 14984,
+    "severities": {
+      "": 251,
+      "high": 3338,
+      "low": 525,
+      "medium": 3023,
+      "info": 5520,
+      "critical": 2269,
+      "unknown": 59
+    },
+    "categories": {
+      "http": 12483,
+      "cloud": 671,
+      "file": 448,
+      "network": 333,
+      "code": 306,
+      "dast": 252,
+      "workflows": 207,
+      "javascript": 143,
+      "ssl": 41,
+      "dns": 31,
+      "headless": 26,
+      ".github": 21,
+      "profiles": 20,
+      "": 1,
+      "helpers": 1,
+      "websocket": 1
+    },
+    "unique_cves": 4912,
+    "templates_with_cve": 4966
+  },
+  "payloads": {
+    "files": 442,
+    "categories": {
+      "Upload Insecure Files": 107,
+      "XSS Injection": 60,
+      "Methodology and Resources": 33,
+      "SQL Injection": 33,
+      "File Inclusion": 19,
+      "Server Side Request Forgery": 19,
+      "Server Side Template Injection": 16,
+      "XSLT Injection": 16,
+      ".github": 11,
+      "Insecure Deserialization": 11,
+      "XXE Injection": 9,
+      "": 8,
+      "Insecure Source Code Management": 6,
+      "Directory Traversal": 5,
+      "Web Sockets": 5,
+      "CVE Exploits": 4,
+      "LDAP Injection": 4,
+      "Open Redirect": 4,
+      "API Key Leaks": 3,
+      "Command Injection": 3
+    },
+    "total_bytes": 12875956
+  },
+  "files": [
+    {
+      "path": "normalized/deep-payloads/nuclei_templates.csv.gz",
+      "bytes": 563406,
+      "sha256": "963bbbada2894653da2c0c5a9be35ab79333a87e51194639fd7382f5ec0765be"
+    },
+    {
+      "path": "normalized/deep-payloads/payloads_index.csv.gz",
+      "bytes": 7358,
+      "sha256": "12297c2385c527121d296fbe74310c7267416e9e0718698e2364df0ef7546a40"
+    }
+  ]
+}

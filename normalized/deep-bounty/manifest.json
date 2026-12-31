@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-31T00:12:31+00:00",
+  "lane": "deep-bounty",
+  "raw_dir": "raw/deep-bounty",
+  "normalized_dir": "normalized/deep-bounty",
+  "raw_provenance": "raw/deep-bounty/provenance.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-bounty/bounty_targets_domains_new.txt.gz",
+      "bytes": 4907,
+      "sha256": "911ff097fe398069f0c16d6d001a0f3fca1056c2fb1875e9e53e226845cd8df4"
+    },
+    {
+      "path": "normalized/deep-bounty/bounty_targets_programs.csv.gz",
+      "bytes": 22766,
+      "sha256": "d543a204e271fbaaa7c5646de92d1409092cb94a00b53777ed8617b886a0c9dd"
+    },
+    {
+      "path": "normalized/deep-bounty/bounty_targets_wildcards_new.txt.gz",
+      "bytes": 316,
+      "sha256": "39f571d3e912ff84f297db5bc97d330bc28fdb790be25277baaacabc45ecc469"
+    },
+    {
+      "path": "normalized/deep-bounty/hackerone_reports.csv.gz",
+      "bytes": 598427,
+      "sha256": "242c3737eb33b3019aedc561447ea177a8feceeb9d30a6e877be8781f9ed2643"
+    }
+  ]
+}

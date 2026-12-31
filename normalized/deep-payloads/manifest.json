@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-31T00:19:21+00:00",
+  "lane": "deep-payloads",
+  "raw_dir": "raw/deep-payloads",
+  "normalized_dir": "normalized/deep-payloads",
+  "raw_provenance": "raw/deep-payloads/provenance.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-payloads/nuclei_templates.csv.gz",
+      "bytes": 563406,
+      "sha256": "963bbbada2894653da2c0c5a9be35ab79333a87e51194639fd7382f5ec0765be"
+    },
+    {
+      "path": "normalized/deep-payloads/payloads_index.csv.gz",
+      "bytes": 7358,
+      "sha256": "12297c2385c527121d296fbe74310c7267416e9e0718698e2364df0ef7546a40"
+    }
+  ]
+}

@@ -239,6 +239,117 @@ def main() -> int:
     ok(isum["poc"]["rows"] == 31112 and isum["poc"]["cves_with_at_least_one_repo"] == 13133, "deep-intel PoC metadata (31,112 links / 13,133 CVEs)")
     ok(isum["verification"]["ok"] is True and isum["verification"]["checks"] == 166, "deep-intel lane verification: 166 checks, PASS")
 
+    # ---- deep bounty lane (scope refresh + disclosed reports) ----
+    db_raw = ROOT / "raw/deep-bounty"
+    dbm = json.loads((ROOT / "normalized/deep-bounty/manifest.json").read_text())
+    db_prov = [json.loads(x) for x in (db_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(db_prov) == 11, "deep-bounty raw provenance (11)")
+    db_payload = 0
+    for r in db_prov:
+        p = db_raw / r["path"]
+        ok(p.exists(), f"deep-bounty raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-bounty raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-bounty raw sha256: {r['path']}")
+        db_payload += len(d)
+    ok(db_payload == 25017041, "deep-bounty raw payload bytes 25,017,041")
+    ok(len(dbm["normalized_files"]) == 4, "deep-bounty normalized manifest (4 artifacts)")
+    for f in dbm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-bounty normalized hash: {p.name}")
+    dbs = json.loads((ROOT / "normalized/deep-bounty/summary.json").read_text())
+    ok(dbs["hackerone_reports"]["rows"] == 15316 and dbs["hackerone_reports"]["new_vs_pack"] == 5520, "deep-bounty hackerone reports 15,316 (5,520 new vs pack)")
+    ok(dbs["hackerone_reports"]["programs"] == 430 and abs(dbs["hackerone_reports"]["total_bounty_usd"] - 4948114.52) < 0.01, "deep-bounty hackerone reports 430 programmes / $4,948,114.52 total bounty")
+    ok(dbs["scope_snapshot"]["programs"] == 889 and dbs["scope_snapshot"]["new_programs_vs_pack"] == 10, "deep-bounty scope snapshot 889 programmes (10 new)")
+    ok(dbs["scope_snapshot"]["domains_new_vs_pack"] == 847 and dbs["scope_snapshot"]["wildcards_new_vs_pack"] == 36, "deep-bounty new scope domains 847 / wildcards 36")
+    ok(dbs["diodb"]["programs"] == 2433 and dbs["diodb"]["offers_bounty_yes"] == 437, "deep-bounty diodb reference 2,433 programmes (437 bounty)")
+    ok(gz_csv_rows(ROOT / "normalized/deep-bounty/hackerone_reports.csv.gz") == 15316, "deep-bounty hackerone_reports.csv.gz rows 15,316")
+    ok(gz_csv_rows(ROOT / "normalized/deep-bounty/bounty_targets_programs.csv.gz") == 889, "deep-bounty bounty_targets_programs.csv.gz rows 889")
+    ok(gz_newline_count(ROOT / "normalized/deep-bounty/bounty_targets_domains_new.txt.gz") == 847, "deep-bounty new domains rows 847")
+    ok(gz_newline_count(ROOT / "normalized/deep-bounty/bounty_targets_wildcards_new.txt.gz") == 36, "deep-bounty new wildcards rows 36")
+
+    # ---- deep payloads lane (nuclei templates + payloads index) ----
+    dp_raw = ROOT / "raw/deep-payloads"
+    dpm = json.loads((ROOT / "normalized/deep-payloads/manifest.json").read_text())
+    dp_prov = [json.loads(x) for x in (dp_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dp_prov) == 2, "deep-payloads raw provenance (2)")
+    dp_payload = 0
+    for r in dp_prov:
+        p = dp_raw / r["path"]
+        ok(p.exists(), f"deep-payloads raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-payloads raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-payloads raw sha256: {r['path']}")
+        dp_payload += len(d)
+    ok(dp_payload == 18468215, "deep-payloads raw payload bytes 18,468,215")
+    ok(len(dpm["normalized_files"]) == 2, "deep-payloads normalized manifest (2 artifacts)")
+    for f in dpm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-payloads normalized hash: {p.name}")
+    dps = json.loads((ROOT / "normalized/deep-payloads/summary.json").read_text())
+    ok(dps["nuclei"]["templates"] == 14985 and dps["nuclei"]["unique_ids"] == 14984 and dps["nuclei"]["unique_cves"] == 4912, "deep-payloads nuclei 14,985 templates / 14,984 ids / 4,912 CVEs")
+    ok(dps["nuclei"]["severities"].get("critical") == 2269 and dps["nuclei"]["severities"].get("high") == 3338 and dps["nuclei"]["severities"].get("info") == 5520, "deep-payloads nuclei severity counts (critical 2,269 / high 3,338 / info 5,520)")
+    ok(dps["payloads"]["files"] == 442 and dps["payloads"]["total_bytes"] == 12875956, "deep-payloads payloads index 442 files / 12,875,956 B")
+    ok(gz_csv_rows(ROOT / "normalized/deep-payloads/nuclei_templates.csv.gz") == 14985, "deep-payloads nuclei_templates.csv.gz rows 14,985")
+    ok(gz_csv_rows(ROOT / "normalized/deep-payloads/payloads_index.csv.gz") == 442, "deep-payloads payloads_index.csv.gz rows 442")
+
+    # ---- deep domains lane (Tranco / Majestic / Umbrella) ----
+    dd_raw = ROOT / "raw/deep-domains"
+    ddm = json.loads((ROOT / "normalized/deep-domains/manifest.json").read_text())
+    dd_prov = [json.loads(x) for x in (dd_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dd_prov) == 3, "deep-domains raw provenance (3)")
+    dd_payload = 0
+    for r in dd_prov:
+        p = dd_raw / r["path"]
+        ok(p.exists(), f"deep-domains raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-domains raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-domains raw sha256: {r['path']}")
+        dd_payload += len(d)
+    ok(dd_payload == 90052012, "deep-domains raw payload bytes 90,052,012")
+    ok(len(ddm["normalized_files"]) == 4, "deep-domains normalized manifest (4 artifacts)")
+    for f in ddm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-domains normalized hash: {p.name}")
+    dds = json.loads((ROOT / "normalized/deep-domains/summary.json").read_text())
+    ok(dds["tranco"]["rows"] == 1000000 and dds["majestic"]["rows"] == 1000000 and dds["umbrella"]["rows"] == 10000, "deep-domains tranco 1M / majestic 1M / umbrella 10K")
+    ok(dds["tranco"]["overlap"]["in_scope_exact_or_wildcard"] == 3167 and dds["majestic"]["overlap"]["in_scope_exact_or_wildcard"] == 2214 and dds["umbrella"]["overlap"]["in_scope_exact_or_wildcard"] == 296, "deep-domains scope overlap (3167 / 2214 / 296)")
+    ok(dds["union_unique_domains"] == 1594498 and dds["union_in_scope"] == 3385 and dds["union_new_vs_scope"] == 1591113, "deep-domains union 1,594,498 domains (3,385 in scope / 1,591,113 new)")
+    ok(gz_csv_rows(ROOT / "normalized/deep-domains/tranco_top1m.csv.gz") == 1000000, "deep-domains tranco rows 1,000,000")
+    ok(gz_csv_rows(ROOT / "normalized/deep-domains/majestic_million.csv.gz") == 1000000, "deep-domains majestic rows 1,000,000")
+    ok(gz_newline_count(ROOT / "normalized/deep-domains/umbrella_top_domains.txt.gz") == 10000, "deep-domains umbrella rows 10,000")
+    ok(gz_newline_count(ROOT / "normalized/deep-domains/scope_overlap_domains.txt.gz") == 3385, "deep-domains scope overlap rows 3,385")
+
+    # ---- deep chaos refresh lane ----
+    dc_raw = ROOT / "raw/deep-chaos"
+    dcm = json.loads((ROOT / "normalized/deep-chaos/manifest.json").read_text())
+    dc_prov = [json.loads(x) for x in (dc_raw / "provenance.jsonl").read_text().splitlines() if x.strip()]
+    ok(len(dc_prov) == 114, "deep-chaos raw provenance (114)")
+    dc_payload = 0
+    for r in dc_prov:
+        p = dc_raw / r["path"]
+        ok(p.exists(), f"deep-chaos raw exists: {r['path']}")
+        d = p.read_bytes()
+        ok(len(d) == r["bytes"], f"deep-chaos raw bytes: {r['path']}")
+        ok(hashlib.sha256(d).hexdigest() == r["sha256"], f"deep-chaos raw sha256: {r['path']}")
+        dc_payload += len(d)
+    ok(dc_payload == 43485038, "deep-chaos raw payload bytes 43,485,038")
+    ok(len(dcm["normalized_files"]) == 4, "deep-chaos normalized manifest (4 artifacts)")
+    for f in dcm["normalized_files"]:
+        p = ROOT / f["path"]
+        d = p.read_bytes()
+        ok(len(d) == f["bytes"] and hashlib.sha256(d).hexdigest() == f["sha256"], f"deep-chaos normalized hash: {p.name}")
+    dcs = json.loads((ROOT / "normalized/deep-chaos/summary.json").read_text())
+    ok(dcs["index_total_programmes"] == 794 and dcs["selected_programmes"] == 114, "deep-chaos index 794 programmes / 114 selected (new+changed)")
+    ok(dcs["rows"] == 5248785 and dcs["unique_hostnames"] == 5248785, "deep-chaos subdomain rows 5,248,785 / unique 5,248,785")
+    ok(dcs["new_hostnames_vs_pack"] == 1052876 and dcs["scope_matched_new_hostnames"] == 761842, "deep-chaos new hostnames 1,052,876 / scope-matched 761,842")
+    ok(gz_csv_rows(ROOT / "normalized/deep-chaos/programs_refresh.csv.gz") == 114, "deep-chaos programs_refresh.csv.gz rows 114")
+    ok(gz_newline_count(ROOT / "normalized/deep-chaos/new_hostnames_vs_pack.txt.gz") == 1052876, "deep-chaos new_hostnames_vs_pack.txt.gz rows 1,052,876")
+    ok(gz_newline_count(ROOT / "normalized/deep-chaos/scope_matched_new_hostnames.txt.gz") == 761842, "deep-chaos scope_matched_new_hostnames.txt.gz rows 761,842")
+
     # ---- phase 2: deep web / registries / disclosed-report corpora ----
     dweb_raw = ROOT / "raw/deep-web"
     web_manifest = json.loads((ROOT / "normalized/deep-web/manifest.json").read_text())

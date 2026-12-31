@@ -47,32 +47,32 @@ PRIOR_FILES = [
     ('normalized/deep-webgraph12/phase17_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph13/phase18_new_hostnames.txt.gz', False),
     ('normalized/deep-webgraph14/phase19_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph15/phase20_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph16/phase21_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph17/phase22_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph18/phase23_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph19/phase24_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph20/phase25_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph21/phase26_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph22/phase27_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph23/phase28_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph24/phase29_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph25/phase30_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph26/phase31_new_hostnames.txt.gz', False),
+    ('normalized/deep-webgraph27/phase32_new_hostnames.txt.gz', False),
 ]
-PRIOR_COUNT = 2723695592
+PRIOR_COUNT = 2935595983
 
 # Queue ordered by expected new-hostname yield: non-adjacent crawls first, then older years.
 QUEUE = [
-    # 2026 releases (most recent, likely highest yield)
-    {'id': 'cc-main-2026-oct-nov-dec', 'nodes': 0, 'crawls': ['CC-MAIN-2026-43', 'CC-MAIN-2026-47', 'CC-MAIN-2026-51']},
-    {'id': 'cc-main-2026-aug-sep-oct', 'nodes': 0, 'crawls': ['CC-MAIN-2026-35', 'CC-MAIN-2026-39', 'CC-MAIN-2026-43']},
-    {'id': 'cc-main-2026-jul-aug-sep', 'nodes': 0, 'crawls': ['CC-MAIN-2026-31', 'CC-MAIN-2026-35', 'CC-MAIN-2026-39']},
-    {'id': 'cc-main-2026-jun-jul-aug', 'nodes': 0, 'crawls': ['CC-MAIN-2026-27', 'CC-MAIN-2026-31', 'CC-MAIN-2026-35']},
-    {'id': 'cc-main-2026-may-jun-jul', 'nodes': 0, 'crawls': ['CC-MAIN-2026-21', 'CC-MAIN-2026-27', 'CC-MAIN-2026-31']},
-    {'id': 'cc-main-2026-apr-may-jun', 'nodes': 0, 'crawls': ['CC-MAIN-2026-18', 'CC-MAIN-2026-21', 'CC-MAIN-2026-27']},
-    {'id': 'cc-main-2026-mar-apr-may', 'nodes': 0, 'crawls': ['CC-MAIN-2026-14', 'CC-MAIN-2026-18', 'CC-MAIN-2026-21']},
-    {'id': 'cc-main-2026-feb-mar-apr', 'nodes': 0, 'crawls': ['CC-MAIN-2026-10', 'CC-MAIN-2026-14', 'CC-MAIN-2026-18']},
-    {'id': 'cc-main-2026-jan-feb-mar', 'nodes': 0, 'crawls': ['CC-MAIN-2026-06', 'CC-MAIN-2026-10', 'CC-MAIN-2026-14']},
-    # 2025-26 crossover
-    {'id': 'cc-main-2025-26-dec-jan-feb', 'nodes': 0, 'crawls': ['CC-MAIN-2025-51', 'CC-MAIN-2026-06', 'CC-MAIN-2026-10']},
-    {'id': 'cc-main-2025-26-nov-dec-jan', 'nodes': 0, 'crawls': ['CC-MAIN-2025-47', 'CC-MAIN-2025-51', 'CC-MAIN-2026-06']},
-    # 2025 remaining
-    {'id': 'cc-main-2025-oct-nov-dec', 'nodes': 0, 'crawls': ['CC-MAIN-2025-43', 'CC-MAIN-2025-47', 'CC-MAIN-2025-51']},
-    {'id': 'cc-main-2025-sep-oct-nov', 'nodes': 0, 'crawls': ['CC-MAIN-2025-39', 'CC-MAIN-2025-43', 'CC-MAIN-2025-47']},
-    {'id': 'cc-main-2025-feb-mar-apr', 'nodes': 0, 'crawls': ['CC-MAIN-2025-10', 'CC-MAIN-2025-14', 'CC-MAIN-2025-18']},
-    {'id': 'cc-main-2025-jan-feb-mar', 'nodes': 0, 'crawls': ['CC-MAIN-2025-06', 'CC-MAIN-2025-10', 'CC-MAIN-2025-14']},
-    # 2024 remaining
-    {'id': 'cc-main-2024-sep-oct-nov', 'nodes': 0, 'crawls': ['CC-MAIN-2024-38', 'CC-MAIN-2024-42', 'CC-MAIN-2024-46']},
-    {'id': 'cc-main-2024-jul-aug-sep', 'nodes': 0, 'crawls': ['CC-MAIN-2024-30', 'CC-MAIN-2024-33', 'CC-MAIN-2024-38']},
+    # older Common Crawl host-level web graphs (2018-2021) not yet in the pack
+    {'id': 'cc-main-2020-jul-aug-sep', 'nodes': 0, 'crawls': ['CC-MAIN-2020-34', 'CC-MAIN-2020-40', 'CC-MAIN-2020-45']},
+    {'id': 'cc-main-2021-feb-apr-may', 'nodes': 0, 'crawls': ['CC-MAIN-2021-04', 'CC-MAIN-2021-10', 'CC-MAIN-2021-17']},
+    {'id': 'cc-main-2021-jun-jul-sep', 'nodes': 0, 'crawls': ['CC-MAIN-2021-25', 'CC-MAIN-2021-31', 'CC-MAIN-2021-39']},
+    {'id': 'cc-main-2019-feb-mar-apr', 'nodes': 0, 'crawls': ['CC-MAIN-2019-04', 'CC-MAIN-2019-08', 'CC-MAIN-2019-13']},
+    {'id': 'cc-main-2020-feb-mar-may', 'nodes': 0, 'crawls': ['CC-MAIN-2020-05', 'CC-MAIN-2020-10', 'CC-MAIN-2020-16']},
+    {'id': 'cc-main-2019-aug-sep-oct', 'nodes': 0, 'crawls': ['CC-MAIN-2019-30', 'CC-MAIN-2019-35', 'CC-MAIN-2019-40']},
+    {'id': 'cc-main-2018-aug-sep-oct', 'nodes': 0, 'crawls': ['CC-MAIN-2018-34', 'CC-MAIN-2018-39', 'CC-MAIN-2018-43']},
 ]
 
 

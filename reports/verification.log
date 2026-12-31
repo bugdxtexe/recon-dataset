@@ -4432,7 +4432,7 @@ PASS  deep-intel ATT&CK v20.1 rows (867 techniques / 193 groups / 21,822 relatio
 PASS  deep-intel MISP galaxy rows (1,132 actors / 197 crosswalk)
 PASS  deep-intel PoC metadata (31,112 links / 13,133 CVEs)
 PASS  deep-intel lane verification: 166 checks, PASS
-PASS  deep-bounty raw provenance (11)
+PASS  deep-bounty raw provenance (12)
 PASS  deep-bounty raw exists: diodb_program_list.json
 PASS  deep-bounty raw bytes: diodb_program_list.json
 PASS  deep-bounty raw sha256: diodb_program_list.json
@@ -4466,17 +4466,23 @@ PASS  deep-bounty raw sha256: bounty_targets_intigriti_data.json
 PASS  deep-bounty raw exists: bounty_targets_yeswehack_data.json
 PASS  deep-bounty raw bytes: bounty_targets_yeswehack_data.json
 PASS  deep-bounty raw sha256: bounty_targets_yeswehack_data.json
-PASS  deep-bounty raw payload bytes 25,017,041
-PASS  deep-bounty normalized manifest (4 artifacts)
+PASS  deep-bounty raw exists: pd_public_bugbounty_programs.json
+PASS  deep-bounty raw bytes: pd_public_bugbounty_programs.json
+PASS  deep-bounty raw sha256: pd_public_bugbounty_programs.json
+PASS  deep-bounty raw payload bytes 25,167,266
+PASS  deep-bounty normalized manifest (5 artifacts)
 PASS  deep-bounty normalized hash: bounty_targets_domains_new.txt.gz
 PASS  deep-bounty normalized hash: bounty_targets_programs.csv.gz
 PASS  deep-bounty normalized hash: bounty_targets_wildcards_new.txt.gz
 PASS  deep-bounty normalized hash: hackerone_reports.csv.gz
+PASS  deep-bounty normalized hash: pd_programs.csv.gz
 PASS  deep-bounty hackerone reports 15,316 (5,520 new vs pack)
 PASS  deep-bounty hackerone reports 430 programmes / $4,948,114.52 total bounty
 PASS  deep-bounty scope snapshot 889 programmes (10 new)
 PASS  deep-bounty new scope domains 847 / wildcards 36
 PASS  deep-bounty diodb reference 2,433 programmes (437 bounty)
+PASS  deep-bounty ProjectDiscovery public programmes 805 / 4,113 domains
+PASS  deep-bounty pd_programs.csv.gz rows 805
 PASS  deep-bounty hackerone_reports.csv.gz rows 15,316
 PASS  deep-bounty bounty_targets_programs.csv.gz rows 889
 PASS  deep-bounty new domains rows 847
@@ -21033,6 +21039,69 @@ PASS  phase-32 candidate intersections (35879 / 540 / 44)
 PASS  phase-32 in-scope candidate rows 36021
 PASS  phase-32 registry candidate rows 124981
 PASS  phase-32 high-signal candidate rows 456913
+PASS  deep-webgraph28 raw provenance (14 records)
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/index.html
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/index.html
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/index.html
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/cc-main-2020-jul-aug-sep-host-vertices.paths.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/cc-main-2020-jul-aug-sep-host-vertices.paths.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/cc-main-2020-jul-aug-sep-host-vertices.paths.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00000-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00000-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00000-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00001-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00001-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00001-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00002-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00002-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00002-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00003-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00003-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00003-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00004-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00004-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00004-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00005-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00005-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00005-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00006-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00006-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00006-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00007-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00007-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00007-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00008-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00008-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00008-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00009-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00009-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00009-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00010-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00010-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00010-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw exists: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00011-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw bytes: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00011-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw sha256: cc-webgraph/cc-main-2020-jul-aug-sep/host/vertices/part-00011-06151a0d-8182-4fdf-976d-b1fc9e211616-c000.txt.gz
+PASS  deep-webgraph28 raw provenance bytes total 3,564,937,740
+PASS  deep-webgraph28 release cc-main-2020-jul-aug-sep: 538,570,861 nodes / 12 vertex files
+PASS  deep-webgraph28 normalized manifest (6 artifacts)
+PASS  deep-webgraph28 normalized hash: candidate_stats.json
+PASS  deep-webgraph28 normalized hash: extract_stats.json
+PASS  deep-webgraph28 normalized hash: high_signal_candidates.csv.gz
+PASS  deep-webgraph28 normalized hash: in_scope_candidates.csv.gz
+PASS  deep-webgraph28 normalized hash: phase33_new_hostnames.txt.gz
+PASS  deep-webgraph28 normalized hash: registry_candidates.csv.gz
+PASS  deep-webgraph28 prior union 2,935,595,983
+PASS  deep-webgraph28 vertices 538,570,861 (invalid 2,208) / unique valid 538,568,653
+PASS  deep-webgraph28 new vs prior 398,635,395; all-release unique 538,568,653
+PASS  phase-33 new 398,635,395; running total 3,334,231,378
+PASS  phase33_new_hostnames.txt.gz rows 398,635,395
+PASS  phase-33 candidate scan 398,635,395
+PASS  phase-33 candidates: in-scope 2,168,117 / registry 4,432,573 / high-signal 2,556,419
+PASS  phase-33 candidate intersections (2,167,318 / 12,054 / 462)
+PASS  phase-33 in-scope candidate rows 2,168,117
+PASS  phase-33 registry candidate rows 4,432,573
+PASS  phase-33 high-signal candidate rows 2,556,419
 PASS  bugbounty normalized manifest (10 artifacts)
 PASS  bugbounty normalized hash: by_root.csv.gz
 PASS  bugbounty normalized hash: high_signal_in_scope.csv.gz
@@ -21167,5 +21236,5 @@ PASS  queryable table row counts match expected (in_scope_hosts 10,446,603 / pro
 PASS  queryable tables have valid Parquet magic bytes (PAR1)
 PASS  queryable docs/helpers present (README, DATA_DICTIONARY, examples.sql, query.py)
 
-ALL CHECKS PASSED (21168 assertions)
+ALL CHECKS PASSED (21237 assertions)
 EXIT:0

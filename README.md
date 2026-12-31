@@ -47,13 +47,14 @@ Curated, verified reconnaissance dataset pack (snapshot **2026-12-24 UTC**). Thi
 | `normalized/deep-payloads/` | 2026-12-31: nuclei-templates index (14,985 templates, 4,912 CVEs) + PayloadsAllTheThings index (442 files). |
 | `normalized/deep-domains/` | 2026-12-31: Tranco top 1M + Majestic Million + Cisco Umbrella top 10K (1,594,498 union domains; 3,385 in bug-bounty scope). |
 | `normalized/deep-chaos/` | 2026-12-31 Chaos refresh: 114 new/changed programme zips → 5,248,785 subdomains; 1,052,876 new hostnames vs pack; 761,842 scope-matched new hostnames. |
+| `normalized/deep-webgraph28/` | Phase-33 Common Crawl `cc-main-2020-jul-aug-sep` (538.6M vertices, **398,635,395 new hostnames**): candidate tables `in_scope_candidates.csv.gz` (2,168,117), `registry_candidates.csv.gz` (4,432,573), `high_signal_candidates.csv.gz` (2,556,419) + stats. Full `phase33_new_hostnames.txt.gz` (2.2 GB) in the full pack. |
 | `normalized/deep-webgraph2/` | Phase-7 Common Crawl 2025 host-level web graph releases (3 releases, 1.58B vertices, **104,740,785 new hostnames** → running total 1,449,369,596): candidate tables `in_scope_candidates.csv.gz` (779,970), `registry_candidates.csv.gz` (1,911,540), `high_signal_candidates.csv.gz` (571,511), `extract_stats.json`, `candidate_stats.json`. Full `phase7_new_hostnames.txt.gz` (797 MB, 104,740,785 rows) is in the full pack. |
 | `normalized/queryable/` | **Typed Parquet tables** (small tables in git: `programs`, `program_wildcards`, `program_domains`, `hidden_gems`, `deep_high_signal_http`, `wildcard_roots`, `http_results`) + `README.md`, `DATA_DICTIONARY.md`, `examples.sql`, `query.py`. The 3 large tables (`in_scope_hosts` 10.4M rows, `program_subdomains` 14.87M rows, `dns_results` 10.4M rows) are in the [`v1.0-queryable` release asset](https://github.com/bugdxtexe/recon-dataset/releases/download/v1.0-queryable/recon-dataset-queryable.tar.zst) (446 MB, all 10 tables). |
 | `scripts/` | All collector/prober/builder/verifier scripts (Python 3) |
-| `reports/` | All reports, including `verification.md` + `verification.log` (21,174 assertions passed) |
+| `reports/` | All reports, including `verification.md` + `verification.log` (21,237 assertions passed) |
 | `manifest.full.json`, `SHA256SUMS.full` | Full-pack manifest and checksums for the 36.74 GB dataset on Hugging Face |
 
-Headline numbers: **2,935,595,983 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **21,174 verification assertions**, 8,502 tracked files.
+Headline numbers: **3,334,231,378 unique hostnames** in the full union · **10,446,603 in-scope bug-bounty hostnames** · **7,850,986 DNS-live** · **10,928,994 unique IPs** · **910 programmes**, **14,872,503 subdomain memberships** · **21,237 verification assertions**, 8,529 tracked files.
 
 ## Phase-7 deep web graphs — release `v1.0-phase7`
 
@@ -110,6 +111,11 @@ Three additional Common Crawl 2025 host-level web graph releases (`cc-main-2025-
 - **deep-payloads:** 14,985 nuclei templates (4,912 CVEs; critical 2,269 / high 3,338) + 442 PayloadsAllTheThings files
 - **deep-domains:** Tranco 1M + Majestic 1M + Umbrella 10K → 1,594,498 union domains, 3,385 in scope
 - **deep-chaos:** 114 new/changed Chaos programmes → 5,248,785 subdomains, 1,052,876 new hostnames, 761,842 scope-matched
+
+## Phase-33 deep web graph — release `v1.0-phase33`
+
+- **Release assets:** https://github.com/bugdxtexe/recon-dataset/releases/tag/v1.0-phase33 — `phase33_new_hostnames.txt.gz` (2.2 GB, 398,635,395 rows), `phase33-candidates-and-stats.tar.gz` (82 MB), `SHA256SUMS-phase33.txt`
+- **Phase 33:** `cc-main-2020-jul-aug-sep` 538.6M vertices → **398,635,395 new** → **3,334,231,378** total hostnames
 
 ## Phase-12/13 deep web graphs — release `v1.0-phase12-13`
 

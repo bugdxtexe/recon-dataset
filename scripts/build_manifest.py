@@ -109,6 +109,8 @@ def main() -> int:
     dw26m = j("normalized/deep-webgraph26/manifest.json")
     dw27 = j("normalized/deep-webgraph27/summary.json")
     dw27m = j("normalized/deep-webgraph27/manifest.json")
+    dw28 = j("normalized/deep-webgraph28/summary.json")
+    dw28m = j("normalized/deep-webgraph28/manifest.json")
     bb = j("normalized/bugbounty/summary.json")
     bbm = j("normalized/bugbounty/manifest.json")
     bp = j("normalized/bugbounty-probe/summary.json")
@@ -1660,6 +1662,40 @@ def main() -> int:
             },
         },
         {
+            "id": "deep-webgraph28",
+            "title": "Phase-33 deep web graphs: Common Crawl 2020 host-level web graph cc-main-2020-jul-aug-sep — 538.6M host vertices, 398.64M new hostnames and candidate tables",
+            "category": "hostnames-webgraph-candidates",
+            "source_urls": [
+                "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2020-jul-aug-sep/index.html",
+                "https://commoncrawl.org/web-graphs",
+                "https://commoncrawl.org/terms-of-use",
+            ],
+            "access": "anonymous HTTP download from data.commoncrawl.org (release cc-main-2020-jul-aug-sep); no accounts or API keys",
+            "license": "Common Crawl Terms of Use (limited licence; snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html); candidate tables inherit registry upstream licences where matched",
+            "report": "reports/deep-webgraph28.md",
+            "raw_dir": "raw/deep-webgraph28",
+            "normalized_dir": "normalized/deep-webgraph28",
+            "counts": {
+                "prior_union_hostnames": dw28["extract"]["prior_union_hostnames"],
+                "release": dw28["extract"]["releases"][0]["id"],
+                "release_nodes_declared": dw28["extract"]["releases"][0]["nodes_declared"],
+                "vertex_lines": dw28["extract"]["releases"][0]["vertex_lines"],
+                "invalid_or_skipped": dw28["extract"]["releases"][0]["invalid_or_skipped"],
+                "unique_valid_hostnames": dw28["extract"]["releases"][0]["unique_valid_hostnames"],
+                "new_vs_prior": dw28["extract"]["releases"][0]["new_vs_prior"],
+                "phase33_new_hostnames": dw28["extract"]["phase33_new_hostnames"],
+                "running_total_unique_hostnames": dw28["extract"]["running_total"],
+                "candidate_in_scope": dw28["candidates"]["counts"]["in_scope"],
+                "candidate_in_registry": dw28["candidates"]["counts"]["in_registry"],
+                "candidate_high_signal": dw28["candidates"]["counts"]["high_signal"],
+                "candidate_in_scope_and_registry": dw28["candidates"]["counts"]["in_scope_and_registry"],
+                "candidate_high_signal_and_registry": dw28["candidates"]["counts"]["high_signal_and_registry"],
+                "candidate_high_signal_and_in_scope": dw28["candidates"]["counts"]["high_signal_and_in_scope"],
+                "normalized_artifacts": len(dw28m["normalized_files"]),
+                "probes": dw28["probes"]["records"],
+            },
+        },
+        {
             "id": "bugbounty",
             "title": "Bug-bounty subdomains — consolidated in-scope candidates (10,446,603), registry candidates (44,394,248) and high-signal shortlists from hostname phases 1,3,4,5,6",
             "category": "bugbounty-subdomains",
@@ -1933,6 +1969,7 @@ def main() -> int:
                 "reports/deep-webgraph25.md",
                 "reports/deep-webgraph26.md",
                 "reports/deep-webgraph27.md",
+                "reports/deep-webgraph28.md",
                 "reports/bugbounty-subdomains.md",
                 "reports/bugbounty-probe.md",
                 "reports/targets-paypal-epicgames.md",

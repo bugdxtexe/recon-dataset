@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-31T12:44:48+00:00",
+  "lane": "deep-webgraph28",
+  "raw_dir": "raw/deep-webgraph28",
+  "normalized_dir": "normalized/deep-webgraph28",
+  "raw_provenance": "raw/deep-webgraph28/provenance.jsonl",
+  "raw_probes": "raw/deep-webgraph28/probes.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-webgraph28/candidate_stats.json",
+      "bytes": 5339,
+      "sha256": "7f0b658704cb5e45998a8b7d202da8cdad03557fa9e0c257715f56d2d2bbf06e"
+    },
+    {
+      "path": "normalized/deep-webgraph28/extract_stats.json",
+      "bytes": 2760,
+      "sha256": "47d14e02a51cd6fe4754d67971a50d1c1baa05190915f2ed69a5bc0f62278b22"
+    },
+    {
+      "path": "normalized/deep-webgraph28/high_signal_candidates.csv.gz",
+      "bytes": 14895601,
+      "sha256": "97a8bf09c2d988fcbb186c80d7d8452ac709769ecda6cb75c4508319df10f492",
+      "rows": 2556419
+    },
+    {
+      "path": "normalized/deep-webgraph28/in_scope_candidates.csv.gz",
+      "bytes": 20764352,
+      "sha256": "d14381a34814cc3e5b0137bb20dc06cf190aef51228ccbc785e9201d1618c1ee",
+      "rows": 2168117
+    },
+    {
+      "path": "normalized/deep-webgraph28/phase33_new_hostnames.txt.gz",
+      "bytes": 2318741195,
+      "sha256": "1be99ed29df96f82bd90add83410586344b9bb8b492f8b4b11538b7b6ab11596",
+      "rows": 398635395
+    },
+    {
+      "path": "normalized/deep-webgraph28/registry_candidates.csv.gz",
+      "bytes": 50218698,
+      "sha256": "929f3f6978d73cfd5bcffad5ff309e637d2dd711c1ab2c30efbe1729e21e196d",
+      "rows": 4432573
+    }
+  ],
+  "summary_file": {
+    "path": "normalized/deep-webgraph28/summary.json",
+    "bytes": 11301,
+    "sha256": "d01b6f9b7ccec13162ce1172bce3ba94c3335bbda914335d0e95960b3150c4b9"
+  },
+  "report": "reports/deep-webgraph4.md",
+  "license": "Common Crawl host-level web graph under Common Crawl Terms of Use (limited licence); snapshot raw/deep-hostnames/cc-webgraph/terms-of-use.html. Candidate tables inherit registry upstream licences where matched."
+}

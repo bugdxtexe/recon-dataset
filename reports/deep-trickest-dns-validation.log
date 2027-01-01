@@ -1,0 +1,17 @@
+PASS  raw provenance records 1457
+PASS  raw provenance programme names 733
+PASS  raw provenance bytes 3,614,647,850
+PASS  raw files 733 DNS + 724 server (6 casefix)
+PASS  all 1,457 raw files match provenance sha256 and bytes
+PASS  DNS records rows 4,248,439
+PASS  DNS host-IP rows 7,891,159
+PASS  server records rows 395,067
+PASS  server host-IP rows 632,823
+PASS  DNS hostnames 4,155,969
+PASS  server hostnames 392,138
+PASS  union hostnames 4,178,490
+PASS  new vs earlier Trickest snapshot 22,080
+PASS  summary counts match tables
+PASS  summary union counts match
+
+15/15 checks passed

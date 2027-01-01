@@ -1,0 +1,49 @@
+{
+  "generated_at_utc": "2027-01-01T17:25:45+00:00",
+  "lane": "deep-trickest-dns",
+  "raw_dir": "raw/deep-trickest-dns",
+  "normalized_dir": "normalized/deep-trickest-dns",
+  "raw_provenance": "raw/deep-trickest-dns/provenance.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-trickest-dns/trickest_dns_host_ips.csv.gz",
+      "bytes": 40625083,
+      "sha256": "897e0ddf84bb0001bb88076538647ea4ad9da4d0ab7b4f3de2b1f536d95fe471"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_dns_hosts.txt.gz",
+      "bytes": 20322175,
+      "sha256": "53422a149078a5bf17076629ba9a8971a65a0a2ecc6107cbdae2fee3e6a35269"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_dns_records.csv.gz",
+      "bytes": 71158662,
+      "sha256": "cdd55cb7c0e2d39b898936074584ce1966e38880b450e281e5cda3283c7ef65c"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_hosts_union.txt.gz",
+      "bytes": 20433850,
+      "sha256": "a56ef3f97d9b3d094f8999ae8f8a1f30794e463aba554562bb7e3715c2fcaf3d"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_new_hosts_vs_hostnames_snapshot.txt.gz",
+      "bytes": 133506,
+      "sha256": "c75c3cf5eadf929a90f7437e9981aeb44ec03b524200fd18c06ae67510105ac5"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_server_host_ips.csv.gz",
+      "bytes": 3989937,
+      "sha256": "b220c3df18e6e3f1f683018662ccc0ff59eda93957369346b5f90f247c3581be"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_server_hosts.txt.gz",
+      "bytes": 2232395,
+      "sha256": "7ca5c402abdf11b027be1629b4972fc5aa48cb16e512d41a57ac39b839896d09"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_server_records.csv.gz",
+      "bytes": 13742397,
+      "sha256": "b6e3c4525a1e239e042a479c1bed9c767dfa38b7fd57e552ed6487755288f22d"
+    }
+  ]
+}

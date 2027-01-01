@@ -1,0 +1,635 @@
+{
+  "generated_at_utc": "2027-01-01T17:25:45+00:00",
+  "lane": "deep-trickest-dns",
+  "title": "Trickest Inventory per-program DNS and server reports (DNS records, host-IP mappings, TLS/HTTP metadata)",
+  "source": {
+    "repo": "https://github.com/trickest/inventory",
+    "commit": "6bf2fd954cf7c859087dd68e1bc00b216fde4470",
+    "commit_date": "2025-02-14T20:23:52Z",
+    "license": "MIT",
+    "raw_base": "https://raw.githubusercontent.com/trickest/inventory/6bf2fd954cf7c859087dd68e1bc00b216fde4470/"
+  },
+  "raw": {
+    "programs": 733,
+    "dns_files": 733,
+    "server_files": 724,
+    "casefix_files": 6,
+    "raw_bytes": 3614647850,
+    "provenance_written": true
+  },
+  "dns": {
+    "files": 733,
+    "rows": 4248439,
+    "rows_with_host": 4248439,
+    "rows_without_host": 0,
+    "parse_errors": 0,
+    "raw_bytes": 3386975504,
+    "wildcard_rows": 0,
+    "invalid_hosts": 58,
+    "unique_hosts_all": 4155969,
+    "concrete_hosts": 4155969,
+    "status_counts": {
+      "NOERROR": 4248439
+    },
+    "nonempty_counts": {
+      "a": 3245099,
+      "mx": 204089,
+      "txt": 509573,
+      "soa": 4196303,
+      "ttl": 3110427,
+      "ns": 525918,
+      "aaaa": 677089,
+      "cname": 2113155,
+      "caa": 69965,
+      "cdn": 346802,
+      "cdn_name": 346802,
+      "internal_ips": 194862,
+      "ptr": 34
+    },
+    "cdn_true_rows": 346802,
+    "has_internal_ips_true_rows": 194862,
+    "unique_a_ips": 237444,
+    "unique_aaaa_ips": 52146,
+    "unique_ipv4": 237496,
+    "unique_ipv6": 52145,
+    "unique_host_ip_pairs": 7891159,
+    "invalid_ip_tokens": 0,
+    "wildcard_ip_rows_skipped": 119,
+    "unique_cname_targets": 96144,
+    "unique_ns_targets": 4914,
+    "top_cdn_names": [
+      [
+        "cloudfront",
+        233619
+      ],
+      [
+        "google",
+        92957
+      ],
+      [
+        "fastly",
+        13631
+      ],
+      [
+        "cloudflare",
+        4035
+      ],
+      [
+        "azure",
+        2526
+      ],
+      [
+        "oracle",
+        25
+      ],
+      [
+        "incapsula",
+        9
+      ]
+    ],
+    "top_programs": [
+      [
+        "Speakap Responsible Disclosure",
+        203444
+      ],
+      [
+        "OpenAI",
+        192808
+      ],
+      [
+        "Sqills",
+        160015
+      ],
+      [
+        "Deribit",
+        130899
+      ],
+      [
+        "EFF",
+        121942
+      ],
+      [
+        "AmoCRM",
+        109396
+      ],
+      [
+        "Xfinity Home & xFi",
+        104553
+      ],
+      [
+        "Cloudinary",
+        98138
+      ],
+      [
+        "Slack",
+        96381
+      ],
+      [
+        "SBB - Swiss Federal Railways",
+        94547
+      ],
+      [
+        "GULP",
+        85968
+      ],
+      [
+        "Muslim Pro",
+        76972
+      ],
+      [
+        "BitDiscovery",
+        74453
+      ],
+      [
+        "Nutanix",
+        73869
+      ],
+      [
+        "Spell",
+        73829
+      ],
+      [
+        "BugPoC",
+        66905
+      ],
+      [
+        "Coursera",
+        61187
+      ],
+      [
+        "AT&T",
+        56545
+      ],
+      [
+        "DPG Media",
+        56375
+      ],
+      [
+        "Alaska Airlines",
+        55033
+      ]
+    ]
+  },
+  "server": {
+    "files": 724,
+    "rows": 395067,
+    "parse_errors": 0,
+    "raw_bytes": 227672346,
+    "unique_inputs": 393044,
+    "concrete_hosts": 392138,
+    "wildcard_rows": 192,
+    "invalid_hosts": 1015,
+    "rows_without_input": 0,
+    "status_counts": {
+      "200": 113186,
+      "404": 140461,
+      "403": 69304,
+      "418": 21,
+      "410": 961,
+      "503": 1102,
+      "502": 273,
+      "400": 38459,
+      "204": 72,
+      "401": 1253,
+      "500": 254,
+      "405": 20695,
+      "409": 91,
+      "402": 23,
+      "302": 137,
+      "307": 3,
+      "501": 5,
+      "429": 6420,
+      "421": 8,
+      "521": 20,
+      "530": 1281,
+      "301": 813,
+      "504": 20,
+      "526": 4,
+      "520": 4,
+      "426": 22,
+      "422": 4,
+      "522": 5,
+      "406": 21,
+      "523": 11,
+      "525": 3,
+      "303": 2,
+      "203": 96,
+      "528": 6,
+      "304": 3,
+      "509": 1,
+      "496": 2,
+      "415": 4,
+      "202": 1,
+      "250": 1,
+      "247": 11,
+      "472": 2
+    },
+    "unique_host_ip_pairs": 632823,
+    "unique_ipv4": 23352,
+    "unique_ipv6": 3633,
+    "invalid_ip_tokens": 0,
+    "unique_tls_fingerprints": 12642,
+    "top_webserver": [
+      [
+        "ghs",
+        73946
+      ],
+      [
+        "nginx",
+        44674
+      ],
+      [
+        "cloudflare",
+        31392
+      ],
+      [
+        "awselb/2.0",
+        31387
+      ],
+      [
+        "nginx/1.18.0 (Ubuntu)",
+        20386
+      ],
+      [
+        "AkamaiGHost",
+        13862
+      ],
+      [
+        "fwe",
+        13116
+      ],
+      [
+        "router/2.32.0",
+        12300
+      ],
+      [
+        "Server",
+        8049
+      ],
+      [
+        "Apache",
+        5095
+      ],
+      [
+        "Microsoft-HTTPAPI/2.0",
+        2885
+      ],
+      [
+        "AmazonS3",
+        1969
+      ],
+      [
+        "gunicorn",
+        1554
+      ],
+      [
+        "CloudFront",
+        1397
+      ],
+      [
+        "Qwant",
+        1333
+      ],
+      [
+        "Odoo.sh",
+        1233
+      ],
+      [
+        "istio-envoy",
+        1110
+      ],
+      [
+        "tsa_f",
+        497
+      ],
+      [
+        "MonKing/3.14",
+        493
+      ],
+      [
+        "openresty",
+        481
+      ]
+    ],
+    "top_tech": [
+      [
+        "HSTS",
+        125275
+      ],
+      [
+        "Nginx",
+        37973
+      ],
+      [
+        "Amazon Web Services",
+        33345
+      ],
+      [
+        "HTTP/3",
+        24732
+      ],
+      [
+        "Ubuntu",
+        20497
+      ],
+      [
+        "Ruby on Rails",
+        8420
+      ],
+      [
+        "Envoy",
+        6069
+      ],
+      [
+        "Python",
+        4496
+      ],
+      [
+        "Bootstrap",
+        3390
+      ],
+      [
+        "Microsoft HTTPAPI:2.0",
+        2914
+      ],
+      [
+        "YouTube",
+        2168
+      ],
+      [
+        "Cloudflare Bot Management",
+        2094
+      ],
+      [
+        "Sentry:5.15.5",
+        1740
+      ],
+      [
+        "Cloudflare",
+        1736
+      ],
+      [
+        "gunicorn",
+        1554
+      ],
+      [
+        "Windows Server",
+        833
+      ],
+      [
+        "Varnish",
+        649
+      ],
+      [
+        "WordPress:6.3",
+        623
+      ],
+      [
+        "Java",
+        591
+      ],
+      [
+        "Apache",
+        579
+      ]
+    ],
+    "tls_versions": {
+      "tls12": 145410,
+      "tls13": 169053,
+      "tls11": 1,
+      "tls10": 12
+    },
+    "top_tls_issuers": [
+      [
+        "DigiCert TLS RSA SHA256 2020 CA1",
+        56351
+      ],
+      [
+        "R10",
+        47973
+      ],
+      [
+        "R11",
+        36173
+      ],
+      [
+        "Amazon RSA 2048 M02",
+        32955
+      ],
+      [
+        "WR1",
+        18153
+      ],
+      [
+        "Amazon RSA 2048 M01",
+        17472
+      ],
+      [
+        "R3",
+        15599
+      ],
+      [
+        "Kubernetes Ingress Controller Fake Certificate",
+        12455
+      ],
+      [
+        "GeoTrust RSA CN CA G2",
+        12419
+      ],
+      [
+        "Amazon RSA 2048 M03",
+        10909
+      ],
+      [
+        "Sectigo ECC Organization Validation Secure Server CA",
+        9189
+      ],
+      [
+        "Sectigo RSA Domain Validation Secure Server CA",
+        8013
+      ],
+      [
+        "Go Daddy Secure Certificate Authority - G2",
+        6814
+      ],
+      [
+        "WE1",
+        6335
+      ],
+      [
+        "Cloudflare Inc ECC CA-3",
+        3708
+      ]
+    ],
+    "top_cdn_names": [
+      [
+        "cloudflare",
+        28816
+      ],
+      [
+        "google",
+        20755
+      ],
+      [
+        "cloudfront",
+        4948
+      ],
+      [
+        "azure",
+        1894
+      ],
+      [
+        "fastly",
+        577
+      ],
+      [
+        "oracle",
+        37
+      ],
+      [
+        "incapsula",
+        19
+      ],
+      [
+        "sucuri",
+        1
+      ]
+    ],
+    "schemes": {
+      "https": 308272,
+      "http": 86795
+    },
+    "top_programs": [
+      [
+        "Muslim Pro",
+        75468
+      ],
+      [
+        "Teleport",
+        37902
+      ],
+      [
+        "Lacework",
+        36288
+      ],
+      [
+        "Odoo",
+        34786
+      ],
+      [
+        "Speakap Responsible Disclosure",
+        21553
+      ],
+      [
+        "AAX",
+        20304
+      ],
+      [
+        "Quora",
+        17815
+      ],
+      [
+        "Freshworks",
+        15229
+      ],
+      [
+        "Didi",
+        12741
+      ],
+      [
+        "GitLab",
+        12642
+      ],
+      [
+        "Personio",
+        10326
+      ],
+      [
+        "Amazon",
+        8841
+      ],
+      [
+        "OpenAI",
+        7806
+      ],
+      [
+        "lululemon",
+        7637
+      ],
+      [
+        "TTS Bug Bounty",
+        7594
+      ],
+      [
+        "Shutterfly VDP",
+        6704
+      ],
+      [
+        "OLX Autos",
+        5487
+      ],
+      [
+        "WordPress",
+        5213
+      ],
+      [
+        "Magic Eden",
+        3174
+      ],
+      [
+        "Walla! Communication",
+        2977
+      ]
+    ]
+  },
+  "union": {
+    "unique_hosts": 4178490,
+    "dns_hosts": 4155969,
+    "server_hosts": 392138,
+    "old_hostnames_snapshot_files": 840,
+    "old_hostnames_snapshot_hosts": 7558122,
+    "new_vs_hostnames_snapshot": 22080
+  },
+  "files": [
+    {
+      "path": "normalized/deep-trickest-dns/trickest_dns_host_ips.csv.gz",
+      "bytes": 40625083,
+      "sha256": "897e0ddf84bb0001bb88076538647ea4ad9da4d0ab7b4f3de2b1f536d95fe471"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_dns_hosts.txt.gz",
+      "bytes": 20322175,
+      "sha256": "53422a149078a5bf17076629ba9a8971a65a0a2ecc6107cbdae2fee3e6a35269"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_dns_records.csv.gz",
+      "bytes": 71158662,
+      "sha256": "cdd55cb7c0e2d39b898936074584ce1966e38880b450e281e5cda3283c7ef65c"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_hosts_union.txt.gz",
+      "bytes": 20433850,
+      "sha256": "a56ef3f97d9b3d094f8999ae8f8a1f30794e463aba554562bb7e3715c2fcaf3d"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_new_hosts_vs_hostnames_snapshot.txt.gz",
+      "bytes": 133506,
+      "sha256": "c75c3cf5eadf929a90f7437e9981aeb44ec03b524200fd18c06ae67510105ac5"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_server_host_ips.csv.gz",
+      "bytes": 3989937,
+      "sha256": "b220c3df18e6e3f1f683018662ccc0ff59eda93957369346b5f90f247c3581be"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_server_hosts.txt.gz",
+      "bytes": 2232395,
+      "sha256": "7ca5c402abdf11b027be1629b4972fc5aa48cb16e512d41a57ac39b839896d09"
+    },
+    {
+      "path": "normalized/deep-trickest-dns/trickest_server_records.csv.gz",
+      "bytes": 13742397,
+      "sha256": "b6e3c4525a1e239e042a479c1bed9c767dfa38b7fd57e552ed6487755288f22d"
+    }
+  ]
+}

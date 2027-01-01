@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2027-01-01T16:36:30+00:00",
+  "lane": "deep-rir-delegated",
+  "raw_dir": "raw/deep-rir-delegated",
+  "normalized_dir": "normalized/deep-rir-delegated",
+  "raw_provenance": "raw/deep-rir-delegated/provenance.jsonl",
+  "normalized_files": [
+    {
+      "path": "normalized/deep-rir-delegated/new_asns_vs_ipasn.csv.gz",
+      "bytes": 301609,
+      "sha256": "006054cb431d4370c901a0b2e90dde14c39a8a0b1792101b1e83ee795b039e10"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/new_asns_vs_ipasn.txt.gz",
+      "bytes": 104698,
+      "sha256": "2c7457d8b94451098f5646f23dde3c7f49f3927ad7583dfda8d01a1340a2cf1a"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_asn_allocations.csv.gz",
+      "bytes": 814003,
+      "sha256": "b1a61ff43d6ac5b3e0ab6299484c3c809e2d09be79ed9ff1741c055e4436801f"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_delegated_all.csv.gz",
+      "bytes": 5214274,
+      "sha256": "f82228c9ae9d80d885f10a8397e854e52b37e46d716f43cd5299e6003d16ff14"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_ipv4_allocations.csv.gz",
+      "bytes": 4640379,
+      "sha256": "f4827ca64148b34319a05abf3911ed08c2e461688de8ab3faf2d827b0ca762f4"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_ipv6_allocations.csv.gz",
+      "bytes": 647805,
+      "sha256": "5536901365663a903469a17ae396e9c98dd7a673083af8c7436db6022acf7ee7"
+    }
+  ]
+}

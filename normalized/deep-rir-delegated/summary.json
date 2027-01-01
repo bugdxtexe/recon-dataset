@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2027-01-01T16:36:30+00:00",
+  "lane": "deep-rir-delegated",
+  "title": "RIR delegated statistics snapshot: IPv4/IPv6 allocations and ASN assignments (AFRINIC, APNIC, ARIN, LACNIC, RIPE NCC)",
+  "sources": {
+    "afrinic": {
+      "file": "delegated-afrinic-latest",
+      "url": "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-latest",
+      "bytes": 498550
+    },
+    "apnic": {
+      "file": "delegated-apnic-latest",
+      "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest",
+      "bytes": 4377590
+    },
+    "arin": {
+      "file": "delegated-arin-latest",
+      "url": "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
+      "bytes": 13020142
+    },
+    "lacnic": {
+      "file": "delegated-lacnic-latest",
+      "url": "https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-latest",
+      "bytes": 2349976
+    },
+    "ripencc": {
+      "file": "delegated-ripe-latest",
+      "url": "https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-latest",
+      "bytes": 8342382
+    }
+  },
+  "raw_records": 5,
+  "raw_bytes": 28588640,
+  "headers": {
+    "afrinic": "2|afrinic|20270101|10090|00000000|20270101|00000",
+    "apnic": "2|apnic|20270102|90165|19830613|20270101|+1000",
+    "arin": "2.3|arin|1798812021746|206994|19700101|20270101|-0500",
+    "lacnic": "2|lacnic|20261231|50744|19870101|20261230|-0300",
+    "ripencc": "2|ripencc|1798757999|168566|19700101|20261231|+0100"
+  },
+  "total_records": 524813,
+  "records_by_rir": {
+    "apnic": 90165,
+    "arin": 206994,
+    "ripencc": 168566,
+    "lacnic": 48998,
+    "afrinic": 10090
+  },
+  "records_by_type": {
+    "ipv4": 268135,
+    "ipv6": 151414,
+    "asn": 105264
+  },
+  "records_by_status": {
+    "assigned": 90480,
+    "allocated": 348994,
+    "reserved": 57548,
+    "available": 27791
+  },
+  "records_by_type_status": {
+    "ipv4:assigned": 44029,
+    "ipv4:allocated": 219992,
+    "ipv4:reserved": 4114,
+    "ipv6:allocated": 57109,
+    "ipv6:reserved": 52188,
+    "ipv6:available": 27790,
+    "ipv6:assigned": 14327,
+    "asn:assigned": 32124,
+    "asn:allocated": 71893,
+    "asn:reserved": 1246,
+    "asn:available": 1
+  },
+  "countries": 242,
+  "ipv4": {
+    "all_records": 268135,
+    "allocated_assigned_records": 264021,
+    "allocated_assigned_addresses": 3687679584,
+    "allocated_assigned_pct_ipv4_space": 85.8605,
+    "all_records_addresses": 3692447328,
+    "non_power_of_two_records": 3508
+  },
+  "ipv6": {
+    "all_records": 151414,
+    "allocated_assigned_records": 71436,
+    "allocated_assigned_addresses": "41727760550948985952882776296390656",
+    "allocated_assigned_prefixes": 71436
+  },
+  "asn": {
+    "all_records": 105264,
+    "allocated_assigned_records": 104017,
+    "allocated_assigned_asns": 123845,
+    "existing_ipasn_unique_asns": 79396,
+    "overlap_with_ipasn": 78905,
+    "new_asns_vs_ipasn": 44940
+  },
+  "files": [
+    {
+      "path": "normalized/deep-rir-delegated/new_asns_vs_ipasn.csv.gz",
+      "bytes": 301609,
+      "sha256": "006054cb431d4370c901a0b2e90dde14c39a8a0b1792101b1e83ee795b039e10"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/new_asns_vs_ipasn.txt.gz",
+      "bytes": 104698,
+      "sha256": "2c7457d8b94451098f5646f23dde3c7f49f3927ad7583dfda8d01a1340a2cf1a"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_asn_allocations.csv.gz",
+      "bytes": 814003,
+      "sha256": "b1a61ff43d6ac5b3e0ab6299484c3c809e2d09be79ed9ff1741c055e4436801f"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_delegated_all.csv.gz",
+      "bytes": 5214274,
+      "sha256": "f82228c9ae9d80d885f10a8397e854e52b37e46d716f43cd5299e6003d16ff14"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_ipv4_allocations.csv.gz",
+      "bytes": 4640379,
+      "sha256": "f4827ca64148b34319a05abf3911ed08c2e461688de8ab3faf2d827b0ca762f4"
+    },
+    {
+      "path": "normalized/deep-rir-delegated/rir_ipv6_allocations.csv.gz",
+      "bytes": 647805,
+      "sha256": "5536901365663a903469a17ae396e9c98dd7a673083af8c7436db6022acf7ee7"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 15bae0dbe9e681b8e602b146fd690370dd17883c04dfbd51b36a7820bcb8ab0c  ./.gitignore
 56abe7d67299a21dcb0002af8143b56004a676b07c7beb384a2adc382af6ae5f  ./NOTICE.md
-4457be13d94aa426e389edaebea58aa9a0cd6ba692fce9661f3bd9545abbc9dd  ./README.md
+60f7e3a548cac310be1c09fc140b92975aacaf9c11160c22473a1e1ee96051a6  ./README.md
 29280083d9a1450b091c5dde7a0a894c5a635949699956f9e89e423a6c00ad0b  ./RELEASE_NOTES.md
 759bd522dfb4a4f68f9a90fc0bb391e95967a5dea231dc953da56162acf623a0  ./SHA256SUMS.full
 9bb85574e4c529791d6a2e396f65f126c7a9d80b0b46d0ce138397d917c2ddeb  ./manifest.full.json
@@ -54,6 +54,14 @@ d2b721f64e8f38a33609980d06aa4cda9f08281c67768c46557e5c533444a865  ./normalized/d
 9954fdc9d43a38875b3badb397ff752f7a1b90f751249ebc9a4ec0295670e46f  ./normalized/deep-resolvers/manifest.json
 158a7c3321f2c1806e210e4c3a48d6a640a7350fdf923adc615f61eb86153bf0  ./normalized/deep-resolvers/resolvers_union.csv.gz
 5e30f9978302c0dfaac77a77b4c979e29bd9a7f0c2b81ba9034abedfc86484c5  ./normalized/deep-resolvers/summary.json
+dfd661eda92b8622bce043115fee15112c4827de6908259d6915ef9a07b755cd  ./normalized/deep-rir-delegated/manifest.json
+006054cb431d4370c901a0b2e90dde14c39a8a0b1792101b1e83ee795b039e10  ./normalized/deep-rir-delegated/new_asns_vs_ipasn.csv.gz
+2c7457d8b94451098f5646f23dde3c7f49f3927ad7583dfda8d01a1340a2cf1a  ./normalized/deep-rir-delegated/new_asns_vs_ipasn.txt.gz
+b1a61ff43d6ac5b3e0ab6299484c3c809e2d09be79ed9ff1741c055e4436801f  ./normalized/deep-rir-delegated/rir_asn_allocations.csv.gz
+f82228c9ae9d80d885f10a8397e854e52b37e46d716f43cd5299e6003d16ff14  ./normalized/deep-rir-delegated/rir_delegated_all.csv.gz
+f4827ca64148b34319a05abf3911ed08c2e461688de8ab3faf2d827b0ca762f4  ./normalized/deep-rir-delegated/rir_ipv4_allocations.csv.gz
+5536901365663a903469a17ae396e9c98dd7a673083af8c7436db6022acf7ee7  ./normalized/deep-rir-delegated/rir_ipv6_allocations.csv.gz
+771baee8ffb38780467886c40ad48340b464fab636d5bad7c78ffc6f838e3c14  ./normalized/deep-rir-delegated/summary.json
 06a82056c4d664f9c0bab034459e619774c8ae19f5eec0bffe9c930e4c42de7a  ./normalized/deep-subdomain-labels/manifest.json
 71a7c6d4561385d39c481b4441a878306e4f57873cfde8f707c6b1ca0b542f30  ./normalized/deep-subdomain-labels/summary.json
 93edc31449fa7e41056f391524bdbdefb6173dcf79c7d8e0db29809f2de729e1  ./normalized/deep-web/program_registry_domain_union.csv.gz
@@ -309,6 +317,7 @@ cb26436ad6c0f63103297deae3707f866c202849ef781fc1b98c0fa490987dc5  ./reports/deep
 7aa97bfd2985858224e690809b6f6809d1b1f0dd22e6692b3bba2cf672031e4e  ./reports/deep-intel.md
 4427119df165644fe487ae34d5488e2f9225ca769cb0f1b487bfdfec884eba5f  ./reports/deep-payloads.md
 209ddcb7b5fb63a87b6aa32c9b30948f93889aee7fe25f0d02aa9b55bae66bd7  ./reports/deep-resolvers.md
+65da777c9faaee42a37494559f6ac9e93a7a0f95f3c5a60430963073ba70e17e  ./reports/deep-rir-delegated.md
 e4124a2585906a5a90b58d3ca519fa2271a18f2020857eee3c41ca1d180261d1  ./reports/deep-subdomain-labels.md
 ecd1c413e8f7728d767e1578a25a89119098ae422094766bec2e479820222570  ./reports/deep-web.md
 4236081a368629b178a2e474cda67f194aec65cefc35191d2dd6011a5c36f97c  ./reports/deep-webgraph.md
@@ -357,6 +366,7 @@ ce8aa879767caed6b676dd04c744f271a37a2eeb7850de2936a814e12fd37427  ./scripts/buil
 3e3eb17ed0e5a10956b72a8e4a70c9875a8d8668150a72bc8cbbdc8189a2c01c  ./scripts/build_deep_domains.py
 a1273205dd7d5e9015506d2355275541c082501ebd9158f966a1ddc4a73ff0f9  ./scripts/build_deep_payloads.py
 cf98d3ee200b69a46050d082e07ae027cc589510daab93303ad937d53f99f1d2  ./scripts/build_deep_resolvers.py
+f8101b84e704ee16400e87774732df0da171fdd382ac2d9cd0511d4ba6d226b7  ./scripts/build_deep_rir_delegated.py
 2a57c9eeea15c93d66b3546fc7ee6795f4ab1ace93d64885f0278b57ae81d3db  ./scripts/build_deep_subdomain_labels.py
 3e2017f206180b3def3232235a0d816cb2f3ce34ba226a65d8686918ba5eeb6d  ./scripts/build_hidden_gems.py
 b65a1db917bf225db2cb80c691986b519184d5761b04b96c1641146d19e2f6c5  ./scripts/build_hidden_shortlist.py
